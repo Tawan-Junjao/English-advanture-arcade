@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link rel="stylesheet" href="style.css?v=11520">
+<link rel="stylesheet" href="style.css?v=11530">
 </head>
 <body>
 <main>
@@ -20,7 +20,7 @@
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
-    <small>Build 11.5.2 — Checkpoint & Stage 2</small>
+    <small>Build 11.5.3 — Bigger Keys & More Stages</small>
   </div>
 </section>
 
@@ -73,14 +73,14 @@
 <section id="stage2Screen" class="screen">
   <div class="hud">
     <button id="stage2HomeBtn">⌂</button>
-    <b>🌤️ Stage 2</b>
+    <b id="extraStageLabel">🌤️ Stage 2</b>
     <b>🪙 <span id="stage2Coins">0</span></b>
     <b>⭐ <span id="stage2Stars">0</span></b>
   </div>
   <div class="stage2-wrap">
     <div class="stage2-title">
-      <h2>🌉 Sky Bridge</h2>
-      <p>ผ่านประตูคำศัพท์แล้ว! ไปต่อฉากใหม่</p>
+      <h2 id="extraStageTitle">🌉 Sky Bridge</h2>
+      <p id="extraStageSubtitle">ผ่านประตูคำศัพท์แล้ว! ไปต่อฉากใหม่</p>
     </div>
     <div id="stage2Game"></div>
     <div class="controls stage2-controls">
@@ -100,5 +100,5 @@
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
-<script src="main.js?v=11520"></script>
+<script src="main.js?v=11530"></script>
 </body></html>

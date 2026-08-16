@@ -50,6 +50,16 @@ function show(id){
 }
 function updateHud(){$("#coins").textContent=state.coins;$("#stars").textContent=state.stars}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+function applySpellingLayout(slotSelector,keySelector,length){
+  const slots=$(slotSelector),keys=$(keySelector);
+  if(!slots||!keys)return;
+  slots.classList.remove("slots-6","slots-7","slots-8");
+  keys.classList.remove("keys-long");
+  if(length>=6)slots.classList.add("slots-"+Math.min(length,8));
+  if(length>=6)keys.classList.add("keys-long");
+}
+
 function voices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)||/English/i.test(v.name))}
 function loadVoices(){const v=voices();$("#voiceSelect").innerHTML=v.map(x=>`<option>${x.name}</option>`).join("");if(v.length){voiceName=voiceName||v[0].name;$("#voiceSelect").value=voiceName}}
 function speak(t,r=voiceRate){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).toLowerCase()),v=voices().find(x=>x.name===voiceName)||voices()[0];if(v)u.voice=v;u.lang=v?.lang||"en-US";u.rate=r;speechSynthesis.speak(u)}
@@ -97,11 +107,11 @@ function nextMonsterRound(){
   $("#monsterRound").textContent=`รอบ ${monsterState.round}/${monsterState.total}`;
   $("#monsterLives").textContent="❤️❤️❤️";
   $("#monsterTimer").textContent="⏱️ 16";
-  $("#monsterPic").textContent=monsterState.word.pic;
+  $("#monsterPic").textContent=monsterState.word.pic;applySpellingLayout("#monsterSlots","#monsterLetters",monsterState.word.word.length);
   $("#monsterMessage").textContent="สัตว์ประหลาดกำลังมา!";
   $("#monsterSlots").innerHTML=monsterState.word.word.split("").map(()=>'<span class="slot"></span>').join("");
   $("#monsterLetters").innerHTML=shuffle(monsterState.word.word.toUpperCase().split("")).map(l=>`<button class="monster-letter" data-l="${l}">${l}</button>`).join("");
-  $$(".monster-letter").forEach(b=>b.onclick=()=>monsterPress(b));
+  $$(".monster-letter").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();monsterPress(b)},{passive:false}));
 
   setTimeout(()=>speak(monsterState.word.word),250);
   monsterState.timer=setInterval(()=>{
@@ -223,7 +233,7 @@ class World extends Phaser.Scene{
  openChest(){if(this.chestOpened)return;this.chestOpened=true;state.chestsOpened=(state.chestsOpened||0)+1;state.coins+=10;state.stars+=2;save();this.chest.setTint(0xfff2a8);showRewardToast("เปิดหีบสำเร็จ! 🪙 +10 ⭐ +2");speak("treasure",.82)}
  openGate(){
   if(this.modal)return;this.modal=true;this.physics.pause();built=[];
-  const it=WORDS[state.words%WORDS.length];$("#gatePic").textContent=it.pic;$("#slots").innerHTML=it.word.split("").map(()=>'<span class="slot"></span>').join("");$("#letters").innerHTML=shuffle(it.word.toUpperCase().split("")).map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join("");$("#message").textContent="";$$(".letter").forEach(b=>b.onclick=()=>pressLetter(b,it));$("#gateModal").classList.remove("hidden");setTimeout(()=>speak(it.word),200)
+  const it=WORDS[state.words%WORDS.length];$("#gatePic").textContent=it.pic;applySpellingLayout("#slots","#letters",it.word.length);$("#slots").innerHTML=it.word.split("").map(()=>'<span class="slot"></span>').join("");$("#letters").innerHTML=shuffle(it.word.toUpperCase().split("")).map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join("");$("#message").textContent="";$$(".letter").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();pressLetter(b,it)},{passive:false}));$("#gateModal").classList.remove("hidden");setTimeout(()=>speak(it.word),200)
  }
 }
 
@@ -315,7 +325,154 @@ class Stage2 extends Phaser.Scene{
     showRewardToast("ผ่าน Stage 2! ⭐ +3");
     speak("great job",.82);
     this.finish.setTint(0x99ff99);
+    this.physics.pause();
+    setTimeout(()=>startStage3(),1100);
   }
+}
+
+
+class Stage3 extends Phaser.Scene{
+  constructor(){super("Stage3")}
+  preload(){
+    this.load.image("bg3","background.png");
+    this.load.spritesheet("heroes3","heroes.png",{frameWidth:128,frameHeight:128});
+    this.load.image("coin3","coin.png");
+    this.load.image("stone3","stone-platform.png");
+    this.load.image("finish3","checkpoint.png");
+    this.load.image("chest3","chest.png");
+  }
+  create(){
+    stage2Scene=this;
+    this.physics.world.setBounds(0,0,3700,540);
+    this.cameras.main.setBounds(0,0,3700,540);
+
+    this.add.rectangle(1850,270,3700,540,0x31445c);
+    this.add.image(800,270,"bg3").setDisplaySize(1600,900).setScrollFactor(.1).setTint(0x667788).setAlpha(.38);
+    this.add.image(2400,270,"bg3").setDisplaySize(1600,900).setScrollFactor(.1).setTint(0x667788).setAlpha(.38);
+
+    const ground=this.add.rectangle(1850,505,3700,70,0x55545a);
+    this.physics.add.existing(ground,true);
+
+    this.platforms=this.physics.add.staticGroup();
+    [[380,405,190],[720,340,200],[1050,285,170],[1360,365,230],[1720,310,190],[2070,250,175],[2430,355,230],[2820,300,200],[3190,370,220],[3480,315,180]].forEach(([x,y,w])=>{
+      const p=this.physics.add.staticImage(x,y,"stone3").setDisplaySize(w,72).setTint(0xb5b5c0);
+      p.refreshBody();p.body.setSize(w,58).setOffset(0,8);this.platforms.add(p);
+    });
+
+    const row=state.character==="girl"?1:0;
+    this.hero=this.physics.add.sprite(100,390,"heroes3",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
+    this.hero.body.setSize(56,96).setOffset(36,20);
+    this.physics.add.collider(this.hero,ground);this.physics.add.collider(this.hero,this.platforms);
+    this.anims.create({key:"walk3",frames:[{key:"heroes3",frame:row*4+1},{key:"heroes3",frame:row*4+2}],frameRate:8,repeat:-1});
+
+    this.coins=this.physics.add.group();
+    [300,520,780,990,1260,1510,1850,2160,2490,2760,3050,3370].forEach((x,i)=>{
+      const c=this.coins.create(x,335-(i%3)*42,"coin3").setScale(.55);c.body.setAllowGravity(false);
+    });
+    this.physics.add.overlap(this.hero,this.coins,(h,c)=>{c.disableBody(true,true);state.coins++;save();updateStage2Hud()});
+
+    this.chest=this.physics.add.staticImage(2450,410,"chest3").setScale(.42);
+    this.physics.add.overlap(this.hero,this.chest,()=>{
+      if(this.chestDone)return;this.chestDone=true;state.coins+=12;state.stars++;save();updateStage2Hud();showRewardToast("Cave Treasure! 🪙 +12 ⭐ +1");this.chest.setTint(0xffffaa);
+    });
+
+    this.finish=this.physics.add.staticImage(3500,370,"finish3").setScale(.5);
+    this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
+    this.keys={left:false,right:false};
+    this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
+    updateStage2Hud();
+  }
+  update(){
+    const s=270;
+    if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk3",true)}
+    else if(this.keys.right){this.hero.setVelocityX(s);this.hero.setFlipX(false);this.hero.anims.play("walk3",true)}
+    else{this.hero.setVelocityX(0);this.hero.anims.stop();this.hero.setFrame((state.character==="girl"?1:0)*4)}
+  }
+  finishStage(){
+    if(this.finished)return;this.finished=true;state.stars+=3;state.stage=4;save();updateStage2Hud();
+    showRewardToast("ผ่าน Stone Cave! ⭐ +3");speak("great job",.82);this.physics.pause();
+    setTimeout(()=>startStage4(),1100);
+  }
+}
+
+class Stage4 extends Phaser.Scene{
+  constructor(){super("Stage4")}
+  preload(){
+    this.load.image("bg4","background.png");
+    this.load.spritesheet("heroes4","heroes.png",{frameWidth:128,frameHeight:128});
+    this.load.image("coin4","coin.png");
+    this.load.image("stone4","stone-platform.png");
+    this.load.image("finish4","gate.png");
+  }
+  create(){
+    stage2Scene=this;
+    this.physics.world.setBounds(0,0,3900,540);
+    this.cameras.main.setBounds(0,0,3900,540);
+
+    this.add.rectangle(1950,270,3900,540,0x9fd7ff);
+    this.add.image(800,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
+    this.add.image(2400,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
+    this.add.image(3650,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
+
+    const ground=this.add.rectangle(1950,505,3900,70,0x8a6348);
+    this.physics.add.existing(ground,true);
+
+    this.platforms=this.physics.add.staticGroup();
+    [[420,400,180],[770,340,210],[1130,385,185],[1470,300,210],[1830,360,240],[2200,280,190],[2550,350,210],[2910,260,180],[3230,340,220],[3570,300,190]].forEach(([x,y,w])=>{
+      const p=this.physics.add.staticImage(x,y,"stone4").setDisplaySize(w,72);
+      p.refreshBody();p.body.setSize(w,58).setOffset(0,8);this.platforms.add(p);
+    });
+
+    const row=state.character==="girl"?1:0;
+    this.hero=this.physics.add.sprite(100,390,"heroes4",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
+    this.hero.body.setSize(56,96).setOffset(36,20);
+    this.physics.add.collider(this.hero,ground);this.physics.add.collider(this.hero,this.platforms);
+    this.anims.create({key:"walk4",frames:[{key:"heroes4",frame:row*4+1},{key:"heroes4",frame:row*4+2}],frameRate:8,repeat:-1});
+
+    this.coins=this.physics.add.group();
+    [300,560,840,1080,1390,1660,1990,2300,2640,2940,3260,3500].forEach((x,i)=>{
+      const c=this.coins.create(x,330-(i%4)*35,"coin4").setScale(.55);c.body.setAllowGravity(false);
+    });
+    this.physics.add.overlap(this.hero,this.coins,(h,c)=>{c.disableBody(true,true);state.coins++;save();updateStage2Hud()});
+
+    this.finish=this.physics.add.staticImage(3650,365,"finish4").setScale(.48);
+    this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
+    this.keys={left:false,right:false};
+    this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
+    updateStage2Hud();
+  }
+  update(){
+    const s=275;
+    if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk4",true)}
+    else if(this.keys.right){this.hero.setVelocityX(s);this.hero.setFlipX(false);this.hero.anims.play("walk4",true)}
+    else{this.hero.setVelocityX(0);this.hero.anims.stop();this.hero.setFrame((state.character==="girl"?1:0)*4)}
+  }
+  finishStage(){
+    if(this.finished)return;this.finished=true;state.stars+=5;state.stage=5;save();updateStage2Hud();
+    showRewardToast("ผ่าน Castle Path! 🏆 ⭐ +5");speak("excellent",.82);this.finish.setTint(0xaaffaa);this.physics.pause();
+  }
+}
+
+function startStage3(){
+  $("#extraStageLabel").textContent="🪨 Stage 3";
+  $("#extraStageTitle").textContent="🕳️ Stone Cave";
+  $("#extraStageSubtitle").textContent="สำรวจถ้ำ เก็บสมบัติ และหาทางออก";
+  if(stage2Game){stage2Game.destroy(true);stage2Game=null}
+  show("stage2Screen");
+  stage2Game=new Phaser.Game({type:Phaser.AUTO,parent:"stage2Game",width:960,height:540,backgroundColor:"#31445c",
+    physics:{default:"arcade",arcade:{gravity:{y:1400},debug:false}},scene:[Stage3],
+    scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:960,height:540,expandParent:true}});
+}
+
+function startStage4(){
+  $("#extraStageLabel").textContent="🏰 Stage 4";
+  $("#extraStageTitle").textContent="👑 Castle Path";
+  $("#extraStageSubtitle").textContent="ผ่านเส้นทางปราสาทเพื่อรับรางวัลใหญ่";
+  if(stage2Game){stage2Game.destroy(true);stage2Game=null}
+  show("stage2Screen");
+  stage2Game=new Phaser.Game({type:Phaser.AUTO,parent:"stage2Game",width:960,height:540,backgroundColor:"#9fd7ff",
+    physics:{default:"arcade",arcade:{gravity:{y:1400},debug:false}},scene:[Stage4],
+    scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:960,height:540,expandParent:true}});
 }
 
 function updateStage2Hud(){
@@ -324,6 +481,9 @@ function updateStage2Hud(){
 }
 
 function startStage2(){
+  $("#extraStageLabel").textContent="🌤️ Stage 2";
+  $("#extraStageTitle").textContent="🌉 Sky Bridge";
+  $("#extraStageSubtitle").textContent="กระโดดข้ามแท่นหิน เก็บเหรียญ และไปถึงธง";
   if(game){game.destroy(true);game=null}
   if(stage2Game){stage2Game.destroy(true);stage2Game=null}
   show("stage2Screen");
@@ -351,7 +511,10 @@ function pressLetter(b,it){const e=it.word.toUpperCase()[built.length];if(b.data
 },700)}}
 $("#playBtn").onclick=()=>show("characterScreen");
 $("#continueBtn").onclick=()=>{
-  if((state.stage||1)>=2)startStage2();
+  const s=state.stage||1;
+  if(s>=4)startStage4();
+  else if(s===3)startStage3();
+  else if(s===2)startStage2();
   else{show("gameScreen");createGame();}
 };
 $$("[data-character]").forEach(b=>b.onclick=()=>{state.character=b.dataset.character;save();show("gameScreen");createGame()});
