@@ -38,13 +38,13 @@ function bindHoldButton(element,onStart,onEnd){
 const SAVE="englishAdventureV11";
 const WORDS=[{word:"cat",pic:"🐱",sentence:"I see a cat."},{word:"dog",pic:"🐶",sentence:"The dog can run."},{word:"fish",pic:"🐟",sentence:"The fish can swim."},{word:"apple",pic:"🍎",sentence:"I eat an apple."},{word:"bee",pic:"🐝",sentence:"The bee can fly."},{word:"car",pic:"🚗",sentence:"The car is red."},{word:"egg",pic:"🥚",sentence:"This is an egg."},{word:"hat",pic:"🎩",sentence:"I have a hat."},{word:"lion",pic:"🦁",sentence:"The lion is big."},{word:"milk",pic:"🥛",sentence:"I drink milk."}];
 const LETTER={A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"gee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"ell",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"are",S:"ess",T:"tee"};
-let state;try{state=Object.assign({coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0},JSON.parse(localStorage.getItem(SAVE)||"{}"))}catch{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0}}
+let state;try{state=Object.assign({coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0,stage:1},JSON.parse(localStorage.getItem(SAVE)||"{}"))}catch{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0,stage:1}}
 let game=null,scene=null,voiceName="",voiceRate=.78,built=[];
 function save(){state.lastPlayed=new Date().toISOString();localStorage.setItem(SAVE,JSON.stringify(state));updateHud()}
 function show(id){
   $$(".screen").forEach(x=>x.classList.remove("active"));
   $("#"+id).classList.add("active");
-  document.body.classList.toggle("game-active",id==="gameScreen"||id==="monsterScreen");
+  document.body.classList.toggle("game-active",id==="gameScreen"||id==="monsterScreen"||id==="stage2Screen");
   if(id==="parentsScreen")renderParents();
   if(id==="settingsScreen")loadVoices();
 }
@@ -198,7 +198,13 @@ class World extends Phaser.Scene{
   const row=state.character==="girl"?1:0;this.hero=this.physics.add.sprite(state.checkpointReached?1860:100,380,"heroes",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
   this.hero.body.setSize(56,96).setOffset(36,20);this.physics.add.collider(this.hero,ground);this.physics.add.collider(this.hero,this.platforms);
   this.anims.create({key:"walk",frames:[{key:"heroes",frame:row*4+1},{key:"heroes",frame:row*4+2}],frameRate:8,repeat:-1});
-  this.coins=this.physics.add.group();[350,530,740,980,1210,1490,1780,2100,2420,2660].forEach((x,i)=>{const c=this.coins.create(x,360-(i%3)*38,"coin").setScale(.55);c.body.setAllowGravity(false);c.setData("taken",false)});
+  this.coins=this.physics.add.group();
+  [350,530,740,980,1210,1490,1780,2100,2420,2660].forEach((x,i)=>{
+    if(state.checkpointReached && x<1860)return;
+    const c=this.coins.create(x,360-(i%3)*38,"coin").setScale(.55);
+    c.body.setAllowGravity(false);
+    c.setData("taken",false);
+  });
   this.physics.add.overlap(this.hero,this.coins,(h,c)=>{if(c.getData("taken"))return;c.setData("taken",true);c.disableBody(true,true);state.coins++;save()});
   this.checkpoint=this.physics.add.staticImage(1860,360,"checkpoint").setScale(.45);this.physics.add.overlap(this.hero,this.checkpoint,()=>this.reachCheckpoint());
   this.chest=this.physics.add.staticImage(2480,395,"chest").setScale(.45);this.physics.add.overlap(this.hero,this.chest,()=>this.openChest());
@@ -220,13 +226,134 @@ class World extends Phaser.Scene{
   const it=WORDS[state.words%WORDS.length];$("#gatePic").textContent=it.pic;$("#slots").innerHTML=it.word.split("").map(()=>'<span class="slot"></span>').join("");$("#letters").innerHTML=shuffle(it.word.toUpperCase().split("")).map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join("");$("#message").textContent="";$$(".letter").forEach(b=>b.onclick=()=>pressLetter(b,it));$("#gateModal").classList.remove("hidden");setTimeout(()=>speak(it.word),200)
  }
 }
+
+let stage2Game=null,stage2Scene=null;
+
+class Stage2 extends Phaser.Scene{
+  constructor(){super("Stage2")}
+  preload(){
+    this.load.image("bg2","background.png");
+    this.load.spritesheet("heroes2","heroes.png",{frameWidth:128,frameHeight:128});
+    this.load.image("coin2","coin.png");
+    this.load.image("stone2","stone-platform.png");
+    this.load.image("checkpoint2","checkpoint.png");
+  }
+  create(){
+    stage2Scene=this;
+    this.physics.world.setBounds(0,0,3600,540);
+    this.cameras.main.setBounds(0,0,3600,540);
+
+    this.add.image(800,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
+    this.add.image(2400,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
+    this.add.image(3400,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
+
+    const ground=this.add.rectangle(1800,505,3600,70,0x8b5a36);
+    this.physics.add.existing(ground,true);
+
+    this.platforms=this.physics.add.staticGroup();
+    [
+      [420,410,180],[760,350,190],[1110,300,185],[1450,370,210],
+      [1810,320,190],[2170,390,230],[2580,330,190],[3000,275,210],[3340,390,200]
+    ].forEach(([x,y,w])=>{
+      const p=this.physics.add.staticImage(x,y,"stone2").setDisplaySize(w,72);
+      p.refreshBody();
+      p.body.setSize(w,58).setOffset(0,8);
+      this.platforms.add(p);
+    });
+
+    const row=state.character==="girl"?1:0;
+    this.hero=this.physics.add.sprite(110,390,"heroes2",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
+    this.hero.body.setSize(56,96).setOffset(36,20);
+    this.physics.add.collider(this.hero,ground);
+    this.physics.add.collider(this.hero,this.platforms);
+
+    this.anims.create({
+      key:"walk2",
+      frames:[{key:"heroes2",frame:row*4+1},{key:"heroes2",frame:row*4+2}],
+      frameRate:8,repeat:-1
+    });
+
+    this.coins=this.physics.add.group();
+    [300,520,710,920,1180,1380,1660,1930,2280,2500,2800,3120,3400].forEach((x,i)=>{
+      const c=this.coins.create(x,340-(i%4)*34,"coin2").setScale(.55);
+      c.body.setAllowGravity(false);
+    });
+    this.physics.add.overlap(this.hero,this.coins,(h,c)=>{
+      c.disableBody(true,true);
+      state.coins++;
+      save();
+      updateStage2Hud();
+    });
+
+    this.finish=this.physics.add.staticImage(3430,370,"checkpoint2").setScale(.5);
+    this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
+
+    this.keys={left:false,right:false};
+    this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
+    updateStage2Hud();
+  }
+
+  update(){
+    const speed=270;
+    if(this.keys.left){
+      this.hero.setVelocityX(-speed);this.hero.setFlipX(true);this.hero.anims.play("walk2",true);
+    }else if(this.keys.right){
+      this.hero.setVelocityX(speed);this.hero.setFlipX(false);this.hero.anims.play("walk2",true);
+    }else{
+      this.hero.setVelocityX(0);this.hero.anims.stop();
+      this.hero.setFrame((state.character==="girl"?1:0)*4);
+    }
+  }
+
+  finishStage(){
+    if(this.finished)return;
+    this.finished=true;
+    state.stars+=3;
+    state.stage=3;
+    save();
+    updateStage2Hud();
+    showRewardToast("ผ่าน Stage 2! ⭐ +3");
+    speak("great job",.82);
+    this.finish.setTint(0x99ff99);
+  }
+}
+
+function updateStage2Hud(){
+  $("#stage2Coins").textContent=state.coins;
+  $("#stage2Stars").textContent=state.stars;
+}
+
+function startStage2(){
+  if(game){game.destroy(true);game=null}
+  if(stage2Game){stage2Game.destroy(true);stage2Game=null}
+  show("stage2Screen");
+  stage2Game=new Phaser.Game({
+    type:Phaser.AUTO,
+    parent:"stage2Game",
+    width:960,height:540,
+    backgroundColor:"#9edfff",
+    physics:{default:"arcade",arcade:{gravity:{y:1400},debug:false}},
+    scene:[Stage2],
+    scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:960,height:540,expandParent:true}
+  });
+}
+
 function createGame(){
  if(game){game.destroy(true);game=null}
  game=new Phaser.Game({type:Phaser.AUTO,parent:"game",width:960,height:540,backgroundColor:"#8bd2ff",physics:{default:"arcade",arcade:{gravity:{y:1400},debug:false}},scene:[World],scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:960,height:540,expandParent:true}});
 }
-function pressLetter(b,it){const e=it.word.toUpperCase()[built.length];if(b.dataset.l!==e){state.gateWrong=(state.gateWrong||0)+1;save();$("#message").textContent="ลองอีกครั้งนะ";return}b.disabled=true;built.push(e);$$(".slot")[built.length-1].textContent=e;if(built.length===it.word.length){state.stars++;state.words++;state.gateCorrect=(state.gateCorrect||0)+1;if(!state.unlocked.includes(it.word))state.unlocked.push(it.word);state.mastery[it.word]=Math.min(100,masteryFor(it.word)+15);save();$("#message").textContent="เปิดประตูสำเร็จ! ⭐";setTimeout(()=>{$("#gateModal").classList.add("hidden");scene.physics.resume();scene.modal=false;scene.gate.disableBody(true,true);scene.hero.x+=120},700)}}
+function pressLetter(b,it){const e=it.word.toUpperCase()[built.length];if(b.dataset.l!==e){state.gateWrong=(state.gateWrong||0)+1;save();$("#message").textContent="ลองอีกครั้งนะ";return}b.disabled=true;built.push(e);$$(".slot")[built.length-1].textContent=e;if(built.length===it.word.length){state.stars++;state.words++;state.gateCorrect=(state.gateCorrect||0)+1;if(!state.unlocked.includes(it.word))state.unlocked.push(it.word);state.mastery[it.word]=Math.min(100,masteryFor(it.word)+15);save();$("#message").textContent="เปิดประตูสำเร็จ! ⭐";setTimeout(()=>{
+  $("#gateModal").classList.add("hidden");
+  if(scene){scene.physics.resume();scene.modal=false;}
+  state.stage=2;
+  save();
+  startStage2();
+},700)}}
 $("#playBtn").onclick=()=>show("characterScreen");
-$("#continueBtn").onclick=()=>{show("gameScreen");createGame()};
+$("#continueBtn").onclick=()=>{
+  if((state.stage||1)>=2)startStage2();
+  else{show("gameScreen");createGame();}
+};
 $$("[data-character]").forEach(b=>b.onclick=()=>{state.character=b.dataset.character;save();show("gameScreen");createGame()});
 $("#monsterBtn").onclick=startMonsterEscape;$("#bookBtn").onclick=()=>{renderBook();show("bookScreen")};$("#parentsBtn").onclick=()=>show("parentsScreen");$("#settingsBtn").onclick=()=>show("settingsScreen");
 $("#homeBtn").onclick=()=>{if(game){game.destroy(true);game=null}show("menuScreen")};$$(".back").forEach(b=>b.onclick=()=>show("menuScreen"));
@@ -235,9 +362,18 @@ bindHoldButton($("#right"),()=>{if(scene)scene.keys.right=true},()=>{if(scene)sc
 bindHoldButton($("#jump"),()=>{
   if(scene&&scene.hero&&scene.hero.body.blocked.down)scene.hero.setVelocityY(-620);
 },()=>{});
+$("#stage2HomeBtn").onclick=()=>{
+  if(stage2Game){stage2Game.destroy(true);stage2Game=null}
+  show("menuScreen");
+};
+bindHoldButton($("#stage2Left"),()=>{if(stage2Scene)stage2Scene.keys.left=true},()=>{if(stage2Scene)stage2Scene.keys.left=false});
+bindHoldButton($("#stage2Right"),()=>{if(stage2Scene)stage2Scene.keys.right=true},()=>{if(stage2Scene)stage2Scene.keys.right=false});
+bindHoldButton($("#stage2Jump"),()=>{
+  if(stage2Scene&&stage2Scene.hero&&stage2Scene.hero.body.blocked.down)stage2Scene.hero.setVelocityY(-620);
+},()=>{});
 $("#hearWord").onclick=()=>speak(WORDS[state.words%WORDS.length].word);$("#hearSpell").onclick=()=>spell(WORDS[state.words%WORDS.length].word);
 $("#voiceSelect").onchange=e=>voiceName=e.target.value;$("#voiceRate").oninput=e=>voiceRate=Number(e.target.value);$("#testVoice").onclick=()=>speak("apple");speechSynthesis.onvoiceschanged=loadVoices;
-$("#resetBtn").onclick=()=>{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0};save();renderParents()};
+$("#resetBtn").onclick=()=>{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0,stage:1};save();renderParents()};
 $("#monsterHomeBtn").onclick=()=>{clearInterval(monsterState.timer);show("menuScreen")};
 $("#monsterHearWord").onclick=()=>monsterState.word&&speak(monsterState.word.word);
 $("#monsterHearSpell").onclick=()=>monsterState.word&&spell(monsterState.word.word);

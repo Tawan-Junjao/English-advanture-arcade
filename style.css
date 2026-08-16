@@ -143,3 +143,31 @@ body.game-active{
   .slot{width:52px;height:58px;font-size:1.65rem}
   .letter,.monster-letter{width:64px;height:64px;font-size:1.5rem}
 }
+
+/* V11.5.2 Stage 2 */
+.stage2-wrap{
+  min-height:calc(100dvh - 90px);
+  background:linear-gradient(#b9e9ff,#eef9d9);
+  border-radius:0 0 24px 24px;
+  padding:10px;
+}
+.stage2-title{
+  text-align:center;
+  background:#ffffffdc;
+  border-radius:18px;
+  padding:8px 12px;
+  margin-bottom:8px;
+}
+.stage2-title h2{margin:0}
+.stage2-title p{margin:4px 0;color:#62708a}
+#stage2Game canvas{
+  display:block;
+  width:100%!important;
+  height:auto!important;
+  border-radius:20px;
+  touch-action:none!important;
+}
+.stage2-controls{
+  position:sticky;
+  bottom:calc(env(safe-area-inset-bottom) + 6px);
+}
