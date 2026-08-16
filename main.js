@@ -38,7 +38,7 @@ function bindHoldButton(element,onStart,onEnd){
 const SAVE="englishAdventureV11";
 const WORDS=[{word:"cat",pic:"🐱",sentence:"I see a cat."},{word:"dog",pic:"🐶",sentence:"The dog can run."},{word:"fish",pic:"🐟",sentence:"The fish can swim."},{word:"apple",pic:"🍎",sentence:"I eat an apple."},{word:"bee",pic:"🐝",sentence:"The bee can fly."},{word:"car",pic:"🚗",sentence:"The car is red."},{word:"egg",pic:"🥚",sentence:"This is an egg."},{word:"hat",pic:"🎩",sentence:"I have a hat."},{word:"lion",pic:"🦁",sentence:"The lion is big."},{word:"milk",pic:"🥛",sentence:"I drink milk."}];
 const LETTER={A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"gee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"ell",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"are",S:"ess",T:"tee"};
-let state;try{state=Object.assign({coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:""},JSON.parse(localStorage.getItem(SAVE)||"{}"))}catch{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:""}}
+let state;try{state=Object.assign({coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0},JSON.parse(localStorage.getItem(SAVE)||"{}"))}catch{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0}}
 let game=null,scene=null,voiceName="",voiceRate=.78,built=[];
 function save(){state.lastPlayed=new Date().toISOString();localStorage.setItem(SAVE,JSON.stringify(state));updateHud()}
 function show(id){
@@ -183,9 +183,10 @@ function monsterCaught(){
   $("#monsterRetry").onclick=()=>{monsterState.round--;nextMonsterRound()};
 }
 
+function showRewardToast(text){const old=document.querySelector(".reward-toast");if(old)old.remove();const el=document.createElement("div");el.className="reward-toast";el.textContent=text;document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 class World extends Phaser.Scene{
  constructor(){super("World")}
- preload(){this.load.image("bg","background.png");this.load.spritesheet("heroes","heroes.png",{frameWidth:128,frameHeight:128});this.load.image("coin","coin.png");this.load.image("gate","gate.png")}
+ preload(){this.load.image("bg","background.png");this.load.spritesheet("heroes","heroes.png",{frameWidth:128,frameHeight:128});this.load.image("coin","coin.png");this.load.image("gate","gate.png");this.load.image("checkpoint","checkpoint.png");this.load.image("chest","chest.png");this.load.image("stone","stone-platform.png")}
  create(){
   scene=this;this.physics.world.setBounds(0,0,3200,540);this.cameras.main.setBounds(0,0,3200,540);
   this.add.image(800,270,"bg").setDisplaySize(1600,900).setScrollFactor(.15);
@@ -193,14 +194,15 @@ class World extends Phaser.Scene{
   const ground=this.add.rectangle(1600,500,3200,80,0x8b5a36);this.physics.add.existing(ground,true);
   this.add.rectangle(1600,455,3200,18,0x6fc64f);
   this.platforms=this.physics.add.staticGroup();
-  [[650,390,180],[1120,350,190],[1600,400,220],[2200,360,190]].forEach(([x,y,w])=>{const p=this.add.rectangle(x,y,w,28,0x6fc64f);this.physics.add.existing(p,true);this.platforms.add(p)});
-  const row=state.character==="girl"?1:0;this.hero=this.physics.add.sprite(100,380,"heroes",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
+  [[650,390,190],[1120,350,200],[1600,400,230],[2200,360,200]].forEach(([x,y,w])=>{const p=this.physics.add.staticImage(x,y,"stone").setDisplaySize(w,72);p.refreshBody();this.platforms.add(p)});
+  const row=state.character==="girl"?1:0;this.hero=this.physics.add.sprite(state.checkpointReached?1860:100,380,"heroes",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
   this.hero.body.setSize(56,96).setOffset(36,20);this.physics.add.collider(this.hero,ground);this.physics.add.collider(this.hero,this.platforms);
   this.anims.create({key:"walk",frames:[{key:"heroes",frame:row*4+1},{key:"heroes",frame:row*4+2}],frameRate:8,repeat:-1});
   this.coins=this.physics.add.group();[350,530,740,980,1210,1490,1780,2100,2420,2660].forEach((x,i)=>{const c=this.coins.create(x,360-(i%3)*38,"coin").setScale(.55);c.body.setAllowGravity(false);c.setData("taken",false)});
   this.physics.add.overlap(this.hero,this.coins,(h,c)=>{if(c.getData("taken"))return;c.setData("taken",true);c.disableBody(true,true);state.coins++;save()});
-  this.gate=this.physics.add.staticImage(2850,380,"gate").setScale(.5);
-  this.physics.add.overlap(this.hero,this.gate,()=>this.openGate());
+  this.checkpoint=this.physics.add.staticImage(1860,360,"checkpoint").setScale(.45);this.physics.add.overlap(this.hero,this.checkpoint,()=>this.reachCheckpoint());
+  this.chest=this.physics.add.staticImage(2480,395,"chest").setScale(.45);this.physics.add.overlap(this.hero,this.chest,()=>this.openChest());
+  this.gate=this.physics.add.staticImage(2850,380,"gate").setScale(.5);this.physics.add.overlap(this.hero,this.gate,()=>this.openGate());
   this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
   this.keys={left:false,right:false};
  }
@@ -211,6 +213,8 @@ class World extends Phaser.Scene{
   else if(this.keys.right){this.hero.setVelocityX(speed);this.hero.setFlipX(false);this.hero.anims.play("walk",true)}
   else{this.hero.setVelocityX(0);this.hero.anims.stop();this.hero.setFrame((state.character==="girl"?1:0)*4)}
  }
+ reachCheckpoint(){if(this.checkpointDone)return;this.checkpointDone=true;state.checkpointReached=true;state.stars++;save();this.checkpoint.setTint(0x99ff99);showRewardToast("Checkpoint! ⭐ +1");speak("checkpoint",.82)}
+ openChest(){if(this.chestOpened)return;this.chestOpened=true;state.chestsOpened=(state.chestsOpened||0)+1;state.coins+=10;state.stars+=2;save();this.chest.setTint(0xfff2a8);showRewardToast("เปิดหีบสำเร็จ! 🪙 +10 ⭐ +2");speak("treasure",.82)}
  openGate(){
   if(this.modal)return;this.modal=true;this.physics.pause();built=[];
   const it=WORDS[state.words%WORDS.length];$("#gatePic").textContent=it.pic;$("#slots").innerHTML=it.word.split("").map(()=>'<span class="slot"></span>').join("");$("#letters").innerHTML=shuffle(it.word.toUpperCase().split("")).map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join("");$("#message").textContent="";$$(".letter").forEach(b=>b.onclick=()=>pressLetter(b,it));$("#gateModal").classList.remove("hidden");setTimeout(()=>speak(it.word),200)
@@ -233,7 +237,7 @@ bindHoldButton($("#jump"),()=>{
 },()=>{});
 $("#hearWord").onclick=()=>speak(WORDS[state.words%WORDS.length].word);$("#hearSpell").onclick=()=>spell(WORDS[state.words%WORDS.length].word);
 $("#voiceSelect").onchange=e=>voiceName=e.target.value;$("#voiceRate").oninput=e=>voiceRate=Number(e.target.value);$("#testVoice").onclick=()=>speak("apple");speechSynthesis.onvoiceschanged=loadVoices;
-$("#resetBtn").onclick=()=>{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:""};save();renderParents()};
+$("#resetBtn").onclick=()=>{state={coins:0,stars:0,words:0,character:"boy",unlocked:[],mastery:{},reviewCorrect:0,reviewTotal:0,gateCorrect:0,gateWrong:0,monsterWins:0,monsterLosses:0,lastPlayed:"",checkpointReached:false,chestsOpened:0};save();renderParents()};
 $("#monsterHomeBtn").onclick=()=>{clearInterval(monsterState.timer);show("menuScreen")};
 $("#monsterHearWord").onclick=()=>monsterState.word&&speak(monsterState.word.word);
 $("#monsterHearSpell").onclick=()=>monsterState.word&&spell(monsterState.word.word);
