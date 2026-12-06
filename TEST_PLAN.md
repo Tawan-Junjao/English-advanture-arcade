@@ -1,0 +1,266 @@
+# TEST_PLAN — English Adventure Arcade
+
+## ผลรอบที่ 7 ที่รันจริง — 2026-12-06
+
+- Windows Nodev24.22.3:230/230ผ่าน ไม่มีfail/skip (เดิม199+ใหม่31), syntax12ไฟล์ผ่าน, gitdiffcheckผ่าน; mainต่างจากรอบ6เฉพาะloader guards/preview error/ready signal;57ไฟล์ป้องกันhashตรงรอบ6
+- tests/offline-game.test.cjs 19กรณี: manifest61/vendorhash, installก่อนactivate, fresh workerอ่านทุกไฟล์ออฟไลน์, root/index/query, scopeและURLอื่น, 404/MIMEผิด/hashผิด, partial/retry, updateเสียคงcacheเก่า, eviction/corruption, Thaierrornavigation, quota, MP3range, prepareร่วมกัน, scene loaderror/missingtexture/timeout/cleanup/complete
+- tests/boot-offline-client.test.cjs 12กรณี: dependency/ภาพ/Phaserผิดรุ่น/initไม่สำเร็จ/retry, readyเฉพาะครบและcontrolled, insecure/registrationfail/partial/waitingupdate/wrongbuild โดยไม่อ่านเขียนเซฟ
+- BrowserบนWindowsที่localhost8770/arcade/:hashCache61/61;decodePNG10และMP3 41,minRMS.07394594;เปิดContinueStage1/2/3/4และดูภาพจริงครบ
+- Faultserver HTTP503ที่Phaser/ภาพ:แสดงerrorและลองใหม่ได้;ภาพหายระหว่างเข้าStage4หยุดcreateพร้อมretry,cache60/61ไม่พร้อม,คืนserver/repairได้61/61และเข้าStage4ได้
+- ปิดแท็บเกม/หน้าทดสอบทั้งหมด แล้วหยุดprocessserver8770จริง เปิดแท็บใหม่ที่path/arcade/:เมนู/Settingsพร้อม61/ContinueCastle Pathและreloadซ้ำสำเร็จ Dashboard137เหรียญ42ดาวwords14/review80%; ไม่ใช่การปิดWi-Fiหรือrestartbrowserapp
+- หลังเปิดserverเพื่ออ่านfixture rawเซฟstage4ก่อน/หลังfault/coldstart/reloadตรงทุกbyte รวมrate.72,mastery,cursor,rewardIDsและunknown fields;อีกorigin8771ใช้fixturestage3ยืนยันbootfailไม่เปลี่ยนrawและretryเข้าถ้ำได้
+- viewportร้องขอ375×667:documentclient/scrollwidth360เท่ากัน (scrollbar),ปุ่มprepareสูง53.33px,status61/61เข้าถึงได้ผ่านการเลื่อน viewportคืนค่าแล้ว ไม่ใช่Safariจริง
+- ยังไม่ทดสอบSafari/iPhone/iPadจริง,Wi-Fiปิด/airplanemodeจริง,restartbrowserapp/OS,iOSstorageeviction/Private Browsing,ฟังโดยมนุษย์,เล่นphysics/multi-touchครบ4ด่าน,เซฟผู้เล่นจริงหรือproductionupgrade
+
+### วิธีรันรอบที่ 7 ซ้ำ
+
+1. ในcheckoutรัน node tools/build-offline.cjs หลังเปลี่ยนruntime จากนั้น node --test tests/*.test.cjs
+2. เปิดออนไลน์ทั่วไปด้วย node tools/serve.cjs 8770 แล้วไป http://127.0.0.1:8770/ รอSettingsแสดงพร้อม61ไฟล์ ปิดแท็บ หยุดserver แล้วเปิดURLเดิมใหม่ ตรวจContinue/reload ข้อมูลเดิม
+3. สำหรับfault fixturesเท่านั้นใช้ node tests/serve-offline.cjs 8770 และเปิด http://127.0.0.1:8770/arcade/tests/offline-round7-manual.html; 8771ใช้แยกbootstrapfaultก่อนมีworker สำรองrawก่อนแทนfixture ไม่ใช้กับโดเมนเกมจริง
+4. บนSafariเครื่องจริงที่ได้รับอนุญาต:เปิดHTTPSURLเดิมออนไลน์รอพร้อมครบ ปิดแท็บ/ปิดแอป ตัดเน็ต เปิดลิงก์เดิมหรือHome Screen ตรวจทั้ง4ด่าน/ภาพ/เสียง/สองนิ้ว/toolbar/เซฟ จากนั้นทดสอบเน็ตกลับ/อัปเดตโดยไม่ล้างข้อมูลเว็บไซต์
+
+ผลรอบก่อนด้านล่างเป็นประวัติ
+
+## ผลรอบที่ 6 ที่รันจริง — 2026-12-06
+
+- Windows / Node v24.22.3: 199/199 ผ่าน ไม่มี fail/skip (รอบ 5 191 + ใหม่ 8), syntax 7 ผ่าน; diff check ผ่าน เทียบ hash ไฟล์ป้องกัน 24 ไฟล์รวม main/controller/save/CSS/ภาพตรงรอบ 5
+- ตรวจ 38 MP3 เทียบไฟล์ต้นทาง V8.2.5 และ source manifest hash จริง; 5 approved samples ตรง byte; 3 วลีใหม่มีอัตราช่วงออกเสียงประมาณ 1.20–1.29 และ tail .15s; MP3 ทั้ง 41 ผ่านโครงสร้าง/sha/metadata
+- Cache upgrade ใน Node: แคชเก่าครบไม่ทดแทนแคชใหม่, ทุก URL มี version, ไฟล์ใหม่ครบ 41, ขาด 1 แสดง partial, offline ใช้ทุกไฟล์ใหม่, fallback ไม่ใช้เสียงเก่า, ซ่อมโหลดเฉพาะไฟล์ขาด
+- Browser ในแอปบน Windows: decode 41/41, min RMS=.07394594; ตรวจ SHA256 จาก Cache Storage จริง 41/41; เล่น A–Z 26/10 คำ/5 วลีสำเร็จทั้งออนไลน์และปิด loader เสียงจำลอง โดย Piper ครบ ระบบ 0 และ network fetch 0 หลัง precache
+- HTMLAudio อ่าน blob จากแคชแล้วสะกด APPLE ครบ 5 รวม P ซ้ำ; MP3 เสียจำลองเรียกเสียงระบบติดตั้งจริงครบ 5 (ไม่ได้ใช้ fakeSystem); Stop หลังเริ่ม A/B ยัง idle เมื่อรอ 3s
+- Browser legacy-cache fixture เป็น sentinel 41 รายการ ไม่ใช่ไฟล์ MP3 เก่า: เตรียมได้ใหม่ 41/41; ลบ Z ใน origin ทดสอบได้ partial 40/41, กลับออนไลน์ซ่อมแล้ว hash ตรง 41/41 แคชเก่ายังครบ
+- Fixture mode=auto, rate=.72, stage3, coins137/stars42/words14 พร้อม mastery/cursor/reward IDs/unknown fields: raw string ก่อนและหลังเปิดเกม ฟัง APPLE ดู Dashboard และ reload ตรงทุก byte; Dashboard Review80%/Monster75%/Mastery62%; console error/warn ไม่พบในแท็บที่ตรวจ
+- ยังไม่ทดสอบ: Safari/iPhone/iPad จริง, ฟังคุณภาพโดยมนุษย์, ปิด Wi-Fi จริง/lockscreen/background จริง, เซฟผู้เล่นจริง, physics และ multi-touch ครบ Stage1–4 ในรอบนี้ ไม่ใช้ผลจำลองแทนรายการเหล่านี้
+
+### วิธีตรวจรอบที่ 6 ซ้ำ
+
+ใน checkout ใช้ node --test tests/*.test.cjs และ node tools/serve.cjs 8769 แล้วเปิด http://127.0.0.1:8769/tests/audio-round6-manual.html เฉพาะ origin ทดสอบ ปุ่ม fixture สำรอง raw ก่อนแทนข้อมูล ห้ามใช้กับเกมจริง ปุ่ม inspectCaches ตรวจ hash จริง; seedOld/dropZ เป็น fault fixture สำหรับทดสอบเท่านั้น
+
+บน iPhone/iPad ที่ได้รับอนุมัติให้ทดสอบ: เตรียมจน 41/41 ขณะออนไลน์ แล้วฟัง 10 คำ/A–Z/APPLE ซ้ำและวลี ใช้ลำโพงจริงเทียบตัวอย่าง จากนั้นปิดเน็ตขณะหน้าเกมยังเปิด ฟังซ้ำ ทดสอบเปลี่ยนหน้า/พัก/กลับเข้าเกมและ Safari toolbar พร้อมเดิน+กระโดดสองนิ้ว ตรวจเซฟ origin เดิม ไม่ถือว่าเกม cold-start offline ได้
+
+ผลรอบก่อนด้านล่างเป็นประวัติ
+
+Baseline V11.5.3 / `f98e2d8d7b36a6920cde805f128e75395557134f` • 2026-12-06 • ภาษาไทย
+
+## ผลรอบที่ 5 ที่รันจริง
+
+- Node v24.22.3 บน Windows: 191/191 ผ่าน ไม่มี fail/skip (เดิม 157 + เพิ่ม 34); syntax 7 ไฟล์ผ่าน, git diff --check ผ่าน; เทียบ hash ไฟล์คงเดิม 62 ไฟล์
+- primary MP3 แม้มีเสียงระบบ/เซฟ mode เก่า, A–Z ออนไลน์/แคชออฟไลน์, APPLE/P ซ้ำ, คำเดิม 10 + วลี 5, gap 350ms, rate, cancel ระหว่างโหลด/เสียง/gap, hidden และ watchdog
+- fallback เมื่อ MP3 ขาด/เล่นไม่ได้/decoder ผิด/blocked; เสียงระบบล้มเหลวไม่วนซ้ำ; ออฟไลน์ใช้เฉพาะ localService; cache quota/HTML ผิดชนิด/ไม่มี API ไม่รายงานพร้อมเท็จ
+- เซฟโหมดไม่มีค่า/auto/piper/piper-first โหลดแล้วไม่เขียน storage; เปลี่ยนความเร็วคงข้อมูลเรียนรู้/unknown nested fields; เขียนล้มเหลวคง raw
+- browser ในแอป Codex บน Windows: ถอดรหัส 41/41, cache 41/41, A–Z Piper 26/เสียงระบบ 0, คำเดิม Piper 10/ระบบ 0; จำลองปิดตัวโหลดเสียงแล้วยัง A–Z 26 และ HTMLAudio APPLE 5 จากแคชโดย fetch 0
+- MP3 เสียและออฟไลน์แบบจำลอง ใช้เสียงระบบติดตั้งจริงอ่าน APPLE สำเร็จ 5 เสียง (ไม่ได้ใช้ fakeSystem); Stop คง idle หลังรอ 3s; fixture auto ปรับ .72→.73/reload คงยอด 137/42/words14 และข้อมูลเรียนรู้
+- Settings ที่ viewport 375×667 อ่านได้ ปุ่มสูง 53.33px ไม่มีแนวนอนล้น; ไม่ใช่ Safari จริง Console error/warn ที่อ่านจากแท็บทดสอบและเกมว่าง
+- ยังไม่ทดสอบการฟังโดยมนุษย์, iPhone/iPad/Safari, ปิด Wi-Fi/lockscreen จริง, physics ครบทุกด่าน หรือเซฟผู้เล่นจริง ดู ROUND5_REPORT.md และ evidence
+
+## ผลรอบที่ 4 ที่รันจริง
+
+- Node157/157ผ่าน (เดิม127 + Dashboard/Monster30) ไม่มีfail/skipped; syntax7ไฟล์และdiff checkผ่าน; hash62ไฟล์ที่คงเดิมตรงรอบ3 โค้ดWorld–Stage4/รางวัล/replayและWORDSตรงเดิม
+- สูตรReview0/0,0/4,2/3,8/10,4/4; Monsterแยกตัวหาร; renderไม่เขียนเซฟ; เซฟเก่าคงข้อมูลและledger
+- Timerที่12sยังเหลือ4,แพ้ที่16s,wrong3หัวใจหมด,ก่อน/ตรงdeadline, callbackล่าช้า, pauseเศษเวลา, win-delayพัก, อักษรซ้ำ, staleResume/Retry และHome
+- คิวเริ่มจากทุกคำ10ตำแหน่ง,6คำไม่ซ้ำ,ชุดถัดไปวนท้าย,Retry,Home/reload,saveล้มแล้วretry,reset/restorecursor
+- BrowserจริงในแอปCodexบนWindows localhost:8767: Dashboard80%/75%และGate2คำ/99ครั้งหลังreload;เวลา16→4ยังไม่แพ้→0แพ้;wrong3แสดงหัวใจหมด;เล่น6คำครบและreloadเริ่มEGG
+- Browseriframeใช้blurจำลอง:พัก17sแล้วคงเวลาและAP, resumeใช้Pที่เหลือจนAPPLEสำเร็จ;ปุ่มResumeสูง44pxอยู่ครบที่375×500และ568×320 นี่ไม่ใช่การสลับแอปจริง
+- มีconsoleMutationObserver2รายการไม่มีsourceในแท็บiframeระหว่างnavigation ไม่พบคำสั่งนี้ในไฟล์โครงการและหน้าเกมตรงconsoleerror/warnว่าง แต่ยังระบุต้นทางข้อความไม่ได้ บันทึกไว้ในรายงาน ไม่สรุปว่าconsoleสะอาดทุกการทดสอบ
+- ยังไม่ทดสอบSafari/iPhone/iPadจริง,backgroundจริง,เสียงมนุษย์หรือphysicsครบ4ด่าน รอบ4ไม่เปลี่ยนระบบเหล่านี้
+
+
+
+## ผลรอบที่ 3 ที่รันจริง
+
+- Node127/127ผ่าน: ของเดิม89 + adventure-progress24 + adventure-save14 ไม่มี fail/skipped; syntax6ไฟล์ผ่าน; หลักฐาน evidence/tests.tap และ verification.json
+- จำลอง reload/duplicate physics callback ของเหรียญ Stage1–4, Checkpoint/หีบทั้งสองด่าน, finish/destination, Homeระหว่างรอ, callbackเก่าข้ามrun, PLAYทุกด่าน, replayสองรอบ, reset/restoreledger, write failure/conflict และ migrationเซฟเก่าstage1–5
+- Browser ในแอป Codex บน Windows localhost:8766: completedหลังContinue/PLAY/reloadไม่มีรางวัลเพิ่ม; ยกเลิกreplayได้; เลือกเด็กชายแล้วstage1/run2/checkpointfalseพร้อมยอด137/42และข้อมูลเรียนรู้เดิม; เซฟCheckpointจริงreloadยัง137/42; PLAYเลือกเด็กหญิงจากstage3เปิดStone Caveจริง
+- หน้าจบตรวจ375×667,320×568,568×320,768×1024 ปุ่มreplayสูง53.33px แนวนอนเตี้ยเลื่อนหน้าไปกดHomeได้; เป็นviewport desktop ไม่ใช่Safari
+- หน้าfixture tests/adventure-manual.html เขียนเฉพาะ127.0.0.1หรือlocalhost:8766 เก็บต้นฉบับครั้งแรก รัน node tools/serve.cjs 8766; ห้ามใช้originเซฟจริง
+- ยังไม่เล่นStage1–4ด้วยphysicsจริงครบเส้นทาง, ไม่ใช่การทดสอบSafari/สองนิ้ว/เสียงมนุษย์หรือstorageเต็มจริง; ตรวจmigrationด้วยfixtureเท่านั้น
+- ยังต้องตรวจG01–G09บนอุปกรณ์จริง โดยเน้นเก็บของ→reload, จบ→Homeก่อนtransition, replay→reload และยืนยันค่าบนDashboardก่อนเผยแพร่
+
+
+
+## ผลรอบที่ 2 ที่อนุมัติแล้ว
+
+- Node tests ทั้งหมด89/89ผ่าน: เซฟ25 + เกมเดิม28 + audio controller28 + integration5 + audio assets3
+- รันจาก checkout: `node --test tests/*.test.cjs` ไม่ต้องติดตั้ง dependency สำหรับ tests
+- Browser ในแอป Codex บน Windows: layoutคำ5–8 ผ่าน28กรณี (375×667,320×568,375×500,568×320,667×375,768×1024,1024×768); คำ5หนึ่งแถว คำ6–8สองแถว ปุ่มสูง58–76px
+- Retry+ข้อความเสียง ที่568×320และ375×500ผ่านหลังแก้; ปุ่มRetryสูง44px
+- Browser decoderอ่านMP3ครบ41ไฟล์/RMSไม่เป็นศูนย์; APPLEและA–Zจบครบเมื่อtest harnessตัดเครือข่ายตัวโหลดเสียงแล้วอ่านcache; ไม่ใช่flight modeจริง
+- เกมจริงในbrowserกดCATชนะได้, เปิดPhaserStage1ได้, เลือกPiperแล้วreloadยังจำค่า; consoleerror/warnช่วงตรวจว่าง
+- **ยังไม่ทดสอบ** Safari/iPhone/iPadจริง, toolbar/safeareaจริง,สองนิ้วจริง,เสียงที่มนุษย์ฟัง, silentmode/backgroundaudioจริง, cold-startofflineทั้งเกม
+- ก่อนreleaseต้องให้ผู้ใช้ฟังตัวอย่างA–Z/APPLE และทดสอบโทรศัพท์/แท็บเล็ตจริงทั้งportrait/landscape/toolbar เปิดปิด โดยเฉพาะA/I/L/W/Zและpause350ms
+- หน้าmanualเฉพาะทดสอบ: tests/audio-manual.html และ tests/layout-fixture.html?letters=8 ไม่เชื่อมเซฟผู้เล่น/ไม่เพิ่มคำในเกม
+
+## ผลรอบที่ 1 ที่อนุมัติแล้ว (ประวัติ)
+
+- ผ่าน 53/53 automated tests: save-store 25 กรณี และเกมผ่าน VM 28 กรณี ด้วย Node v24.22.3
+- รันใน checkout รอบที่ 1: `node --test tests/save-store.test.cjs tests/game-regression.test.cjs` ไม่ต้องติดตั้ง npm dependencies
+- Syntax check main.js/save-store.js และ git diff --check ผ่าน; ดูผลดิบในชุดส่งมอบ round1/evidence
+- Edge จริง: โหลดเซฟทดสอบเดิม ตอบ CAT ถูก ปิด review ก่อนเปลี่ยนข้อ ตรวจ Book/Dashboard และ reload ค่าคงอยู่; Monster APPLE สำเร็จแล้วกลับเมนูได้ที่ viewport 1024×900
+- หน้าเตี้ยยังตัดปุ่ม Monster (F05) ไม่อ้างว่ารอบนี้แก้; native confirm แสดงจริง แต่การ dismiss/accept ผ่านเครื่องมือค้าง จึงยังไม่ยืนยัน reset/restore UI บน Edge
+- ยังไม่ทดสอบ Safari/iPhone/iPad, เสียงที่ได้ยินจริง, multi-touch จริง, ทุกด่าน end-to-end, storage เต็มจริง และ migration กับเซฟผู้เล่นจริง
+- ขั้นก่อน release: ทดสอบ manual reset cancel→confirm→restore→reload ด้วยเซฟทดสอบ; Monster win→Home แล้วรอ >20s ตรวจสถิติ; เล่น Gate→Stage2→3→4 จริงบน Safari พร้อมเซฟเก่าและกรณี storage error
+
+การทดสอบรอบที่ 1 รันจาก source ใหม่; คำสั่ง audit-probes และตาราง P/B ด้านล่างเป็นหลักฐาน baseline เดิมเท่านั้น ห้ามใช้เป็น acceptance tests ของ source ใหม่
+
+## สถานะการทดสอบรอบรับช่วง (ประวัติก่อนแก้)
+
+| กลุ่ม | สถานะ |
+|---|---|
+| อ่านซอร์ส 4 ไฟล์และเปิดภาพ10ไฟล์ | ทำจริงครบ |
+| Syntax `node --check main.js` | ผ่าน |
+| Probes P01–P21 | รันจริงใน simulation; พบปัญหาตาม AUDIT_REPORT ไม่ใช่เกมผ่านทุกข้อ |
+| Edge UI B01–B07 | ทำจริงบางกิจกรรม: Phaser/Stage1/Monster/Book/Review/Dashboard/reload/Settings/viewport |
+| Safari/iPhone/iPad | ยังไม่ทดสอบ |
+| เสียงที่ได้ยินจริง | ยังไม่ทดสอบ |
+| เล่นครบ4ด่าน end-to-end | ยังไม่ทดสอบ; ตรวจ sourceและจำลอง transitionแล้ว |
+| อัปเกรดกับข้อมูลผู้เล่นจริง | ยังไม่ทำ; ตรวจ round-tripด้วยfixtureเท่านั้น |
+
+ชุดทดสอบนี้กำหนด acceptance ที่ต้องผ่านหลังได้รับอนุมัติแก้เกม ไม่อนุญาตให้เพิ่มคำหรือเปลี่ยนเกมเพื่อให้ทดสอบในรอบรับช่วง
+
+## วิธีรันหลักฐานซ้ำ
+
+ใช้ checkout ของ Arcade ที่ baseline ข้างต้นและ Node.js สคริปต์ไม่ต้องติดตั้ง npm package ไม่ติดต่อเครือข่าย และไม่ใช้ localStorage ของ browser จริง สคริปต์เปิด access ภายใน IIFE เฉพาะสำเนาใน memory และจำลอง DOM/Phaser/WebSpeech/clock
+
+```powershell
+# ทำงานใน checkout Arcade ที่ตรวจแล้วว่าเป็น repository ถูกต้อง
+node --check main.js
+$env:ARCADE_REPO = (Get-Location).Path
+node 'PATH_TO_HANDOFF/evidence/audit-probes.cjs'
+Remove-Item Env:ARCADE_REPO
+git diff --exit-code -- index.html main.js style.css
+```
+
+แทน PATH_TO_HANDOFF ด้วยตำแหน่งที่แตกชุดเอกสาร ผลรันเขียน audit-results.json ในโฟลเดอร์เดียวกับสคริปต์ ควรคัดลอกโฟลเดอร์หลักฐานก่อนรันหากต้องการรักษาผล baseline เดิม สคริปต์เป็น diagnostic baseline; บาง assert ยืนยันพฤติกรรมบั๊กเดิม หลังแก้ต้องปรับเป็น acceptance assertions ที่คาดหวังใหม่ ไม่ใช้ผล “observed” เป็น CI pass โดยตรง
+
+หากเปิดด้วย HTTP ให้ใช้สำเนาเกมและ origin ทดสอบแยก ไม่ใช้ปุ่ม reset กับเซฟจริง บันทึก commit, URL, OS/device, browser version, voice, orientation, viewport, toolbar state, expected/actual และหลักฐานทุกครั้ง
+
+## รายการจำลองที่รันแล้ว
+
+| Probe | ตรวจ | ผล baseline |
+|---|---|---|
+| P01 | คำซ้ำและ mapping | 10คำไม่ซ้ำ; ขาดเฉพาะ U–Z จาก alphabetเต็ม |
+| P02 | ข้อความ TTS/rate/cancel | AILถูก; UVWXYZว่าง; speakทุกครั้งcancel |
+| P03 | reviewซ้ำและสถิติ | สองtapได้mastery20; counters0 |
+| P04 | ปิดreviewระหว่างรอ | callback/เสียงยังทำงาน |
+| P05 | Monsterไม่ตอบ | แพ้12s, timerเหลือ4 |
+| P06 | Monster win→Homeเร็ว | รอบใหม่/แพ้เกิดหลังออก |
+| P07 | คำ6รอบ | cat fish bee egg lion cat |
+| P08 | เซฟเก่าขาดfield/extra field | defaultsเติม, ข้อมูลเดิมคงอยู่หลังsave/load |
+| P09 | JSONเสีย/null unlocked | fallbackdefaults/เกิดerrorตามลำดับ |
+| P10 | setItemล้ม | errorหลุดจากsave |
+| P11 | ContinueหลังCheckpoint | เหลือเหรียญx2100/2420/2660; ดาวCheckpointซ้ำได้ |
+| P12 | เปิดหีบWorldหลังสร้างใหม่ | รับ20เหรียญ/4ดาวจาก2ครั้ง |
+| P13 | ทุกscene/transition2→3→4 | สร้างและเปลี่ยนได้ในmock; จบเป็นstage5 |
+| P14 | Continue1–5 | World/Stage2/Stage3/Stage4/Stage4; rewardStage4ซ้ำได้ |
+| P15 | Stage2 finish→Home | เด้งกลับStage3 |
+| P16 | PLAYเซฟstage4/checkpoint | Worldแต่stageยัง4และspawn1860 |
+| P17 | Monster→Gate | เติมslotMonsterแทนGate |
+| P18 | input handlerแยกนิ้ว | เดิน+กระโดดพร้อมกันในmock; cancelเดินได้ |
+| P19 | ไม่มีspeech API | bootstrapล้ม |
+| P20 | Gateตอบถูก/ฟังช่วงหน่วง | stage2ถูก; ฟังDOGขณะโจทย์CATเพิ่งจบ |
+| P21 | เก็บเหรียญStage2แล้วสร้างใหม่ | เหรียญเดิมเกิดใหม่ |
+
+## อุปกรณ์ที่จะต้องทดสอบหลังอนุมัติ
+
+| อุปกรณ์ | เงื่อนไข |
+|---|---|
+| iPhone จอเล็ก | Safariแนวตั้ง/แนวนอน; toolbarขยาย/ย่อ; safearea; viewportสั้น |
+| iPhone จอสูง/มีรอยบาก | สองนิ้ว/gesture/หมุนจอขณะกด/กลับจากlockscreen |
+| iPad | Safariแนวตั้ง/แนวนอน; Split View หากรองรับ; ปุ่มใหญ่ครบ |
+| Edge/Chromium desktop | regressionพื้นฐานและconsole/network ไม่ใช้แทนSafari |
+
+บันทึกรุ่นอุปกรณ์/OS/Safariจริง เลือกรุ่นเก่าสุดที่ต้องรองรับร่วมกับผู้ใช้ก่อนประกาศ support matrix ไม่เดาจากขนาดหน้าจออย่างเดียว
+
+## เสียงและการสะกด
+
+| ID | ขั้นตอน | ผลที่ต้องได้ | สถานะตอนรับช่วง |
+|---|---|---|---|
+| A01 | เปิดSafariใหม่ → PLAY/Monster → ฟังคำ | เสียงเริ่มได้หลังการโต้ตอบ ไม่ค้างเงียบ | N |
+| A02 | ฟังA/I/LและA–Zทีละตัวบนเสียงอังกฤษที่เลือก | A ay, I eye, L ell; ไม่มีcapital; ทุกตัวครบ | ข้อความAILในmockผ่าน; เสียงจริงN |
+| A03 | ฟังcat, apple, lion, milk, fixture6/7/8 | ลำดับครบ แยกจังหวะ ไม่มีเสียงขาด/สลับ | N |
+| A04 | กดฟังคำ/สะกดสลับเร็ว10ครั้ง | ไม่มีqueueค้าง/เสียงซ้อน; คำปัจจุบันถูก | N; พบความเสี่ยงcancelจากS |
+| A05 | เริ่มเสียงแล้วHome/ปิดreview/เปลี่ยนด่าน | หยุดตามกิจกรรม; ไม่มีเสียงเก่าย้อนกลับ | baselineล้มในP04/P06 |
+| A06 | voice listว่าง/โหลดช้า/เสียงที่เลือกหาย | รอหรือfallbackพร้อมข้อความที่เหมาะสม; เกมไม่ล้ม | N |
+| A07 | ล็อกจอ/สลับแอป/กลับมา/เน็ตหาย | จัดการpause/resume/errorได้ ไม่มีtimerเสียงเก่า | N |
+| A08 | Gateตอบถูกแล้วกดฟังระหว่างหน่วง | ไม่อ่านคำโจทย์ถัดไปก่อนเข้าstageใหม่ | baselineล้มP20 |
+
+การจับระยะเสียง: อัดเสียงหรือจับเหตุการณ์ utteranceจริงเพื่อวัด gap พร้อมให้ผู้ปกครองประเมินว่าเด็กฟังแยกได้ อย่าถือcommaเป็นระยะเวลาแน่นอน ค่าpauseใหม่เป็นสิ่งที่ต้องทดลอง ไม่ล็อกตัวเลขก่อนฟัง
+
+## Touch และ layout
+
+| ID | ขั้นตอน | ผลที่ต้องได้ |
+|---|---|---|
+| U01 | APPLEที่จอเล็กทั้งGate/Monster | 5ปุ่มครบหนึ่งแถว ทุกปุ่มกดได้; EdgeMonster375×812ผ่านเฉพาะlayout |
+| U02 | fixture6/7/8ในทั้งสองกิจกรรม | 2แถว ปุ่มยังใหญ่ ช่องคำครบ; ยังไม่รันbrowserเพราะไม่มีคำจริงยาว6–8 |
+| U03 | 375×667/แนวนอน/toolbarขยาย | ปุ่ม/Retryไม่ถูกบังหรืออยู่นอกพื้นที่กด; baselineMonsterล้มB02 |
+| U04 | กดเดินค้างนิ้ว1 กระโดดนิ้ว2สลับซ้ายขวา | เดินไม่หลุด กระโดดทำงาน ปล่อยแต่ละนิ้วถูกต้อง |
+| U05 | ลากนิ้วออก/ยกนิ้ว/กดค้าง/หมุน/สลับแอป | ไม่เดินค้าง ไม่มีเมนู/เลือกข้อความหรือภาพลาก |
+| U06 | เปิดMonsterแล้วกลับไปGate | ตัวอักษรเติมเฉพาะช่องGate; baselineล้มP17 |
+| U07 | โจทย์P/P,E/Eและtapเร็ว | ใช้ปุ่มที่ซ้ำแยกกันได้ ตอบครั้งเดียว; BEEผ่านUIบางส่วน |
+
+## การทบทวนและ Dashboard
+
+| ID | Fixture/ขั้นตอน | ผลที่ต้องได้ |
+|---|---|---|
+| R01 | unlocked0/1คำ → Review | ไม่เริ่มก่อนมี2คำ; ข้อความเข้าใจได้ |
+| R02 | unlocked2คำ; ถูก1/ผิด1 | total2/correct1, masteryตามสูตร แล้วreloadค่าเดิม |
+| R03 | doubletapคำตอบภายใน900ms | นับเพียงครั้งเดียว เปลี่ยนโจทย์ครั้งเดียว |
+| R04 | ตอบแล้วปิด/เปิดใหม่ทันที | callbackเดิมไม่เปลี่ยนโจทย์ใหม่หรือส่งเสียง |
+| R05 | mastery0,96,100 → ถูก/ผิด | clamp0–100; ค่าBook/detail/Dashboardตรงกัน |
+| R06 | ใส่countersที่ทราบผล | accuracyตรงสูตรที่อนุมัติ และแยกหน่วยอักษร/คำ/รอบชัด |
+| R07 | wordsสะสมมากกว่าunlocked | “คำที่ผ่าน”กับ“คำที่ปลดล็อก”ไม่ใช้แทนกัน |
+
+## Monster และการเปลี่ยนหน้า
+
+| ID | ขั้นตอน | ผลที่ต้องได้ |
+|---|---|---|
+| M01 | จับเวลาจาก16โดยไม่ตอบ | เวลากับdangerสอดคล้องกติกาที่อนุมัติ; baselineแพ้12sเหลือ4 |
+| M02 | ตอบผิด3ครั้ง/ตอบถูกลดdanger | แพ้/ชนะครั้งเดียว ไม่มีrewardซ้ำ |
+| M03 | ชนะ→Homeภายใน1100ms | ไม่เริ่มรอบใหม่/บันทึกแพ้/พูดหลังออก |
+| M04 | เข้า→Homeก่อน250ms; restartเร็ว | ไม่มีspeech/timerเก่ารบกวนsessionใหม่ |
+| M05 | เล่นจบ6รอบและRetry | จำนวนรอบ/ชนะ/แพ้ตรงเหตุการณ์ คำกระจายตามแบบที่อนุมัติ |
+| M06 | backgroundหลายวินาทีแล้วกลับ | นโยบายpauseชัดเจน ไม่ทำโทษเด็กจากtimerที่มองไม่เห็นโดยไม่ตั้งใจ |
+
+## Stage1–4, Continue และรางวัล
+
+| ID | ขั้นตอน | ผลที่ต้องได้ |
+|---|---|---|
+| G01 | ตัวละครทั้งสองเดิน/กระโดดทุกplatform | physics/animationถูก ไม่ติดหรือผ่านพื้นผิด |
+| G02 | Stage1เก็บเหรียญ→Checkpoint→reload | spawn1860; ไม่สร้างเหรียญx<1860; ยอดเดิมอยู่ |
+| G03 | Continueซ้ำหลังCheckpoint/เปิดหีบ | ไม่มีดาว/หีบซ้ำตามนโยบายrunที่อนุมัติ |
+| G04 | Gateถูก → Stage2 → Stage3 → Stage4 | เปลี่ยนอัตโนมัติครั้งเดียว; rewardถูก; stageเซฟล่าสุด |
+| G05 | Home/รีโหลดระหว่าง700/1100ms | ไม่มีเด้งกลับจากcallbackเก่า Continueไปสถานะที่นิยามไว้ |
+| G06 | เก็บของStage2/3/4แล้วreload | ตามนโยบายreplay/persistent IDs; ไม่เพิ่มเงินโดยผิดพลาด |
+| G07 | หีบStone Cave | +12เหรียญ/+1ดาวครั้งเดียวต่อเงื่อนไขrun; ตัวนับหีบมีความหมายชัด |
+| G08 | จบCastlePath→Home→Continue | completed/replayชัด ไม่ต้องสร้างStage5เพื่อแก้ปัญหา |
+| G09 | เซฟstage3/4→PLAYเลือกตัวละคร→Home→Continue | ด่านแสดงกับsaved stageสอดคล้อง ห้ามล้างความก้าวหน้าเงียบๆ |
+
+## เซฟเก่าและการอัปเดต
+
+| ID | Fixture | ผลที่ต้องได้ |
+|---|---|---|
+| S01 | เซฟV11.5.3ครบทุกfield; coins/stars/masteryไม่เป็นศูนย์ | upgrade/load/save/reloadคงค่าเดิม |
+| S02 | เซฟที่ขาดfieldใหม่/มีunknown field | เติมdefaultที่ขาดเท่านั้น; ไม่ลบข้อมูลที่ยังไม่รู้จัก |
+| S03 | JSONเสีย, null/array/stringแทนobject, null unlocked/mastery | ไม่ทับข้อมูลต้นฉบับ; แจ้ง/กู้ได้ตามแบบ |
+| S04 | countersเป็นstring/ติดลบ/NaN; stageนอกช่วง | validateตามนโยบาย; ไม่เกิดการต่อstringแทนบวกตัวเลข |
+| S05 | getItem/setItemโยนexception/storageเต็ม | เกมไม่ล้ม; ผู้ใช้รู้ว่าบันทึกไม่ได้; ข้อมูลก่อนหน้าคงอยู่ |
+| S06 | เพิ่มคำใหม่หลังปลดล็อก10คำเดิม | IDs/masteryเดิมอยู่; จำนวนรวม/เปอร์เซ็นต์ใหม่ถูก |
+| S07 | หน้าเก่า/ใหม่จากcacheผสม, reloadระหว่างdeploy | schemaเข้ากันหรือกู้คืนได้; ไม่reset |
+| S08 | หลายแท็บและเปลี่ยนorigin | ไม่อ้างว่าซิงก์เอง; ทดสอบแนวทางรองรับ/ข้อจำกัดที่ประกาศ |
+| S09 | ผู้ปกครองกดresetบนfixture | ขั้นยืนยัน/backup/การยกเลิกทำงานตามที่อนุมัติ |
+
+ก่อนอัปเกรดจริง: สำรองข้อมูลทดสอบที่ได้รับอนุญาตและตรวจว่าไม่มีข้อมูลส่วนบุคคลในรายงาน ห้ามใช้ `localStorage.clear()` เป็นขั้นตอนติดตั้งหรือทดสอบ migration
+
+## Phaser และ assets
+
+| ID | ขั้นตอน | ผลที่ต้องได้ |
+|---|---|---|
+| L01 | Cold loadทุกsceneและทั้งตัวละคร | Phaserโหลดถูกversion; PNGครบ; sprite8framesถูก |
+| L02 | จำลองCDNล่ม | มีerror/retryที่ใช้ได้ ไม่หน้าเงียบ/ปุ่มตาย |
+| L03 | ภาพใดภาพหนึ่ง404/ชื่อcaseผิด | loaderรายงานและมีแนวrecover; ไม่ปล่อยตัวละครหาย |
+| L04 | เน็ตช้า/cacheเดิม→อัปเดต | HTML/CSS/JSอ้างversionสอดคล้อง ไม่แก้ด้วยลบเซฟ |
+| L05 | GitHub Pagesจริง | pathญาติทั้งหมดถูก; ตรวจnetwork/error/deviceจริงแยกจากlocal |
+
+## เกณฑ์ก่อนส่งรุ่นแก้ไข
+
+ไม่มี P1 ที่อยู่ในขอบเขต release ค้างโดยไม่แจ้ง, ผ่าน save migration fixtures, ไม่มีข้อมูล/รางวัลเพิ่มหลังออกกิจกรรม, countersตรงDashboard และผ่านSafariจริงตามอุปกรณ์ที่ตกลง แนบผลทดสอบจริงพร้อมรายการค้าง ห้ามเปลี่ยนคำว่า “ยังไม่ทดสอบ” เป็น “ผ่าน” เพียงเพราะ sourceดูถูกต้อง
