@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Arcade layout fixture</title><link rel="stylesheet" href="style.css?v=1153-r2"></head><body class="game-active monster-active"><div id="saveNotice" hidden></div><div id="audioNotice" class="audio-notice" hidden></div><main><section id="monsterScreen" class="screen active">
+  <div class="hud">
+    <button id="monsterHomeBtn">⌂</button>
+    <b id="monsterRound">รอบ 1/6</b>
+    <b id="monsterLives">❤️❤️❤️</b>
+  </div>
+  <div class="monster-stage">
+    <div class="monster-sky">
+      <div id="escapeHero" class="escape-hero"></div>
+      <img id="escapeMonster" src="monster.png" alt="สัตว์ประหลาด">
+    </div>
+    <div class="monster-info">
+      <span id="monsterTimer">⏱️ 16</span>
+      <div class="danger"><span id="dangerFill"></span></div>
+    </div>
+    <div class="monster-word">
+      <div class="monster-question">
+      <div id="monsterPic" class="monster-pic">🍎</div>
+      <p class="monster-prompt">ฟังเสียง แล้วสะกดให้ทัน!</p>
+      <div class="monster-audio-buttons">
+      <button id="monsterHearWord">🔊 ฟังคำ</button>
+      <button id="monsterHearSpell">🔤 ฟังสะกด</button>
+      </div></div>
+      <div id="monsterSlots"></div>
+      <div id="monsterLetters"></div>
+      <p id="monsterMessage"></p>
+    </div>
+  </div>
+</section></main><script src="tests/layout-fixture.js"></script></body></html>
