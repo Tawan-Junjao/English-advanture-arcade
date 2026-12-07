@@ -8,7 +8,9 @@ let preparing=null;
 const hex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
 async function valid(response,file){
   if(!response||!response.ok||response.type==='opaque'||response.status===206)return false;
-  if(!(response.headers.get('content-type')||'').toLowerCase().includes(file.type))return false;
+  const type=(response.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
+  const typeOK=file.type==='audio/mpeg'?(type==='audio/mpeg'||type==='audio/mp3'):type.includes(file.type);
+  if(!typeOK)return false;
   return hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===file.sha256;
 }
 async function download(url,file){
