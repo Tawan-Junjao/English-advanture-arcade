@@ -1,57 +1,57 @@
 {
-  "build": "1153-r7",
-  "release": "1153-r7-da2bf4ef17195327",
+  "build": "1153-r7p1",
+  "release": "1153-r7p1-c3f0eba4ff772b83",
   "files": [
     {
       "url": "index.html",
       "type": "text/html",
-      "bytes": 12436,
-      "sha256": "a88b9eba566da077beba7cbf38dff509ee831f0e9721a9f799332d97ab4793f6"
+      "bytes": 12452,
+      "sha256": "b3d99dc623bd90f88392a127dcb064ece4c6e8665010c579d92b14d70daf710f"
     },
     {
-      "url": "style.css?v=1153-r7",
+      "url": "style.css?v=1153-r7p1",
       "type": "text/css",
       "bytes": 18928,
       "sha256": "b53a8772990851c55c43b72e5015281a5600d1fb621e4145428eece3f30cf621"
     },
     {
-      "url": "boot-loader.js?v=1153-r7",
+      "url": "boot-loader.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 3610,
       "sha256": "9bbf57dca43336849384b5b0a7f4c1b4a49b03289cfecf2ef6985db9d8af5f7b"
     },
     {
-      "url": "save-store.js?v=1153-r7",
+      "url": "save-store.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 6477,
       "sha256": "57d8cfec46595c097a0fd6e17b9ded964572d3eb9d3c779cef7dc7c014d3308e"
     },
     {
-      "url": "audio-manifest.js?v=1153-r7",
+      "url": "audio-manifest.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 7311,
       "sha256": "7f615f5c9b1446a706ff81d4a9b27614eb8124bd4ced0c2264adac1f6b4a8328"
     },
     {
-      "url": "audio-controller.js?v=1153-r7",
+      "url": "audio-controller.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 11595,
       "sha256": "22d458caac90d0c1849f5023fbf2fc5bfa8d4e75bd93f11a6fc60da14eda880b"
     },
     {
-      "url": "scene-loader.js?v=1153-r7",
+      "url": "scene-loader.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 1546,
       "sha256": "69e0fbd4ee72560abeb3ed505aae56523d870ae1bca33a7bfd47b65d1dbce619"
     },
     {
-      "url": "offline-client.js?v=1153-r7",
+      "url": "offline-client.js?v=1153-r7p1",
       "type": "javascript",
-      "bytes": 4298,
-      "sha256": "6de91244e4c51fa381eec0dc4fc59cf11be2dcaaea252f9c5ca2da9aa6d0c198"
+      "bytes": 4300,
+      "sha256": "c10c4b27739d2877081c712b6ea636f91a316c6e4b848a9f9682eeab54d7ba35"
     },
     {
-      "url": "main.js?v=1153-r7",
+      "url": "main.js?v=1153-r7p1",
       "type": "javascript",
       "bytes": 52364,
       "sha256": "6d79b732f6ea07bfd504d2a8454b2f9b5e70a84da2c6c928da7e55b7f94ca8eb"

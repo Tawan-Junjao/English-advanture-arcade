@@ -1,5 +1,18 @@
 # PROJECT_CONTEXT — English Adventure Arcade
 
+## อัปเดตการเผยแพร่รอบ 7 — 7 ธันวาคม 2026
+
+เจ้าของอนุมัติ push/merge/deploy เฉพาะรอบ 7 แล้ว และยืนยันให้ทำต่อวันที่ 7 ธันวาคม 2026 ข้อความห้ามเผยแพร่ในรายงานรอบก่อนด้านล่างเป็นประวัติ ส่วนรอบ 8 ยังไม่อนุมัติเผยแพร่ ห้ามนำมารวมกับชุดนี้
+
+PR #1 เผยแพร่ snapshot รอบ 7 ที่ commit 78cac858ad8415b532e24c3693d587367cc13f2b แล้ว แต่ตรวจเว็บจริงพบ GitHub Pages ส่ง MP3 เป็น audio/mp3 ขณะที่ worker เดิมรับเฉพาะ audio/mpeg ทำให้แคชเกมไม่ครบ ชุดแก้การเผยแพร่นี้ใช้ BUILD=1153-r7p1 / release=1153-r7p1-c3f0eba4ff772b83 รับสอง MIME นี้เฉพาะ MP3 พร้อมตรวจ SHA-256 ทุกไฟล์เหมือนเดิม ไม่รับ MIME ปลอมหรือ byte เสีย
+
+ผ่าน Node tests 234/234 รวมกรณี header ของ Pages จริง, พารามิเตอร์/ตัวพิมพ์ใหญ่, offline และ range; เป็น API simulation ในเครื่อง ไม่ใช่ Safari/iPhone/iPad จริง ต้องตรวจผลเว็บหลัง deploy แยกต่างหาก ขณะจัดชุดนี้ยังไม่อ้างผลหลังเผยแพร่ patch
+
+main.js, save-store.js, audio-controller.js, audio-manifest.js, CSS, Phaser, PNG10 และ MP3 41 ไฟล์ตรง byte รอบ 7 เดิม ไม่มีการเปลี่ยนเกม/ด่าน/เซฟ ใช้ englishAdventureV11/schemaVersion1 และ origin/path เดิม ห้ามล้างข้อมูลเว็บไซต์เพื่อรับอัปเดต เก็บรุ่นก่อนที่ archive/arcade-before-round7-20261206 และชุดรอบ7แรกที่ release/arcade-round7 พร้อม ZIP เดิม
+
+กติกาถาวร: ทดสอบ Content-Type จากโฮสต์จริงด้วย โดยอนุญาต audio/mpeg หรือ audio/mp3 แบบตรงค่า หลังตัดพารามิเตอร์และปรับตัวพิมพ์เล็ก เงื่อนไข MIME ไม่แทน hash; เปลี่ยน runtime/template ต้อง rebuild worker/manifest และอัปเดต BUILD/query ให้ครบ ยังคง scope เฉพาะ Arcade ไม่มี skipWaiting/cache deletion/localStorage reset ดู DEPLOYMENT_ROUND7.md
+
+
 ## สถานะล่าสุดรอบที่ 7
 
 รอบที่ 7 แก้ F16 แล้วในชุดตรวจ: ใช้ Phaser 3.90.0 ภายในโปรเจกต์ มีหน้ารอโหลด/ข้อผิดพลาด/ลองใหม่ ตรวจภาพก่อนเปิดเกมและก่อนสร้างทั้ง4ด่าน และเพิ่ม Service Worker เก็บไฟล์เกม/ภาพ/เสียงครบ61ไฟล์ พร้อมตรวจ SHA256 ก่อนรับว่าพร้อมออฟไลน์ รักษาเซฟเดิมและเสียงรอบ6 ผ่าน230/230 tests และเปิดแท็บใหม่/Continue/reload ได้จริงเมื่อหยุดเซิร์ฟเวอร์localhost ยังไม่ commit/push/deploy ดู ROUND7_REPORT.md
