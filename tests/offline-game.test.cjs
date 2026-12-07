@@ -4,7 +4,7 @@ const scope='https://arcade.test/English-advanture-arcade/';
 function worker(options={}){
  const stores=options.stores||new Map(),events={},requests=[],posts=[];let offline=false,claim=0,quota=false,cacheDenied=false;
  const cacheApi={open:async name=>{if(cacheDenied)throw Error('storage denied');if(!stores.has(name))stores.set(name,new Map());const map=stores.get(name);return {match:async url=>map.get(String(url))?.clone(),put:async(url,res)=>{if(quota)throw Error('quota');map.set(String(url),res.clone());}};}};
- const network=async url=>{requests.push(String(url));if(offline)throw Error('offline');const file=manifest.files.find(x=>new URL(x.url,scope).href===String(url));if(!file)throw Error('unexpected URL');if(options.fail?.(file))return new Response('not found',{status:404});if(options.html?.(file))return new Response('<html>error</html>',{headers:{'content-type':'text/html'}});const body=fs.readFileSync(path.join(repo,file.url.split('?')[0]));return new Response(options.corrupt?.(file)?Buffer.from('bad bytes'):body,{headers:{'content-type':file.type==='javascript'?'application/javascript':file.type}});};
+ const network=async url=>{requests.push(String(url));if(offline)throw Error('offline');const file=manifest.files.find(x=>new URL(x.url,scope).href===String(url));if(!file)throw Error('unexpected URL');if(options.fail?.(file))return new Response('not found',{status:404});if(options.html?.(file))return new Response('<html>error</html>',{headers:{'content-type':'text/html'}});const body=fs.readFileSync(path.join(repo,file.url.split('?')[0]));return new Response(options.corrupt?.(file)?Buffer.from('bad bytes'):body,{headers:{'content-type':options.mime?.(file)||(file.type==='javascript'?'application/javascript':file.type)}});};
  const context={URL,Response,Headers,AbortController,setTimeout,clearTimeout,crypto:crypto.webcrypto,caches:cacheApi,fetch:network,self:{registration:{scope},clients:{claim:async()=>claim++,matchAll:async()=>[{url:scope,postMessage:msg=>posts.push(msg)}]},addEventListener:(name,handler)=>events[name]=handler}};
  vm.runInNewContext(options.next?source.replaceAll(manifest.release,manifest.release+'-next'):source,context);
  async function event(name){let result;events[name]({waitUntil:p=>result=p});return result;}
@@ -74,3 +74,14 @@ test('Phaser loaderror prevents scene creation even after complete',()=>{const h
 test('missing texture blocks create without relying on loaderror',()=>{const h=sceneFixture();h.loader.watch(h.scene);h.scene.textures.exists=()=>false;assert.equal(h.loader.ready(h.scene,['heroes']),false);assert(h.stopped);});
 test('scene load timeout is recoverable and shutdown removes callbacks',()=>{const h=sceneFixture();h.loader.watch(h.scene);h.timers.get(1)();assert.equal(h.loader.ready(h.scene,['heroes']),false);h.events.shutdown();assert.equal(h.timers.size,0);assert.deepEqual(Object.keys(h.callbacks),[]);});
 test('complete texture set allows scene and dismisses loading UI',()=>{const h=sceneFixture();h.loader.watch(h.scene);h.callbacks.complete();assert.equal(h.loader.ready(h.scene,['heroes']),true);assert(!h.stopped);assert.equal(h.notices.at(-1)[0],'complete');});
+
+for(const mime of ['audio/mp3','Audio/MP3; charset=binary','audio/mpeg'])test('Pages MP3 media type '+mime+' installs 61 files and serves them offline',async()=>{
+ const w=worker({mime:f=>f.type==='audio/mpeg'?mime:null});await w.event('install');assert.equal((await w.message('STATUS')).count,61);w.setOffline(true);
+ for(const f of manifest.files.filter(x=>x.type==='audio/mpeg')){const res=await w.fetchPage(f.url);assert.equal(res.status,200);assert.equal(hash(Buffer.from(await res.arrayBuffer())),f.sha256);}
+ const clip=manifest.files.find(f=>f.type==='audio/mpeg');assert.equal((await w.fetchPage(clip.url,{range:'bytes=0-99'})).status,206);
+});
+test('Pages MP3 alias still rejects corrupt bytes and deceptive media types',async()=>{
+ for(const options of [{mime:f=>f.type==='audio/mpeg'?'audio/mp3':null,corrupt:f=>f.type==='audio/mpeg'},{mime:f=>f.type==='audio/mpeg'?'audio/mp3-malicious':null},{mime:f=>f.type==='audio/mpeg'?'text/html':null}]){
+  const w=worker(options);await assert.rejects(w.event('install'),/incomplete/);assert.equal((await w.message('STATUS')).count,20);assert.equal((await w.message('STATUS')).ready,false);
+ }
+});
