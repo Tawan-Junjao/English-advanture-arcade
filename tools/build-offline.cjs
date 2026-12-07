@@ -1,6 +1,6 @@
 /* Rebuild after any runtime/asset edit; all resources are pinned to a content hash. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),BUILD='1153-r7',context={};
+const root=path.resolve(__dirname,'..'),BUILD='1153-r7p1',context={};
 vm.runInNewContext(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'),context);
 const versioned=['style.css','boot-loader.js','save-store.js','audio-manifest.js','audio-controller.js','scene-loader.js','offline-client.js','main.js'].map(file=>file+'?v='+BUILD);
 const images=['background.png','checkpoint.png','chest.png','coin.png','gate.png','heroes.png','logo.png','mascot.png','monster.png','stone-platform.png'];
