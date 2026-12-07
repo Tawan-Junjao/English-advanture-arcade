@@ -1,0 +1,206 @@
+# PROJECT_CONTEXT — English Adventure Arcade
+
+## สถานะล่าสุดรอบที่ 7
+
+รอบที่ 7 แก้ F16 แล้วในชุดตรวจ: ใช้ Phaser 3.90.0 ภายในโปรเจกต์ มีหน้ารอโหลด/ข้อผิดพลาด/ลองใหม่ ตรวจภาพก่อนเปิดเกมและก่อนสร้างทั้ง4ด่าน และเพิ่ม Service Worker เก็บไฟล์เกม/ภาพ/เสียงครบ61ไฟล์ พร้อมตรวจ SHA256 ก่อนรับว่าพร้อมออฟไลน์ รักษาเซฟเดิมและเสียงรอบ6 ผ่าน230/230 tests และเปิดแท็บใหม่/Continue/reload ได้จริงเมื่อหยุดเซิร์ฟเวอร์localhost ยังไม่ commit/push/deploy ดู ROUND7_REPORT.md
+
+ไฟล์ใหม่: boot-loader.js, scene-loader.js, offline-client.js, service-worker.js, offline-manifest.json, vendor/ และ tools/build-offline.cjs/tools/service-worker-template.js; index.htmlใช้สคริปต์ที่bootโหลดตามลำดับ query1153-r7 ภาพและเสียงไม่เปลี่ยน
+
+workerลงทะเบียนในโฟลเดอร์เกม scope ./ ใช้แคชตามscope+releasehash เก็บ/ตรวจ61ไฟล์ก่อนactivate ไม่ลบแคชเก่าหรือเซฟ ไม่มีskipWaiting ต้องปิดแท็บเดิมเพื่อใช้รุ่นใหม่ การเปิดใหม่ออฟไลน์ต้องเคยเตรียมครบออนไลน์ก่อนผ่านHTTPS/localhost ดู OFFLINE_GUIDE.md
+
+ผลล่าสุดและข้อจำกัดอยู่ ROUND7_REPORT.md ส่วนรอบก่อนด้านล่างเป็นประวัติ
+
+อัปเดตวันที่ 2026-12-06 (Asia/Bangkok) • ฐาน V11.5.3 + รอบที่ 1–7 ในเครื่อง • ยังไม่ commit/push/deploy
+
+## สถานะรอบที่ 6
+
+รอบที่ 6 เปลี่ยน MP3 ครบ 41 ไฟล์เป็นชุด LJSpeech จังหวะช้าที่อนุมัติแล้ว: 38 ไฟล์ตรง hash ของชุด V8.2.5 และ 3 วลีสร้างใน Arcade ด้วยโมเดลเดียวกัน แคช/URL รุ่น piper-ljspeech-slow-r6, query หน้าเกม 1153-r6 ผ่าน Node 199/199 และ browser decode/hash/cache/playback พร้อมเซฟ fixture คง raw เดิมหลัง reload ยังไม่ commit/push/deploy ดู ROUND6_REPORT.md
+
+main.js/audio-controller.js/save-store.js/style.css และภาพคง hash รอบ 5 จึงรักษาเกม ด่าน การควบคุม สูตรสถิติ และ ledger เดิม เปลี่ยนเสียงและดัชนีไฟล์/แคช พร้อมเครื่องมือสร้างและ tests เฉพาะที่เกี่ยวข้อง ไม่เพิ่มคำศัพท์ ไม่เปลี่ยน key/schema ไม่เขียนพื้นที่ V8
+
+เสียง M/FISH ในชุดที่อนุมัติสั้นกว่าไฟล์ Arcade รอบ 5; รักษาต้นฉบับตามคำสั่ง 12–30% ของต้นทางอ้างฐาน V8.2.4 ไม่ใช้สรุปกับ Arcade ทั้งชุด Offline audio ต้องเตรียมครบก่อน ส่วน cold-start ทั้งเกมยังพึ่ง Phaser CDN ตาม F16
+
+## สถานะรอบที่ 5
+
+รอบที่ 5 ปรับ LJSpeech MP3 เป็นเสียงหลักทุกคำและ A–Z ทั้งออนไลน์และออฟไลน์แล้ว เสียงระบบใช้เมื่อ MP3 เล่นไม่ได้เท่านั้น เซฟเดิม mode=auto/piper ใช้ลำดับใหม่โดยไม่เขียนทับตอนเปิดเกม ผ่าน 191/191 tests และตรวจ browser ตาม ROUND5_REPORT.md ยังไม่ push/deploy
+
+save-store.js, schemaVersion=1, englishAdventureV11, ภาพ/คำศัพท์/MP3 และโค้ด Dashboard/Monster/ด่าน/รางวัลรอบก่อนคงเดิม ใช้ cache เสียงรุ่นเดิมต่อ; เปลี่ยนเฉพาะนโยบายเลือกเสียง การเข้าถึงแคชของ HTMLAudio และ UI ตั้งค่า
+
+## ข้อกำหนดเสียงที่รับหลังส่งมอบรอบที่ 4 (ประวัติ)
+
+ผู้ใช้เลือกผ่านข้อความส่งต่อจากแชท V8 ให้ Piper LJSpeech (`en_US-ljspeech-high` v1.0.0) เป็นเสียงหลักทุกคำและ A–Z ทั้งออนไลน์และออฟไลน์ ใช้ MP3 ก่อน และเสียงระบบ/เสียงอัดเป็นสำรองเมื่อไฟล์หลักเล่นไม่ได้ ต้องเตรียมแคชให้ครบและรักษาการยกเลิกเสียง/ระยะห่างตัวอักษรเดิม ข้อกำหนดถาวรอยู่ใน AGENTS.md และรายละเอียดอยู่ใน AUDIO_STANDARD_UPDATE.md
+
+ขณะรับข้อความครั้งแรกบันทึกเอกสารเท่านั้น ยังไม่เปลี่ยนโค้ดหรือ ZIP รอบที่ 4: main.js ยังเริ่มจาก mode=auto เมื่อไม่มีค่าที่เลือกไว้ และ audio-controller.js ยังเรียกเสียงระบบก่อน MP3 ในโหมดนี้ สถานะนั้นเปลี่ยนแล้วในรอบที่ 5 ตามด้านบน โดยงานครอบคลุมค่าเริ่มต้น เซฟ audioSettings เดิม UI เสียง ลำดับ fallback แคช และ regression tests โดยคง key/ข้อมูลเรียนรู้ ไม่เพิ่มคำศัพท์จากชุดเสียงของ V8 โดยอัตโนมัติ
+
+## สถานะรอบที่ 4
+
+แก้ F13–F15 แล้ว: Dashboard แยก Review accuracy/Monster win rate/Gate counts, Monster ใช้16วินาทีตามdeadlineพร้อมพักเกมแบบแตะเล่นต่อ และคิว6คำที่คงที่ต่อชุด บันทึกmonsterNextWordหลังชนะ เพิ่ม30 regression cases รวม157/157ผ่าน Browserตรวจสูตร/เวลา/เล่นครบ6คำ/reloadต่อEGG และPauseจำลองในiframe ดู ROUND4_REPORT.md
+
+save-store.js, เซฟkey/schema, โค้ดผจญภัย/รางวัล/replayรอบ3, เสียงPiper/ภาพ/คำศัพท์เดิมไม่เปลี่ยน F16loaderและSafariจริงยังค้าง
+
+## สถานะรอบที่ 3
+
+เพิ่ม persistent reward IDs ต่อรอบผจญภัยใน save-store/main; บันทึกเหรียญ Checkpoint หีบ Gate และ finish ก่อนเปลี่ยนหน้า เพิ่ม completedScreen และ replay ที่รักษายอดสะสม/ข้อมูลเรียนรู้ PLAY ไปด่านล่าสุดหลังเลือกตัวละคร ทดสอบ Node 127/127 และ browser fixture/reload/replay/Stage 1 กับ Stage 3 จริง ดู ROUND3_REPORT.md
+
+เซฟเก่าเติม adventure แบบ additive และสำรอง raw ก่อนเขียนตามกลไกรอบ 1; ไม่เปลี่ยน key/schemaVersion และไม่หักยอดย้อนหลัง การเก็บเหรียญ/หีบถ้ำก่อนรอบนี้ไม่มีประวัติรายจุด จึงเริ่มติดตามหลังอัปเกรด
+
+## สถานะรอบที่ 2
+
+แก้ Monster ให้ใช้ความสูงที่มองเห็นจริง (visualViewport/dvh), ปุ่มคำ 5 ตัวอยู่หนึ่งแถว 6–8 ตัวสองแถว และแยก layout แนวนอนเตี้ย หลังแพ้แสดง Retry แทนแป้นเดิม เพิ่ม audio-controller.js, audio-manifest.js และ audio/ รวม MP3 41 ไฟล์ มีการทดสอบ Node 89 กรณีและ browser layout 28 กรณี + Retry 2 กรณี ดู ROUND2_REPORT.md
+
+## สถานะรอบที่ 1 (ประวัติ)
+
+ผู้ใช้อนุมัติสถิติทบทวน Timer ช่อง Gate และการรักษาเซฟเดิมแล้ว โค้ดปัจจุบันมี regression tests 53 กรณีผ่านใน Node และตรวจ UI บางส่วนใน Edge จริง ดู ROUND1_REPORT.md สำหรับผลล่าสุด ข้อมูล baseline ด้านล่างที่ไม่ได้ระบุเปลี่ยนยังใช้ได้ แต่เลขบรรทัดอ้างอิงเดิมใน AUDIT_REPORT เป็นของ commit ฐาน
+
+รอบที่ 1 เพิ่ม save-store.js และ tests/; รอบที่ 2 เพิ่มเสียง MP3 โดยรักษา WORDS เดิมทั้งหมด มาตรฐานเสียง Piper LJSpeech และข้อกำหนดถาวรอยู่ใน AGENTS.md
+
+## แหล่งอ้างอิงและขอบเขต
+
+[Repository](https://github.com/Tawan-Junjao/English-advanture-arcade) / [commit ที่ตรวจ](https://github.com/Tawan-Junjao/English-advanture-arcade/commit/f98e2d8d7b36a6920cde805f128e75395557134f)
+
+สาขา `main` ตรงกับ commit `f98e2d8d7b36a6920cde805f128e75395557134f` ทั้งตอนเริ่มและก่อนจัดทำเอกสาร README และข้อความ Build ยืนยัน V11.5.3 ไม่พบ tag ใน clone ไม่ได้ตรวจหรือแก้ V8
+
+สำเนาพัฒนาอยู่ที่ `work/arcade` ใต้ workspace ของงานนี้ เอกสารทั้ง 6 ไฟล์ถูกใส่ใน root ของสำเนาและคัดลอกเป็น deliverable ใน `outputs` ยังไม่ push/merge/deploy บน GitHub
+
+## โครงสร้างไฟล์ทั้งหมดของ baseline
+
+มี 14 ไฟล์ tracked ที่ root ไม่มี package.json, bundler, backend, test suite, CI config, service worker หรือไฟล์เสียงที่บันทึกไว้
+
+| ไฟล์ | บทบาท | สิ่งที่ตรวจจริง |
+|---|---|---|
+| README.md | บันทึก V11.5.3 | อ่านทั้งหมดและเทียบ README สองเวอร์ชันก่อนหน้า |
+| index.html | หน้าจอ/ปุ่ม/โมดัล และโหลดสคริปต์ | อ่านครบ 104 บรรทัด |
+| style.css | layout และชุดแก้ iOS V11.2–11.5.3 | อ่านครบ รวมกฎที่ override ท้ายไฟล์ |
+| main.js | state, เสียง, กิจกรรม, Phaser scenes, event handlers | อ่านครบ 548 บรรทัด; syntax check และจำลอง |
+| background.png | พื้นหลังร่วม 1600×900 | เปิดดูและโหลด HTTP 200 |
+| heroes.png | sprite 512×256, 4 คอลัมน์ × 2 แถว, frame 128×128 | เปิดดู เด็กชายแถว 0/เด็กหญิงแถว 1 |
+| coin.png | เหรียญ 96×96 | เปิดดูและโหลด HTTP 200 |
+| gate.png | ประตู 180×260 | เปิดดูและโหลด HTTP 200 |
+| checkpoint.png | ธง 160×220 | เปิดดูและโหลด HTTP 200 |
+| chest.png | หีบ 220×180 | เปิดดูและโหลด HTTP 200 |
+| stone-platform.png | แท่นหิน 320×120 | เปิดดูและโหลด HTTP 200 |
+| logo.png | โลโก้ 1200×360 | เปิดดูและแสดงในเมนู |
+| mascot.png | นก 420×360 | เปิดดูและแสดงในเมนู |
+| monster.png | สัตว์ประหลาด 220×220 | เปิดดูและแสดงใน Monster Escape |
+
+ปัจจุบันรอบ7ใช้ Phaser3.90.0 ที่ vendor/phaser-3.90.0.min.js; boot-loaderโหลด dependencies ตามลำดับและตรวจภาพก่อนmain มีerror/retryและscene guards CSS/JSใช้query v=1153-r7 ภาพยังอยู่ระดับเดียวกับHTML ไม่ต้อง npm install เพื่อเล่น ส่วนข้อมูลตารางข้างต้นเป็นไฟล์baselineก่อนรอบแก้ไข
+
+## สถาปัตยกรรมและ flow
+
+`main.js` เป็น IIFE เดียว ตัวแปร state/scene ซ่อนใน closure ใช้ DOM สำหรับเมนู หนังสือ Dashboard, Gate modal และ Monster Escape ส่วนเกมเดินใช้ Phaser Arcade Physics ขนาดฐาน 960×540, gravity 1400, Scale.FIT
+
+```mermaid
+flowchart TD
+    Menu[Menu] --> Play[PLAY / เลือกเด็กชายหรือเด็กหญิง]
+    Play --> World[World / Stage 1]
+    World --> Gate[Spelling Gate]
+    Gate --> S2[Stage 2 Sky Bridge]
+    S2 --> S3[Stage 3 Stone Cave]
+    S3 --> S4[Stage 4 Castle Path]
+    S4 --> Completed[หน้าจบ / state.stage = 5]
+    Completed --> Replay[ผจญภัยอีกครั้ง / เลือกตัวละคร]
+    Replay --> World
+    Continue --> Completed
+    Menu --> Continue[CONTINUE ตาม state.stage]
+    Continue --> World
+    Continue --> S2
+    Continue --> S3
+    Continue --> S4
+    Menu --> Monster[Monster Escape / 6 รอบ]
+    Menu --> Book[Vocabulary Book / Review]
+    Menu --> Parents[Parent Dashboard]
+    Menu --> Settings[เสียง]
+```
+
+Monster เป็นกิจกรรม DOM แยกจากการเดิน ไม่ใช่ Phaser scene; รอบที่ 1 `show()` สลับ `.screen.active`/`game-active` พร้อมปิดกิจกรรมเก่า ยกเลิก timer/เสียง ล้างปุ่มเดิน และ destroy Phaser ที่ออกจากหน้า แต่ละ timer scope มี generation กัน callback เก่า
+
+`game`/`scene` ใช้ World; `stage2Game`/`stage2Scene` ใช้ร่วมกันทั้ง Stage 2–4; หน้าด่าน 2–4 ใช้ `stage2Screen` เดียวแล้วเปลี่ยนชื่อ/scene
+
+## ด่านทั้งหมด
+
+| ด่าน | โลก/เริ่มต้น | แท่น/เหรียญ | จุดหลัก/รางวัล | จบด่านและ Continue |
+|---|---|---|---|---|
+| Stage 1 / World | 3200×540; x=100 หรือ 1860 เมื่อ checkpointReached | 4 แท่น; 10 เหรียญ (เหลือ 3 หลัง Checkpoint) | Checkpoint x1860: +1 ดาว; หีบ x2480: +10 เหรียญ/+2 ดาว; Gate x2850 | สะกดถูก +1 ดาว/+1 words/+15 mastery; บันทึก stage=2 ทันที; เปลี่ยนฉากหลัง 700ms |
+| Stage 2 / Sky Bridge | 3600×540; x=110 | 9 แท่น/13 เหรียญ | finish ธง x3430 | +3 ดาว; stage=3; เปลี่ยนฉากหลัง 1100ms |
+| Stage 3 / Stone Cave | 3700×540; x=100 | 10 แท่น/12 เหรียญ | หีบ x2450: +12 เหรียญ/+1 ดาว; finish x3500 | +3 ดาว; stage=4; เปลี่ยนฉากหลัง 1100ms |
+| Stage 4 / Castle Path | 3900×540; x=100 | 10 แท่น/12 เหรียญ | finish ประตู x3650 | +5 ดาว; stage=5; physics pause ไม่มีฉาก Stage 5 |
+
+Continue: 1→World, 2→Stage2, 3→Stage3, 4→Stage4, 5→completedScreen โดยไม่สร้างฉากหรือให้รางวัลเพิ่ม ทั้ง Stage 2–4 ยังไม่บันทึกพิกัด/Checkpoint ระหว่างทาง แต่จำเหรียญ/หีบที่เก็บแล้วในรอบ
+
+PLAY เลือกตัวละครแล้วเล่นต่อด่านที่บันทึกไว้ หาก stage=5 ไปหน้าจบ ปุ่มผจญภัยอีกครั้งพาเลือกตัวละครแล้วจึงบันทึก stage=1/checkpoint=false และล้างเฉพาะ ledger ของรอบใหม่ ยอดสะสมและข้อมูลเรียนรู้ไม่ถูกล้าง
+
+ตำแหน่งแพลตฟอร์ม/เหรียญและโค้ดฉากตรวจครบ; การกระโดดผ่านทุกแพลตฟอร์มจริงยังไม่ผ่านการทดสอบครบ
+
+## การควบคุม
+
+`bindHoldButton()` main.js:15–36 ผูก pointerdown/up/cancel/lostpointercapture ใช้ setPointerCapture และป้องกัน touch default การเดินใช้ boolean ซ้าย/ขวา (ซ้ายชนะเมื่อทั้งสองเป็น true) ความเร็ว 260/270/270/275 ตามด่าน กระโดด -620 เมื่อ `body.blocked.down` ไม่มี keyboard binding ใน source
+
+มีการป้องกัน contextmenu/selectstart/dragstart/gesture และ touchmove ขณะ game-active CSS ใช้ user-select:none, touch-callout:none, safe-area, dvh และปุ่ม sticky/fixed การรองรับ input สองนิ้วตรวจจำลอง handler แล้ว แต่ยังไม่ทดสอบนิ้วจริง
+
+## เสียงและคำศัพท์
+
+ใช้ audio-controller.js สำหรับคิวเสียง โดย LJSpeech MP3 มาก่อนทุกครั้งแม้เซฟเดิม mode=auto/piper เสียงระบบใช้เฉพาะเมื่อ MP3 โหลด/ถอดรหัส/เล่นไม่ได้ และใช้เฉพาะเสียงติดตั้งในเครื่องเมื่อออฟไลน์ Settings แสดงเสียงหลักตายตัว พร้อมเลือกเสียงระบบสำรอง/ความเร็ว มี MP3 41 ไฟล์: A–Z 26, คำเดิม 10, กิจกรรม 5 พร้อม metadata/hash ใน audio/manifest.json ไม่ใช่ระบบ speech recognition
+
+`speak()`/`spell()` เริ่ม request ใหม่จะยกเลิกอันเก่าด้วย generation; อ่านอักษรแยกแต่ละเสียง รอ onend แล้วพัก 350ms จึงอ่านตัวถัดไป ระบบเสียงเครื่องมี watchdog รอเริ่ม1,600ms และรอจบ10,000ms; Piper เล่นผ่าน AudioContext ที่ resume จาก gesture และมี HTMLAudio fallback ยกเลิกเมื่อเปลี่ยนหน้า/hidden/pagehide/blur ค่าตั้งเสียงเก็บใน state.audioSettings ส่วน key/schema เซฟเดิมยังอยู่
+
+เริ่มเตรียม Cache Storage จาก gesture แรก หรือปุ่มเตรียมใน Settings รายงานพร้อมเมื่อครบ41/41 เท่านั้น ออฟไลน์นี้ครอบคลุมไฟล์เสียงขณะเกมเปิดอยู่ ไม่ใช่การเปิดเกม cold-start offline และยังไม่รับรองความถาวรของ cache
+
+WORDS มี 10 คำไม่ซ้ำ ยาว 3–5 ตัวอักษร รอบที่ 2 เติมชื่ออักษรและ MP3 ครบ A–Z; Z ใช้ zee ตามเสียงอังกฤษอเมริกัน รายการเต็ม/แผนเพิ่มอยู่ใน VOCABULARY.md
+
+Gate ยังเลือก `WORDS[state.words % WORDS.length]`; Monster สร้างคิว6คำตามลำดับจาก monsterNextWord เมื่อเริ่มชุด แล้วใช้ queue[round-1] ตลอดชุด ชนะบันทึก ID คำถัดไป Retryไม่เลื่อนคิว เซฟที่ไม่มีcursorใช้ words % WORDS.length เฉพาะเลือกจุดเริ่มเดิม
+
+## State และ localStorage
+
+primary key ยังคง `englishAdventureV11`; save-store.js โหลดและตรวจชนิดข้อมูล เติม defaults/schemaVersion=1 โดยไม่เขียนตอน load เก็บ unknown fields และ word IDs ไว้ สำรอง raw เดิมก่อนบันทึกรูปแบบใหม่ `save()` เปลี่ยน lastPlayed เมื่อเขียนสำเร็จและแจ้งข้อผิดพลาดทาง UI
+
+คีย์สำรอง: `englishAdventureV11.backup.<reason>.<timestamp>[.<suffix>]`; `englishAdventureV11.beforeReset` เก็บชื่อคีย์สำรองล่าสุดก่อนล้าง ไม่มีการลบสำรองอัตโนมัติ หากสำรองไม่ได้จะไม่เขียนทับ primary อ่านรายละเอียดนโยบายและข้อจำกัดใน ROUND1_REPORT.md
+
+| ฟิลด์ | ค่าเริ่มต้น | ความหมาย/ผู้เขียนปัจจุบัน |
+|---|---|---|
+| coins, stars | 0, 0 | รางวัลจากโลก ประตู Monster และจบด่าน |
+| words | 0 | จำนวนครั้งผ่าน Gate/ชนะ Monster สะสม ไม่ใช่ unique words |
+| character | boy | boy/girl จากหน้าเลือกตัวละคร |
+| unlocked | [] | ชื่อคำที่ผ่าน Gate หรือชนะ Monster |
+| mastery | {} | ชื่อคำ→0–100; ผ่าน Gate/Monster +15; review ถูก +10/ผิด -4 |
+| reviewCorrect, reviewTotal | 0, 0 | รอบที่ 1 เพิ่ม total หนึ่งครั้งต่อข้อ; correct เพิ่มเฉพาะตอบถูก |
+| gateCorrect, gateWrong | 0, 0 | จำนวนคำผ่านประตู / จำนวนการกดตัวอักษรผิด (คนละหน่วย) |
+| monsterWins, monsterLosses | 0, 0 | จำนวนรอบที่ชนะ/แพ้ |
+| monsterNextWord | ไม่มีในเซฟเก่า | ID คำถัดไปของ Monster บันทึกพร้อมรางวัลหลังชนะ |
+| lastPlayed | empty string | ISO timestamp ของทุก save รวมการเปลี่ยนตัวละคร/reset |
+| checkpointReached | false | World กลับ x1860 และไม่สร้างเหรียญ x<1860 |
+| chestsOpened | 0 | เพิ่มเฉพาะหีบ Stage1; หีบ Stage3 ไม่เพิ่มตัวนี้ |
+| stage | 1 | 1–4 สำหรับด่าน; เขียน 5 เมื่อจบ Castle Path |
+
+รอบที่ 3 เพิ่ม adventure.version=1, run และ rewards[] เป็นรายการ ID รางวัลรอบปัจจุบัน เช่น stage1.coin.350, stage1.checkpoint, stage1.chest, stage1.finish, stage3.chest, stage4.finish ตัวล็อก scene เริ่มจากเซฟและตรวจ ownership ของ scene ก่อนรับรางวัล เก็บรางวัลและ stage ใน JSON เดียวกัน ยังไม่มี timestamp รายคำหรือประวัติรอบเก่ารายรายการ
+
+รอบที่ 1 เซฟเก่าที่ถูกชนิด round-trip ได้พร้อมสำรองต้นฉบับ; field ผิดชนิดถูก normalize หลังสำรอง; JSON เสีย/รูปร่างผิด/รุ่นไม่รองรับจะเข้า protected mode เล่นใน memory ได้แต่ไม่เขียนทับเซฟเดิม Storage error ถูกจับและแจ้งผู้ใช้ มีการเทียบ primary ก่อนเขียนเพื่อไม่ทับข้อมูลจากแท็บอื่นที่ตรวจพบ แต่ไม่ใช่ atomic lock ข้ามแท็บ
+
+localStorage แยกตาม origin จึงต้องรักษา origin เมื่ออัปเดตหรือจัดทำ migration โดยเฉพาะ ไม่ถือว่าการเปลี่ยน host จะพบเซฟเก่าอัตโนมัติ ([HTML Standard](https://html.spec.whatwg.org/multipage/webstorage.html#the-localstorage-attribute))
+
+## หนังสือ การทบทวน และ Dashboard
+
+Book แสดงคำที่ยังล็อกเป็นแม่กุญแจ; รายละเอียดคำเปิดให้ฟังคำ/สะกดและดูประโยค Review ต้องปลดล็อก >=2 คำ สุ่มคำกับตัวเลือกสูงสุด 4 คำ ตอบแล้วเปลี่ยนหลัง 900ms รอบที่ 1 ล็อกคำตอบหนึ่งครั้งต่อข้อและ cleanup เมื่อปิด modal/เปลี่ยนหน้า Book refresh Mastery ทันที
+
+Dashboard แสดงความแม่นยำทบทวน = reviewCorrect/reviewTotal ×100; Monster rate = wins/(wins+losses) แยกต่างหาก; Gateแสดงคำที่ผ่าน/ครั้งที่กดผิด ไม่รวมหน่วยให้เป็นเปอร์เซ็นต์เดียว ไม่มีข้อมูลแสดง — ส่วน mastery เฉลี่ยและ weak words ยังใช้สูตรเดิม
+
+ข้อจำกัดที่ยังอยู่: สถิติ review ย้อนหลังที่ไม่เคยบันทึกกู้คืนไม่ได้, accuracy รวมหน่วยต่างกัน, คำที่ผ่านอาจซ้ำ, เวลา “เล่นล่าสุด” เป็นเวลาบันทึก ไม่ใช่เวลาเริ่ม session
+
+## หลักฐานรอบที่ 2
+
+Node 89/89 ผ่าน; browser ในแอป Codex เล่น CAT/เปิด Phaser Stage1/เก็บค่าเสียงหลัง reload ได้, layout 5–8 ตัวครบ28กรณีและ Retry2กรณี, ถอดรหัส MP3ครบ41ไฟล์, เล่น APPLE และ A–Z จาก cache เมื่อ test harness ปิด network loader สำเร็จ ยังไม่ได้ทดสอบ Safari/อุปกรณ์จริงหรือฟังประเมินคุณภาพโดยมนุษย์
+
+## หลักฐานรอบที่ 1 (ประวัติ)
+
+- `node --test tests/save-store.test.cjs tests/game-regression.test.cjs`: 53/53 ผ่าน (mock DOM/Phaser/speech/storage/clock ไม่ใช่ Safari จริง)
+- Edge: เซฟจากงาน audit เดิมโหลดได้; CAT review เพิ่ม 25→35 และจำนวนทบทวน 0→1; reload ยังคงค่า; Monster APPLE ชนะที่ 1024×900 แล้วกลับเมนูได้
+- ยังไม่ยืนยัน reset/restore ผ่าน browser UI: เครื่องมือค้างที่ native confirm; ไม่ถือว่าผ่านด้วยเหตุที่ชุดจำลองผ่าน ดูรายงานรอบที่ 1
+
+## วิธีตรวจและหลักฐาน baseline (ประวัติก่อนแก้)
+
+- Node v24.22.3: `node --check main.js` ผ่าน
+- `work/audit-probes.cjs`: รันซอร์สใน VM โดยจำลอง DOM/Phaser/speech/storage/clock และเปิด access เฉพาะใน memory ไม่แก้ main.js ผล 21 probes ใน `evidence/audit-results.json`
+- Edge desktop ผ่าน CUA, localhost:8765 ซึ่งแยกจาก origin เกมจริง: เมนู ตัวละครหญิง ฉาก Stage1, Phaser/CDN, Monster หลายรอบ, Book, Review, Dashboard, reload, Settings และ viewport 375×667/375×812
+- ภาพทั้ง 10 เปิดตรวจ; server log ยืนยันคำขอไฟล์เกมและภาพทั้งหมด HTTP 200; ไม่พบ error/warn ใน log ที่ browser tool ส่งกลับช่วงตรวจ
+- ไม่มี Safari/iOS/iPadOS จริงในรอบนี้ ไม่ได้ฟังเสียงจริง ไม่ได้เล่นผ่านทุกด่าน end-to-end และไม่ได้ทำ upgrade บนเซฟจริง
+
+รายละเอียดปัญหา/ลำดับงานอยู่ใน AUDIT_REPORT.md; เกณฑ์ทดสอบและรายการที่ยังค้างอยู่ใน TEST_PLAN.md

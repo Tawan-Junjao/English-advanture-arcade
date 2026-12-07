@@ -1,0 +1,1081 @@
+{
+  "version": "piper-ljspeech-slow-r6",
+  "voice": "Piper en_US-ljspeech-high",
+  "modelVersion": "v1.0.0",
+  "modelSha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "modelUrl": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_US/ljspeech/high",
+  "sampleRate": 22050,
+  "bitrateKbps": 96,
+  "noiseScale": 0.5,
+  "sentenceSilenceSeconds": 0.15,
+  "pace": "user-approved slower LJSpeech; no playback-rate or silence-only conversion",
+  "sourceManifestSha256": "ca7dd35d0febcb0db14ddc45972782993a8b427e511baff1549164ae53ea1a32",
+  "clips": [
+    {
+      "id": "letter-a",
+      "text": "ˈeɪ.",
+      "kind": "letter",
+      "letter": "A",
+      "file": "audio/letter-a.mp3",
+      "seconds": 0.4286167800453515,
+      "rms": 0.11072142952298338,
+      "peak": 32767,
+      "quietTailSeconds": 0.15047619047619049,
+      "lengthScale": 1.4,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_a.mp3",
+        "sha256": "23307ccbd9e52c9e990598217aedcac8e4720943bcb2c1c0e74f21a280c616ca",
+        "reusedApprovedSample": true,
+        "approximateSpeechDurationRatio": 1.1428704306576134,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 5956,
+      "sha256": "23307ccbd9e52c9e990598217aedcac8e4720943bcb2c1c0e74f21a280c616ca",
+      "previousArcade": {
+        "sha256": "d8bce4e7310650a11abeab516ea69ae4417dbc8342f43817e69c04b34bb8fabc",
+        "seconds": 0.33573696145124715
+      }
+    },
+    {
+      "id": "letter-b",
+      "text": "bˈiː.",
+      "kind": "letter",
+      "letter": "B",
+      "file": "audio/letter-b.mp3",
+      "seconds": 0.44022675736961453,
+      "rms": 0.14002881176185966,
+      "peak": 32767,
+      "quietTailSeconds": 0.15215419501133787,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_b.mp3",
+        "sha256": "dcf5f8dc3e4e91b615487a2cfd843c1550af5aad5d6bdcb033233b3e78b0a65b",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1363757435851907,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 5956,
+      "sha256": "dcf5f8dc3e4e91b615487a2cfd843c1550af5aad5d6bdcb033233b3e78b0a65b",
+      "previousArcade": {
+        "sha256": "2e678ce49e0d397aeee2f792ec6f6853d9c0b86df6bd0b9afb6efd955c025591",
+        "seconds": 0.3821768707482993
+      }
+    },
+    {
+      "id": "letter-c",
+      "text": "sˈiː.",
+      "kind": "letter",
+      "letter": "C",
+      "file": "audio/letter-c.mp3",
+      "seconds": 0.5098866213151927,
+      "rms": 0.12425630349302659,
+      "peak": 32767,
+      "quietTailSeconds": 0.1509297052154195,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_c.mp3",
+        "sha256": "e80edf93631a88d0138bf755762f5e139c9119fbf367c39a9c86dceed6eb1291",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1923221395838028,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "e80edf93631a88d0138bf755762f5e139c9119fbf367c39a9c86dceed6eb1291",
+      "previousArcade": {
+        "sha256": "dc026261f0ccd6a6f7c7a17aa97e353a5c3b12db55d16a726915d1661ead5d12",
+        "seconds": 0.4982766439909297
+      }
+    },
+    {
+      "id": "letter-d",
+      "text": "dˈiː.",
+      "kind": "letter",
+      "letter": "D",
+      "file": "audio/letter-d.mp3",
+      "seconds": 0.5563265306122449,
+      "rms": 0.187855643619519,
+      "peak": 32767,
+      "quietTailSeconds": 0.15306122448979592,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_d.mp3",
+        "sha256": "4216f6b1fbeb34f6c9a90c96834ce9a655aff6d5952ebdc7fd6c62f03059a135",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2963177313173697,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 7523,
+      "sha256": "4216f6b1fbeb34f6c9a90c96834ce9a655aff6d5952ebdc7fd6c62f03059a135",
+      "previousArcade": {
+        "sha256": "2492c471e57c3a2ac66f67e96bcd1a08278a17e8a95152ec3da2d2be445547e3",
+        "seconds": 0.5214965986394557
+      }
+    },
+    {
+      "id": "letter-e",
+      "text": "ˈiː.",
+      "kind": "letter",
+      "letter": "E",
+      "file": "audio/letter-e.mp3",
+      "seconds": 0.4866666666666667,
+      "rms": 0.17531283825628163,
+      "peak": 32767,
+      "quietTailSeconds": 0.151156462585034,
+      "lengthScale": 1.45,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_e.mp3",
+        "sha256": "1a4e9607149187754d0b2f0af0309e7e0e0ea0c4902ab8861b20de636274bd96",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.260891719745223,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6583,
+      "sha256": "1a4e9607149187754d0b2f0af0309e7e0e0ea0c4902ab8861b20de636274bd96",
+      "previousArcade": {
+        "sha256": "18225d4964fa11166add21f30af3262309c8de8f4e77eca37d7d0c7b02264cc7",
+        "seconds": 0.4286167800453515
+      }
+    },
+    {
+      "id": "letter-f",
+      "text": "ˈɛf.",
+      "kind": "letter",
+      "letter": "F",
+      "file": "audio/letter-f.mp3",
+      "seconds": 0.4982766439909297,
+      "rms": 0.12121483176221887,
+      "peak": 32767,
+      "quietTailSeconds": 0.14997732426303856,
+      "lengthScale": 1.5,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_f.mp3",
+        "sha256": "4e68ce609e6c889a09e67b8a7402068b8959c9481205b2779f4c40bfb6945ac2",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1538577116670425,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "4e68ce609e6c889a09e67b8a7402068b8959c9481205b2779f4c40bfb6945ac2",
+      "previousArcade": {
+        "sha256": "9a8463533b3f37acf4e2193c45855a4006bcae2dfaa8c2145c46934f9dc2173f",
+        "seconds": 0.4053968253968254
+      }
+    },
+    {
+      "id": "letter-g",
+      "text": "dʒˈiː.",
+      "kind": "letter",
+      "letter": "G",
+      "file": "audio/letter-g.mp3",
+      "seconds": 0.6492063492063492,
+      "rms": 0.16111625427328377,
+      "peak": 32767,
+      "quietTailSeconds": 0.15065759637188209,
+      "lengthScale": 1.4,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_g.mp3",
+        "sha256": "fa2bfe8dd75c2e88dff3077b74272b3ca22521e125779b6100ff99ad60ea41cb",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2647210892169818,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8464,
+      "sha256": "fa2bfe8dd75c2e88dff3077b74272b3ca22521e125779b6100ff99ad60ea41cb",
+      "previousArcade": {
+        "sha256": "de66354e9bd11475e9915198fd3ba7fc88e474bad9f33a059b426b64f47dabd0",
+        "seconds": 0.5447165532879819
+      }
+    },
+    {
+      "id": "letter-h",
+      "text": "ˈeɪtʃ.",
+      "kind": "letter",
+      "letter": "H",
+      "file": "audio/letter-h.mp3",
+      "seconds": 0.7885260770975057,
+      "rms": 0.18057927085679185,
+      "peak": 32767,
+      "quietTailSeconds": 0.15043083900226759,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_h.mp3",
+        "sha256": "1f062d298be22ef444e85984f7bf87eca1cc43cfa9865556153d7a3b3e6879d9",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2790824437883261,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 10345,
+      "sha256": "1f062d298be22ef444e85984f7bf87eca1cc43cfa9865556153d7a3b3e6879d9",
+      "previousArcade": {
+        "sha256": "39c985fd0edfbca779aad7671575867b067c9b1d2ed8b964bf35f2683ba3d8af",
+        "seconds": 0.6375963718820862
+      }
+    },
+    {
+      "id": "letter-i",
+      "text": "ˈaɪ.",
+      "kind": "letter",
+      "letter": "I",
+      "file": "audio/letter-i.mp3",
+      "seconds": 0.4982766439909297,
+      "rms": 0.08354166477142617,
+      "peak": 32767,
+      "quietTailSeconds": 0.15002267573696146,
+      "lengthScale": 1.65,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_i.mp3",
+        "sha256": "78b68194c187d47b3cfd1c65c6e734c6c9ae68c3bad5b9104e63b8ac896c5e38",
+        "reusedApprovedSample": true,
+        "approximateSpeechDurationRatio": 1.2500203467079025,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "78b68194c187d47b3cfd1c65c6e734c6c9ae68c3bad5b9104e63b8ac896c5e38",
+      "previousArcade": {
+        "sha256": "c993db255eeee3a463cfbfea8609625fba0399cdbc452bb29c6d3bb354451514",
+        "seconds": 0.44022675736961453
+      }
+    },
+    {
+      "id": "letter-j",
+      "text": "dʒˈeɪ.",
+      "kind": "letter",
+      "letter": "J",
+      "file": "audio/letter-j.mp3",
+      "seconds": 0.567936507936508,
+      "rms": 0.17774647096592447,
+      "peak": 32767,
+      "quietTailSeconds": 0.15061224489795919,
+      "lengthScale": 1.1,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_j.mp3",
+        "sha256": "bea8c8f1b7798fbf745f866d1e5b65d41c3c686756703c1902a5607d046eacc8",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.200013021681099,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 7523,
+      "sha256": "bea8c8f1b7798fbf745f866d1e5b65d41c3c686756703c1902a5607d046eacc8",
+      "previousArcade": {
+        "sha256": "5c7e98d12eaa530ee2bbdf8c69be863984500892edee02ff990870471a927910",
+        "seconds": 0.5331065759637188
+      }
+    },
+    {
+      "id": "letter-k",
+      "text": "kˈeɪ.",
+      "kind": "letter",
+      "letter": "K",
+      "file": "audio/letter-k.mp3",
+      "seconds": 0.591156462585034,
+      "rms": 0.14114596441749439,
+      "peak": 32767,
+      "quietTailSeconds": 0.15043083900226759,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_k.mp3",
+        "sha256": "bb0dd950f1573dd1d2253a400b4e48838f4f9fe20f5236e86b1d19ce8fce8044",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2258206792262618,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 7837,
+      "sha256": "bb0dd950f1573dd1d2253a400b4e48838f4f9fe20f5236e86b1d19ce8fce8044",
+      "previousArcade": {
+        "sha256": "d04aeb94b461340913d61327c021830f2e9b6797a63ce1befc1f228afef3bea0",
+        "seconds": 0.4866666666666667
+      }
+    },
+    {
+      "id": "letter-l",
+      "text": "ˈɛl.",
+      "kind": "letter",
+      "letter": "L",
+      "file": "audio/letter-l.mp3",
+      "seconds": 0.6956462585034013,
+      "rms": 0.1611322456450741,
+      "peak": 32767,
+      "quietTailSeconds": 0.15378684807256235,
+      "lengthScale": 1.3,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_l.mp3",
+        "sha256": "ac32029f5a3e9d6c45c3e72e682cf655ef2dcaeca266e43f4fdced845135d82a",
+        "reusedApprovedSample": true,
+        "approximateSpeechDurationRatio": 1.2702845378239982,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 9091,
+      "sha256": "ac32029f5a3e9d6c45c3e72e682cf655ef2dcaeca266e43f4fdced845135d82a",
+      "previousArcade": {
+        "sha256": "d8fede22d687439af8522264f0e4ad78cd0869c72ffa8232845982fe9faeae62",
+        "seconds": 0.5214965986394557
+      }
+    },
+    {
+      "id": "letter-m",
+      "text": "ˈɛm.",
+      "kind": "letter",
+      "letter": "M",
+      "file": "audio/letter-m.mp3",
+      "seconds": 0.44022675736961453,
+      "rms": 0.1399832879444473,
+      "peak": 32767,
+      "quietTailSeconds": 0.1509297052154195,
+      "lengthScale": 1.1,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_m.mp3",
+        "sha256": "82dd04aad0f4587a57874160f4952a0b114df7f56d0f3b089548f015c82c2fc1",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1363757435851907,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 5956,
+      "sha256": "82dd04aad0f4587a57874160f4952a0b114df7f56d0f3b089548f015c82c2fc1",
+      "previousArcade": {
+        "sha256": "cb95f2b51bcb9aed420ddb8194b4d56856618b2f8f632f43df5ccb8ded18391f",
+        "seconds": 0.4634467120181406
+      }
+    },
+    {
+      "id": "letter-n",
+      "text": "ˈɛn.",
+      "kind": "letter",
+      "letter": "N",
+      "file": "audio/letter-n.mp3",
+      "seconds": 0.45183673469387753,
+      "rms": 0.10266443090250689,
+      "peak": 32767,
+      "quietTailSeconds": 0.15056689342403629,
+      "lengthScale": 1.45,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_n.mp3",
+        "sha256": "6fb9e4ba268c7862612c6eb2be4fe86acb222414b4e50548378f5cbefe3ef4b7",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2381173844293552,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6269,
+      "sha256": "6fb9e4ba268c7862612c6eb2be4fe86acb222414b4e50548378f5cbefe3ef4b7",
+      "previousArcade": {
+        "sha256": "e4457b2913e50844a54aebf7e10bd472997174d59e2930045057183a25a13651",
+        "seconds": 0.4170068027210884
+      }
+    },
+    {
+      "id": "letter-o",
+      "text": "ˈoʊ.",
+      "kind": "letter",
+      "letter": "O",
+      "file": "audio/letter-o.mp3",
+      "seconds": 0.4634467120181406,
+      "rms": 0.0972062557903504,
+      "peak": 32767,
+      "quietTailSeconds": 0.1511111111111111,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_o.mp3",
+        "sha256": "2e3b7feaa0a5c1fd4868f61608446c5299ebb66cf22df806796547197ceaa345",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.125010173353951,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6269,
+      "sha256": "2e3b7feaa0a5c1fd4868f61608446c5299ebb66cf22df806796547197ceaa345",
+      "previousArcade": {
+        "sha256": "e9c13b69c45adde989204f0a478234f461b8d8ca68c0530b3a867c2bf93af0b8",
+        "seconds": 0.3821768707482993
+      }
+    },
+    {
+      "id": "letter-p",
+      "text": "pˈiː.",
+      "kind": "letter",
+      "letter": "P",
+      "file": "audio/letter-p.mp3",
+      "seconds": 0.45183673469387753,
+      "rms": 0.14112809195080703,
+      "peak": 32766,
+      "quietTailSeconds": 0.14997732426303856,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_p.mp3",
+        "sha256": "87e16dd9ee39443137f5a2c805205b28452a791b5776059baedd91875f463b4c",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2381173844293552,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6269,
+      "sha256": "87e16dd9ee39443137f5a2c805205b28452a791b5776059baedd91875f463b4c",
+      "previousArcade": {
+        "sha256": "3cd8b5dc8e09d46c6896a248c4e1e6638e1616d8a84050e2b41584a4497ad840",
+        "seconds": 0.3821768707482993
+      }
+    },
+    {
+      "id": "letter-q",
+      "text": "kjˈuː.",
+      "kind": "letter",
+      "letter": "Q",
+      "file": "audio/letter-q.mp3",
+      "seconds": 0.6724263038548752,
+      "rms": 0.1635785930693762,
+      "peak": 32767,
+      "quietTailSeconds": 0.15034013605442176,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_q.mp3",
+        "sha256": "ab48acd5f8bfd5dbbcd147608d7a505b29ced81ada7c1475e21cb0dae5972849",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1250061038136627,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8777,
+      "sha256": "ab48acd5f8bfd5dbbcd147608d7a505b29ced81ada7c1475e21cb0dae5972849",
+      "previousArcade": {
+        "sha256": "acd419d619f8a627b7154c2e524f9a8aee5bf5380d375348c9aed142666b329c",
+        "seconds": 0.5447165532879819
+      }
+    },
+    {
+      "id": "letter-r",
+      "text": "ˈɑːɹ.",
+      "kind": "letter",
+      "letter": "R",
+      "file": "audio/letter-r.mp3",
+      "seconds": 0.5214965986394557,
+      "rms": 0.12972926983387517,
+      "peak": 32766,
+      "quietTailSeconds": 0.15043083900226759,
+      "lengthScale": 1.5,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_r.mp3",
+        "sha256": "6d3e67a44c0c8ffb74e8c3d9f64c2c98a84729a889310a62a12067e0dc34b977",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2307865675005634,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "6d3e67a44c0c8ffb74e8c3d9f64c2c98a84729a889310a62a12067e0dc34b977",
+      "previousArcade": {
+        "sha256": "08abad679a19ff0543888cea02bf37f317dcd18b9823b93d3450e228047df305",
+        "seconds": 0.4286167800453515
+      }
+    },
+    {
+      "id": "letter-s",
+      "text": "ˈɛs.",
+      "kind": "letter",
+      "letter": "S",
+      "file": "audio/letter-s.mp3",
+      "seconds": 0.8233560090702948,
+      "rms": 0.16181601122766984,
+      "peak": 32767,
+      "quietTailSeconds": 0.15188208616780044,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_s.mp3",
+        "sha256": "5790da5b07d860d80cef1ff09cb77902f5957d2563f7513ad72f3bda1f0bbfe7",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2889014280133688,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 10658,
+      "sha256": "5790da5b07d860d80cef1ff09cb77902f5957d2563f7513ad72f3bda1f0bbfe7",
+      "previousArcade": {
+        "sha256": "95a2279d48ff0abbe1b860a468d0067d9607dc7bfa3cf8b3819a11bae4395d3b",
+        "seconds": 0.6259863945578231
+      }
+    },
+    {
+      "id": "letter-t",
+      "text": "tˈiː.",
+      "kind": "letter",
+      "letter": "T",
+      "file": "audio/letter-t.mp3",
+      "seconds": 0.5098866213151927,
+      "rms": 0.11385783209341087,
+      "peak": 32767,
+      "quietTailSeconds": 0.1511111111111111,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_t.mp3",
+        "sha256": "81f0c31ac0487b221d08f037ade8cab79a32dd98ac484c220826bfca216addcf",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1923221395838028,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "81f0c31ac0487b221d08f037ade8cab79a32dd98ac484c220826bfca216addcf",
+      "previousArcade": {
+        "sha256": "96b83ccada82d4b3033546036633ca15b11932cd3d810d905dbf5ebe7815d6e8",
+        "seconds": 0.4982766439909297
+      }
+    },
+    {
+      "id": "letter-u",
+      "text": "jˈuː.",
+      "kind": "letter",
+      "letter": "U",
+      "file": "audio/letter-u.mp3",
+      "seconds": 0.4982766439909297,
+      "rms": 0.19025552045136157,
+      "peak": 32767,
+      "quietTailSeconds": 0.14997732426303856,
+      "lengthScale": 1.2,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_u.mp3",
+        "sha256": "08b5427b1e47278c4bcd2f6962333710a21fa38decb714308ed919ab6f3ccb2a",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2000156262207984,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "08b5427b1e47278c4bcd2f6962333710a21fa38decb714308ed919ab6f3ccb2a",
+      "previousArcade": {
+        "sha256": "e75d4b59ce7a90ee3323f7a25828d88e4de9a677eff1f98b762fcf1a8ca08ed4",
+        "seconds": 0.4170068027210884
+      }
+    },
+    {
+      "id": "letter-v",
+      "text": "vˈiː.",
+      "kind": "letter",
+      "letter": "V",
+      "file": "audio/letter-v.mp3",
+      "seconds": 0.4982766439909297,
+      "rms": 0.1973998234694172,
+      "peak": 32767,
+      "quietTailSeconds": 0.15052154195011339,
+      "lengthScale": 1.4,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_v.mp3",
+        "sha256": "a5e81d74b5f0107a11bd5b273f8672ce6069094547916040bd72d30289c01603",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1538577116670425,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "a5e81d74b5f0107a11bd5b273f8672ce6069094547916040bd72d30289c01603",
+      "previousArcade": {
+        "sha256": "5ff734b14021d263b0c28caf6cf2d5385ddb721117fa4d58411c264ea5753c39",
+        "seconds": 0.4170068027210884
+      }
+    },
+    {
+      "id": "letter-w",
+      "text": "dˈʌbəl jˈuː.",
+      "kind": "letter",
+      "letter": "W",
+      "file": "audio/letter-w.mp3",
+      "seconds": 1.0787755102040817,
+      "rms": 0.15229921933913448,
+      "peak": 32766,
+      "quietTailSeconds": 0.15773242630385487,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_w.mp3",
+        "sha256": "d2ee49e4443bbcfa7f67199ead88d6e1fa9b4e8b2e8773756d81ddbf4f793da6",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2307761651491933,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 13793,
+      "sha256": "d2ee49e4443bbcfa7f67199ead88d6e1fa9b4e8b2e8773756d81ddbf4f793da6",
+      "previousArcade": {
+        "sha256": "5ec05f9456ab6c8f0c0945f1c375f7936240ae355849a73c2cd9ca4fe97c07c6",
+        "seconds": 0.9510657596371882
+      }
+    },
+    {
+      "id": "letter-x",
+      "text": "ˈɛks.",
+      "kind": "letter",
+      "letter": "X",
+      "file": "audio/letter-x.mp3",
+      "seconds": 0.8349659863945578,
+      "rms": 0.12705835737124346,
+      "peak": 32767,
+      "quietTailSeconds": 0.1512018140589569,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_x.mp3",
+        "sha256": "ac82e0d1d706c2ac7e04f0f33d605e12efb7f8c74eca90f2e8e79dae2bac59c4",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1568687526329897,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 10658,
+      "sha256": "ac82e0d1d706c2ac7e04f0f33d605e12efb7f8c74eca90f2e8e79dae2bac59c4",
+      "previousArcade": {
+        "sha256": "aa16d900d41473609f2902a06f52ecee79787f95dc0954660b7aefaea65b0ee3",
+        "seconds": 0.7420861678004536
+      }
+    },
+    {
+      "id": "letter-y",
+      "text": "wˈaɪ.",
+      "kind": "letter",
+      "letter": "Y",
+      "file": "audio/letter-y.mp3",
+      "seconds": 0.6608163265306123,
+      "rms": 0.12715935709533588,
+      "peak": 32767,
+      "quietTailSeconds": 0.15219954648526077,
+      "lengthScale": 1.65,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_y.mp3",
+        "sha256": "8de5778458bb7eb8ec53d55651d5302613ec90f6a2e6d6026c0c2049d511d855",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.222234279203516,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8777,
+      "sha256": "8de5778458bb7eb8ec53d55651d5302613ec90f6a2e6d6026c0c2049d511d855",
+      "previousArcade": {
+        "sha256": "d7827c36cfb5e5095d813abccf44380a75c4ec8000998124cc36beb1d45fb068",
+        "seconds": 0.4866666666666667
+      }
+    },
+    {
+      "id": "letter-z",
+      "text": "zˈiː.",
+      "kind": "letter",
+      "letter": "Z",
+      "file": "audio/letter-z.mp3",
+      "seconds": 0.6492063492063492,
+      "rms": 0.1683923118137172,
+      "peak": 32767,
+      "quietTailSeconds": 0.15405895691609978,
+      "lengthScale": 1.25,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "letters_z.mp3",
+        "sha256": "c5b361c653458303fd63ebbbd64ad4e49456833565b7b9bdd8573af212937f7a",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2647210892169818,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8464,
+      "sha256": "c5b361c653458303fd63ebbbd64ad4e49456833565b7b9bdd8573af212937f7a",
+      "previousArcade": {
+        "sha256": "f6d67056648b87ce7df81404c4991e2aa870290cf74710f3de5245be86c011ed",
+        "seconds": 0.602766439909297
+      }
+    },
+    {
+      "id": "word-cat",
+      "text": "cat.",
+      "kind": "word",
+      "word": "cat",
+      "file": "audio/word-cat.mp3",
+      "seconds": 0.5098866213151927,
+      "rms": 0.13852280038255313,
+      "peak": 32767,
+      "quietTailSeconds": 0.15034013605442176,
+      "lengthScale": 1.4,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_cat.mp3",
+        "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
+        "reusedApprovedSample": true,
+        "approximateSpeechDurationRatio": 1.1923221395838028,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 6896,
+      "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
+      "previousArcade": {
+        "sha256": "413e11cf0130b7901acfd530e6b24a90294a65c20dcd0e36b4d0f0f546874769",
+        "seconds": 0.4286167800453515
+      }
+    },
+    {
+      "id": "word-dog",
+      "text": "dog.",
+      "kind": "word",
+      "word": "dog",
+      "file": "audio/word-dog.mp3",
+      "seconds": 0.6840362811791383,
+      "rms": 0.1908011574417213,
+      "peak": 32767,
+      "quietTailSeconds": 0.15219954648526077,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_dog.mp3",
+        "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1219570292029917,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 9091,
+      "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
+      "previousArcade": {
+        "sha256": "37a6e0a6f0a415022be185ab4a63cb3f5f02fee17567edd55668d60e5a3d82f3",
+        "seconds": 0.6259863945578231
+      }
+    },
+    {
+      "id": "word-fish",
+      "text": "fish.",
+      "kind": "word",
+      "word": "fish",
+      "file": "audio/word-fish.mp3",
+      "seconds": 0.4286167800453515,
+      "rms": 0.13797193705546804,
+      "peak": 32766,
+      "quietTailSeconds": 0.15011337868480726,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_fish.mp3",
+        "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1428704306576134,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 5956,
+      "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
+      "previousArcade": {
+        "sha256": "599555cff8ddd9ad0ff1a0b8ce6043cc9ac28a11a06053c672e4bf1b7a96b838",
+        "seconds": 0.4982766439909297
+      }
+    },
+    {
+      "id": "word-apple",
+      "text": "apple.",
+      "kind": "word",
+      "word": "apple",
+      "file": "audio/word-apple.mp3",
+      "seconds": 0.6840362811791383,
+      "rms": 0.10629909540985176,
+      "peak": 32767,
+      "quietTailSeconds": 0.151156462585034,
+      "lengthScale": 1.4,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_apple.mp3",
+        "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
+        "reusedApprovedSample": true,
+        "approximateSpeechDurationRatio": 1.2105371369827809,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 9091,
+      "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
+      "previousArcade": {
+        "sha256": "9e6f5e63b149fe831d69bec79b3f0e6c6b720a2078b307782c1856b5fcbfdb37",
+        "seconds": 0.602766439909297
+      }
+    },
+    {
+      "id": "word-bee",
+      "text": "bee.",
+      "kind": "word",
+      "word": "bee",
+      "file": "audio/word-bee.mp3",
+      "seconds": 0.4286167800453515,
+      "rms": 0.1235432492910942,
+      "peak": 32767,
+      "quietTailSeconds": 0.14997732426303856,
+      "lengthScale": 1.3,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_bee.mp3",
+        "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2000195331575352,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 5956,
+      "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
+      "previousArcade": {
+        "sha256": "c3327f6cc6c28fc75572cc4439c3d69f7a7d5bb2e5a3bfecc4b43d115c287611",
+        "seconds": 0.37056689342403626
+      }
+    },
+    {
+      "id": "word-car",
+      "text": "car.",
+      "kind": "word",
+      "word": "car",
+      "file": "audio/word-car.mp3",
+      "seconds": 0.6259863945578231,
+      "rms": 0.13128959252850642,
+      "peak": 32767,
+      "quietTailSeconds": 0.15170068027210884,
+      "lengthScale": 1.55,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_car.mp3",
+        "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.171438138288967,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8150,
+      "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
+      "previousArcade": {
+        "sha256": "ffd2432feac706ca18e9bc77aeaf0daefff8b16032864c2ea637f65088530f44",
+        "seconds": 0.4866666666666667
+      }
+    },
+    {
+      "id": "word-egg",
+      "text": "egg.",
+      "kind": "word",
+      "word": "egg",
+      "file": "audio/word-egg.mp3",
+      "seconds": 0.602766439909297,
+      "rms": 0.17259591827893137,
+      "peak": 32767,
+      "quietTailSeconds": 0.1509750566893424,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_egg.mp3",
+        "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.147067271787212,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8150,
+      "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
+      "previousArcade": {
+        "sha256": "377bd2555db6a4597752e60766d4a758b3ab1de5375f8dd6128d5cf104d3f4b2",
+        "seconds": 0.4866666666666667
+      }
+    },
+    {
+      "id": "word-hat",
+      "text": "hat.",
+      "kind": "word",
+      "word": "hat",
+      "file": "audio/word-hat.mp3",
+      "seconds": 0.6608163265306123,
+      "rms": 0.11627424501915701,
+      "peak": 32767,
+      "quietTailSeconds": 0.14997732426303856,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_hat.mp3",
+        "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1891991764767988,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8777,
+      "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
+      "previousArcade": {
+        "sha256": "4183edc243cb3fcf2e8c2b41d1b3dba2639144cec11d332d701c8772b5723320",
+        "seconds": 0.591156462585034
+      }
+    },
+    {
+      "id": "word-lion",
+      "text": "lion.",
+      "kind": "word",
+      "word": "lion",
+      "file": "audio/word-lion.mp3",
+      "seconds": 0.8465759637188208,
+      "rms": 0.15212835709914985,
+      "peak": 32767,
+      "quietTailSeconds": 0.15628117913832199,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_lion.mp3",
+        "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2500101729399795,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 10971,
+      "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
+      "previousArcade": {
+        "sha256": "967a87f1e54a1777106eb486fc2d639b7d2dd11ed8b0bfca44571aed712c578f",
+        "seconds": 0.6956462585034013
+      }
+    },
+    {
+      "id": "word-milk",
+      "text": "milk.",
+      "kind": "word",
+      "word": "milk",
+      "file": "audio/word-milk.mp3",
+      "seconds": 0.6840362811791383,
+      "rms": 0.1781778470190828,
+      "peak": 32767,
+      "quietTailSeconds": 0.15160997732426304,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "words_milk.mp3",
+        "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.1219570292029917,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 9091,
+      "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
+      "previousArcade": {
+        "sha256": "3ca57adb39487dafe0862537f2d69e80b0e7eed103e00a3d5324cbcfee36a977",
+        "seconds": 0.5563265306122449
+      }
+    },
+    {
+      "id": "phrase-great-job",
+      "text": "great job.",
+      "kind": "phrase",
+      "phrase": "great job",
+      "file": "audio/phrase-great-job.mp3",
+      "seconds": 1.2877551020408162,
+      "rms": 0.15571215240117217,
+      "peak": 32767,
+      "quietTailSeconds": 0.15088435374149659,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "ui_great-job.mp3",
+        "sha256": "e6f3d6ee409814a5495456c790fcfdc61b4ef93efb5bc27add99ed6569cbe3ab",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.2098816040124423,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 16300,
+      "sha256": "e6f3d6ee409814a5495456c790fcfdc61b4ef93efb5bc27add99ed6569cbe3ab",
+      "previousArcade": {
+        "sha256": "ed99b1c5a693a8c867d1f4f1dc75b00ac5a07ed99bec3021f26616fd66bae6d6",
+        "seconds": 1.0323356009070295
+      }
+    },
+    {
+      "id": "phrase-try-again",
+      "text": "try again.",
+      "kind": "phrase",
+      "phrase": "try again",
+      "file": "audio/phrase-try-again.mp3",
+      "seconds": 1.2180952380952381,
+      "rms": 0.1365422172361454,
+      "peak": 32767,
+      "quietTailSeconds": 0.1873469387755102,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "approved-v825-audio",
+        "name": "ui_try-again.mp3",
+        "sha256": "fb5b9327fecf99da004d5c2a6a86a90e6fccecef7bc1aec7dabf78b385ae2a08",
+        "reusedApprovedSample": false,
+        "approximateSpeechDurationRatio": 1.29578278451762,
+        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 15360,
+      "sha256": "fb5b9327fecf99da004d5c2a6a86a90e6fccecef7bc1aec7dabf78b385ae2a08",
+      "previousArcade": {
+        "sha256": "28a270e8216eb5bbdfc00e630e4684559459466a897f7b8e5828f804f31cb720",
+        "seconds": 0.9626757369614513
+      }
+    },
+    {
+      "id": "phrase-checkpoint",
+      "text": "checkpoint.",
+      "kind": "phrase",
+      "phrase": "checkpoint",
+      "file": "audio/phrase-checkpoint.mp3",
+      "seconds": 1.0787755102040817,
+      "rms": 0.1314589395949522,
+      "peak": 32767,
+      "quietTailSeconds": 0.15011337868480726,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "arcade-generated",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "attempts": 1,
+        "approximateSpeechDurationRatio": 1.2121274895682284,
+        "comparison": "Arcade Round 5 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 13793,
+      "sha256": "6c127912bb8165ebfa9d694e32e652bea3562207437920637d2ae8e477caec0a",
+      "previousArcade": {
+        "sha256": "be927c95bed53d7a660d125df39c20c1c171477af99f3630cff22421739558ba",
+        "seconds": 0.916235827664399
+      }
+    },
+    {
+      "id": "phrase-treasure",
+      "text": "treasure.",
+      "kind": "phrase",
+      "phrase": "treasure",
+      "file": "audio/phrase-treasure.mp3",
+      "seconds": 0.6375963718820862,
+      "rms": 0.134897416542745,
+      "peak": 32767,
+      "quietTailSeconds": 0.15024943310657596,
+      "lengthScale": 1.322,
+      "source": {
+        "kind": "arcade-generated",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "attempts": 4,
+        "approximateSpeechDurationRatio": 1.2000111613371283,
+        "comparison": "Arcade Round 5 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 8464,
+      "sha256": "84e573131096777328882416aab71abbaddc02278f7f914036b735d8989eeb0e",
+      "previousArcade": {
+        "sha256": "396e53045495c980eb25f2f1b439f46091fb69b4be075f8cb37ac694014120ba",
+        "seconds": 0.5563265306122449
+      }
+    },
+    {
+      "id": "phrase-excellent",
+      "text": "excellent.",
+      "kind": "phrase",
+      "phrase": "excellent",
+      "file": "audio/phrase-excellent.mp3",
+      "seconds": 1.0903854875283447,
+      "rms": 0.09581526034149772,
+      "peak": 32767,
+      "quietTailSeconds": 0.19582766439909297,
+      "lengthScale": 1.35,
+      "source": {
+        "kind": "arcade-generated",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "attempts": 1,
+        "approximateSpeechDurationRatio": 1.2857231436986514,
+        "comparison": "Arcade Round 5 WAV duration minus 0.15s fixed tail"
+      },
+      "bytes": 13793,
+      "sha256": "807a48b1bdb3cd94455e69fec010cecea98e365c74d5e16791f07e9646edcc9c",
+      "previousArcade": {
+        "sha256": "551a8287facfca777299cff17998319b7fe4f3e3a566f9ed14372099e22b2549",
+        "seconds": 0.88140589569161
+      }
+    }
+  ]
+}

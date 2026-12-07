@@ -1,0 +1,8 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcade Round 7 checks</title>
+<style>body{font:18px system-ui;padding:20px}button,a{display:inline-block;margin:6px;padding:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>ตรวจออฟไลน์รอบที่ 7</h1><p>ใช้เฉพาะ localhost:8770/8771 เซฟและ fault เป็น fixture ทดสอบ สำรอง raw ก่อนแทนเซฟครั้งแรก ห้ามใช้กับเกมจริง</p>
+<button data-stage="1">เซฟทดสอบ Stage 1</button><button data-stage="2">เซฟทดสอบ Stage 2</button><button data-stage="3">เซฟทดสอบ Stage 3</button><button data-stage="4">เซฟทดสอบ Stage 4</button><button id="readSave">อ่านเซฟ</button>
+<p><a href="../index.html">เปิดเกม</a></p>
+<button id="inspect">ตรวจแคชเกมและ hash</button><button id="decode">ถอดรหัสเสียงและภาพจากแคช</button><button id="repair">ซ่อมแคชเกม</button><button id="dropHero">จำลองแคชขาดภาพตัวละคร</button>
+<button data-fault="none">คืนเซิร์ฟเวอร์ปกติ</button><button data-fault="vendor">จำลอง Phaser โหลดไม่ได้</button><button data-fault="heroes">จำลองภาพโหลดไม่ได้</button><button data-fault="all">จำลองทุกไฟล์โหลดไม่ได้</button>
+<pre id="result">ยังไม่เริ่ม</pre><pre id="save"></pre><script src="offline-round7-manual.js"></script></html>

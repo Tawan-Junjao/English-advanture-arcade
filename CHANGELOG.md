@@ -1,0 +1,123 @@
+# CHANGELOG — English Adventure Arcade
+
+## Unreleased — รอบที่ 7 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- รวม Phaser3.90.0 จาก npm artifactที่ตรวจintegrityและSHA256 พร้อมMITlicense ไม่มีruntime CDN dependency
+- เพิ่ม boot loader พร้อมtimeout/retryและตรวจภาพ10ไฟล์ก่อนmain; เพิ่มscene loader guardsทุกด่าน ป้องกันใช้textureที่โหลดไม่สำเร็จ โดยไม่เปลี่ยนเนื้อหาด่าน/รางวัล
+- เพิ่มService Worker/manifest/buildtool แคช61ไฟล์แบบpin hash มีข้อความพร้อม/ไม่ครบ/ลองใหม่ รองรับเปิดแท็บใหม่และreloadเมื่อoriginserverหยุดจริง ไม่forceactivateอัปเดตกลางเกม
+- เพิ่ม31 tests รวม230/230ผ่าน; browserตรวจโหลด4ด่าน, cache hash61, decodeภาพ10/เสียง41, fault Phaser/ภาพ/partial/repair, เซฟrawตรงเดิมหลังเปิดใหม่ออฟไลน์
+- mainเปลี่ยนเฉพาะloading guards/preview error/ready signal; save-store/audio-controller/audio-manifest/CSS/ภาพ/MP3เดิม57ไฟล์ไม่เปลี่ยน ไม่เพิ่มคำศัพท์ ไม่อ่านหรือแก้V8 ไม่มีcommit/push/deploy
+- ยังไม่ทดสอบSafari/iPhone/iPadจริงหรือrestartแอปbrowser/OS ดู ROUND7_REPORT.md และ OFFLINE_GUIDE.md
+
+ผลก่อนรอบ7ด้านล่างเป็นประวัติ
+
+## Unreleased — รอบที่ 6 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- เปลี่ยน MP3 41 ไฟล์เป็น LJSpeech ชุดช้า: นำเข้าเสียงที่อนุมัติ 38 ไฟล์โดยตรวจ hash และสร้างเฉพาะวลี Arcade 3 ไฟล์ โมเดลเดิม ไม่มีการรวมโค้ด V8
+- เพิ่ม provenance/source manifest, สคริปต์สร้างชุดช้า และ version ทั้ง Cache Storage/HTTP MP3 URL เป็น piper-ljspeech-slow-r6; query หน้าเกม 1153-r6 แสดงชื่อเสียงจังหวะช้า
+- เพิ่ม tests 8 กรณี (hash/provenance 3, cache upgrade 5) รวม 199/199 ผ่าน Browser decode/hash cache 41/41, เล่น A–Z/10 คำ/5 วลีออนไลน์และออฟไลน์จำลอง, fallback/stop และ raw เซฟเดิมหลัง reload
+- main/controller/save/CSS/ภาพไม่เปลี่ยน; เก็บ rate เดิม ไม่เปลี่ยน key/schema หรือคำศัพท์ ไม่ล้างแคชเก่า ไม่มี commit/push/deploy
+- M/FISH สั้นกว่า Arcade เดิมแต่ตรงชุดที่อนุมัติ; 12–30% ของต้นทางเทียบ V8.2.4 ยังไม่ฟังโดยมนุษย์หรือทดสอบ Safari จริง ดู ROUND6_REPORT.md
+
+ส่วนเอกสารและผลรอบก่อนด้านล่างเป็นประวัติ ณ เวลานั้น
+
+บันทึกเฉพาะสิ่งที่ตรวจสอบได้ ไม่แต่งประวัติย้อนหลัง และไม่ใช้เอกสารนี้เป็นหลักฐานว่าได้แก้ปัญหาที่เสนอแล้ว
+
+## เอกสารหลังส่งมอบรอบที่ 5 — เสียง LJSpeech ช้าลง / 2026-12-06
+
+- รับข้อความส่งต่อว่าผู้ใช้เลือกตัวอย่างจังหวะช้าลง ให้ใช้ทุกคำและ A–Z ทั้งออนไลน์และออฟไลน์
+- บันทึกใน AGENTS.md, PROJECT_CONTEXT.md, AUDIO_STANDARD_UPDATE.md และ SLOW_AUDIO_STANDARD_UPDATE.md พร้อมข้อกำหนดตรวจ hash/แคช/เซฟความเร็วเดิม
+- ยังไม่อ่านหรือคัดลอกไฟล์ V8.2.5 ไม่แก้โค้ด/MP3/เซฟ/ZIP รอบที่ 5 ไม่อ้างผลทดสอบเสียงใหม่ และไม่มี push/deploy
+
+## Unreleased — รอบที่ 5 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- LJSpeech MP3 มาก่อนทุกคำ/A–Z/วลีกิจกรรม รวมค่าตั้งเสียงเก่า auto/piper; เสียงระบบ fallback ครั้งเดียวเมื่อ MP3 ล้มเหลว ออฟไลน์ใช้เฉพาะเสียงติดตั้งในเครื่อง
+- HTMLAudio อ่าน resource/แคชเดียวกับ Web Audio และใช้ blob URL; ตรวจ MIME ของแคชเพื่อไม่ถือหน้า HTML เป็นไฟล์เสียงพร้อมใช้
+- Settings แสดง LJSpeech เป็นเสียงหลัก ปรับเสียงระบบสำรองและความเร็วได้ บันทึก audioSettings แบบรักษาฟิลด์เดิม ไม่เปลี่ยน key/schema/progress ไม่เขียนเซฟเพียงตอนโหลด
+- เพิ่ม tests 34 กรณี รวม 191/191 ผ่าน; browser ถอดรหัส 41 ไฟล์, A–Z/10 คำใช้ Piper, ตัดเครือข่ายเสียงจำลองยังอ่านจากแคช, MP3 เสียจำลอง fallback ผ่านเสียงระบบจริง, ตรวจเซฟ/reload
+- ไม่เปลี่ยนเนื้อหา MP3/manifest/cache เสียงเดิม ภาพ/WORDS/CSS/เซฟ/ด่าน; query=1153-r5 ไม่เพิ่มคำศัพท์ ไม่แตะ V8 ไม่มี commit/push/deploy
+
+## เอกสารหลังส่งมอบรอบที่ 4 — มาตรฐานเสียงใหม่ / 2026-12-06
+
+- รับและบันทึกข้อกำหนดให้ LJSpeech เป็นเสียงหลักทุกคำและ A–Z ทั้งออนไลน์และออฟไลน์ เสียงระบบ/เสียงอัดเป็นสำรองเฉพาะเมื่อ MP3 หลักเล่นไม่ได้
+- อัปเดต AGENTS.md, PROJECT_CONTEXT.md และเพิ่ม AUDIO_STANDARD_UPDATE.md ระบุสถานะโค้ดเดิมและขอบเขตงานต่อ
+- ไม่แก้โค้ดเกม ไฟล์เสียง เซฟ หรือ ZIP รอบที่ 4 ไม่เข้าถึง/แก้ไฟล์ V8 ไม่รันหรืออ้างผลทดสอบเสียงใหม่ และไม่มี push/deploy
+
+## Unreleased — รอบที่ 4 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- แก้ Accuracy ให้หมายถึงข้อทบทวนที่ตอบถูก/ข้อทั้งหมด พร้อมสูตรและตัวตั้ง/ตัวหารบนDashboard แสดง Monster rate และGate counts แยกหน่วย โดยไม่แก้สถิติเดิม
+- Monster ใช้deadline16วินาทีจากperformance.now; dangerตรงเวลา; แพ้เมื่อหมดเวลาหรือหัวใจหมด3ครั้ง พร้อมข้อความบอกเหตุผล
+- พักเกมเมื่อhidden/blur/pagehide ยกเลิกเสียง/งานรอ และแสดงเล่นต่อในพื้นที่แป้นเดิม รักษาเศษเวลา/อักษรที่ใช้แล้ว ไม่ให้ช่วงหลังชนะสร้างรอบเบื้องหลัง
+- คิว6คำคงที่ต่อชุด ไม่มีการข้ามคำจากwordsที่เพิ่ม ชนะบันทึกmonsterNextWordในเซฟเดิม Retryคำเดิม หลังreloadไปคำถัดไปที่บันทึก
+- เพิ่ม30tests รวม157/157ผ่าน; browserแสดง80%จากReview8/10, Monster75%จาก9/12, เล่นCAT→DOG→FISH→APPLE→BEE→CARและreloadเริ่มEGG, ตรวจPauseจำลองและlayoutปุ่มเล่นต่อ
+- CSSเปลี่ยนเฉพาะปุ่มResume; query1153-r4; ไม่มีการเปลี่ยนsave-store.js/ภาพ/เสียง/WORDS/โค้ดผจญภัยรอบ3 ไม่แก้V8 ไม่commit/push/deploy
+
+
+
+## Unreleased — รอบที่ 3 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- แก้รางวัลซ้ำข้าม Home/reload ด้วย ID เหรียญทุกด่าน Checkpoint หีบ Gate และ finish ต่อรอบผจญภัย
+- เพิ่มสถานะจบผ่าน completedScreen; Continue/PLAY หลังจบไม่เปิด Stage 4 ซ้ำ; PLAY ระหว่างเล่นไปด่านที่เซฟไว้
+- เพิ่ม “ผจญภัยอีกครั้ง” เลือกตัวละครก่อนเริ่ม Stage 1 รอบใหม่ เก็บยอดสะสม คำศัพท์ Mastery สถิติและค่าเสียง; ไม่เริ่มรอบใหม่หากบันทึกไม่สำเร็จ
+- เพิ่ม adventure ในเซฟเดิมแบบ additive โดยคง key/schemaVersion สำรองต้นฉบับก่อน migration; infer เฉพาะ checkpoint/chest Stage 1/finish ที่ยืนยันได้จากเซฟเก่า ไม่หักยอดย้อนหลัง
+- เพิ่ม regression 38 กรณี รวม127/127ผ่าน และ fixture browser พอร์ต8766 ตรวจ completed/replay/checkpoint reload/PLAY Stage3 จริง ไม่ใช่ Safari
+- main.js, save-store.js, index.html, tools/serve.cjs, tests และเอกสารเปลี่ยน; CSS/เสียง/MP3/PNG/คำศัพท์เดิมไม่เปลี่ยน cache query=1153-r3
+- ขอบเขต F10/F12; ไม่เปลี่ยน F13 accuracy, F14 timer balance, F15 ลำดับคำ หรือ F16 loader; ไม่มี commit/push/deploy และไม่แก้ V8
+
+
+
+## Unreleased — รอบที่ 2 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- แก้ Monster ใช้พื้นที่หน้าจอที่มองเห็นจริง ลด/ย้ายพื้นที่ฉากในแนวนอนเตี้ย รักษาปุ่ม 5 ตัวหนึ่งแถว/6–8สองแถว ปุ่มอักษรสูง58–76px ตามขนาดจอ
+- หลังถูกจับเปลี่ยนจากเพิ่ม Retry ต่อท้ายแป้น เป็นแสดง Retry แทนแป้นรอบที่จบแล้ว เพื่อไม่ล้นจอ
+- เพิ่ม Piper en_US-ljspeech-high v1.0.0 MP3 41ไฟล์: A–Z, คำเดิม10, เสียงกิจกรรม5 พร้อมสคริปต์สร้าง/hash/provenance
+- เพิ่ม audio controller: gesture unlock, Web Speech fallback, queueแยกตัว/pause350ms, watchdog/error, cancelเมื่อเปลี่ยนหน้า/hidden/background, cacheเสียงออฟไลน์พร้อมสถานะครบ41ไฟล์
+- เพิ่ม Settings เลือก auto/Piper, ฟัง A–Z, เตรียมเสียงออฟไลน์; เก็บ audioSettings แบบเพิ่มในเซฟเดิม โดยไม่แก้ save-store.js
+- เพิ่มการทดสอบเสียง/asset/การเชื่อมเกม รวม89กรณีผ่าน; browser layout28+Retry2, decoder41, APPLE/A–Zจากcacheผ่าน ยังไม่รับรองSafariจริงหรือคุณภาพเสียงที่ฟังโดยมนุษย์
+- เพิ่ม ROUND2_REPORT.md และตัวอย่างเสียง A–Z/APPLE สำหรับตรวจ; cache query=1153-r2 ยังไม่มีreleaseใหม่/push/deploy
+- ไม่เพิ่มคำศัพท์ ไม่เปลี่ยนสูตรเลือกคำ/Timerบาลานซ์/accuracy/ด่าน/รางวัล ไม่แก้พื้นที่V8
+
+## Unreleased — รอบที่ 1 ที่ผู้ใช้อนุมัติ / 2026-12-06
+
+- แก้ review ให้บันทึก reviewTotal/reviewCorrect หนึ่งครั้งต่อข้อ ล็อกคำตอบและแสดง Mastery ใหม่ใน Book ทันที
+- จัดการ timeout/interval แยกตามกิจกรรม ยกเลิกเมื่อปิดหรือเปลี่ยนหน้า รวมเสียงและ callback ของรอบเก่า
+- จำกัดการเติมตัวอักษร Gate ไว้ที่ช่องของ Gate; ป้องกันรับรางวัลซ้ำและบันทึก stage=2 ทันทีเมื่อผ่าน
+- เพิ่ม save-store.js: ตรวจ/เติม schemaVersion=1 รักษา key เดิมและข้อมูลไม่รู้จัก สำรองต้นฉบับก่อน migration และก่อน reset/restore; ไม่ทับเซฟเสีย/รุ่นใหม่หรือเซฟที่เปลี่ยนจากแท็บอื่นที่ตรวจพบ
+- เพิ่มข้อความสถานะบันทึก ยืนยันก่อนล้าง และปุ่มกู้ข้อมูลก่อนล้างครั้งล่าสุด; storage error ไม่ทำให้กิจกรรมหยุด
+- เพิ่ม fixture และ regression tests 53 กรณี ผ่านทั้งหมดด้วย Node v24.22.3; ตรวจ review/reload และ Monster บางส่วนใน Edge จริง ดูข้อจำกัดใน ROUND1_REPORT.md
+- index.html โหลด save-store ก่อน main และปรับ cache query เป็น 1153-r1; ยังไม่ตั้งชื่อ release ใหม่หรือเปลี่ยน Build 11.5.3
+- บันทึกเสียง Piper LJSpeech ที่ผู้ใช้เลือกใน AGENTS/VOCABULARY สำหรับงานเสียงรอบถัดไป ยังไม่ฝังเสียงหรือเพิ่มคำ
+- ไม่เปลี่ยนภาพ/ตำแหน่งด่าน/Phaser/สูตร accuracy/บาลานซ์ ไม่แก้ V8 ไม่มี commit/push/deploy
+
+## Unreleased — รับช่วงและตรวจสอบ 2026-12-06 (ประวัติก่อนอนุมัติแก้เกม)
+
+- เพิ่มเอกสาร AGENTS.md, PROJECT_CONTEXT.md, AUDIT_REPORT.md, TEST_PLAN.md, VOCABULARY.md และ CHANGELOG.md ในสำเนา repository ที่เครื่อง พร้อมชุดส่งมอบ
+- บันทึกข้อกำหนดถาวร: ArcadeแยกV8, ใช้ซอร์สGitHubปัจจุบัน, รักษาPhaser/ระบบเดิม/4ด่าน/เซฟ `englishAdventureV11`, เน้นSafariและเด็กอนุบาล, รออนุมัติก่อนแก้เกม
+- ตรวจทั้ง14ไฟล์ต้นฉบับ, syntaxJavaScript, PNG10ไฟล์, 21probesแบบจำลอง และEdgeUIบางกิจกรรม/สองviewport
+- พบปัญหาตาม AUDIT_REPORT; เสนอ4รอบพัฒนา ยังไม่มีการแก้ไขปัญหาในตัวเกม
+- ไม่มีการเพิ่มคำศัพท์ เปลี่ยนเสียง เปลี่ยนschemaหรือรูปภาพ ไม่มีการpublish/deploy/push/merge ไม่แตะV8
+- baselineยังเป็น V11.5.3 ไม่มีการเพิ่มหมายเลขbuildจากงานเอกสาร
+
+## V11.5.3 — ยืนยันจาก README และ source
+
+[f98e2d8d7b36a6920cde805f128e75395557134f](https://github.com/Tawan-Junjao/English-advanture-arcade/commit/f98e2d8d7b36a6920cde805f128e75395557134f) • commit 2026-08-16 11:58:40 +07:00
+
+- READMEระบุ Bigger Keys & More Stages: 5ปุ่มหนึ่งแถว, 6–8ตัวแบ่งสองแถว, pointerdown, ปุ่มใหญ่และพื้นที่ด้านล่างสำหรับSafari
+- sourceมี Stage2 Sky Bridge, Stage3 Stone Caveพร้อมหีบ และStage4 Castle Path พร้อมflowเปลี่ยนด่าน/Continue
+- คงCheckPointและการซ่อนเหรียญก่อนCheckpointในStage1
+- รายการนี้อธิบายเจตนา/โค้ดของรุ่น ไม่รับรองว่าทุกเงื่อนไขใช้งานจริงถูกต้อง ดูบั๊กที่พบในAUDIT_REPORT
+
+## V11.5.2 — ยืนยันจาก README ใน commitก่อนหน้า
+
+[cf208440e0c99c8b0d1bf53ee685196a87139a6e](https://github.com/Tawan-Junjao/English-advanture-arcade/commit/cf208440e0c99c8b0d1bf53ee685196a87139a6e) • commit 2026-08-16 10:49:04 +07:00
+
+- READMEระบุซ่อนเหรียญก่อนCheckpointเมื่อContinue, ผ่านGateไปStage2 และContinueจำStage2
+- ระบุรักษาฟีเจอร์V11.5.1และวางไฟล์ระดับเดียวกัน
+
+## V11.5.1 — ยืนยันจาก README ใน commitก่อนหน้า
+
+[7c1534515597018d2b3ec35bf27cbecac21a35fc](https://github.com/Tawan-Junjao/English-advanture-arcade/commit/7c1534515597018d2b3ec35bf27cbecac21a35fc) • commit 2026-08-16 10:35:41 +07:00
+
+- READMEระบุแก้ช่องตัวที่5ล้นบนiPhone รองรับคำ5–8 และรักษาปุ่มใหญ่บนiPad
+
+หมายเหตุ: วันที่ข้างต้นเป็นเวลาของcommit ไม่ใช่การยืนยันวันเผยแพร่จริง ไม่มีtagในcloneที่ตรวจ ส่วนประวัติก่อนV11.5.1ยังไม่ได้จัดทำrelease chronologyในการรับช่วงนี้

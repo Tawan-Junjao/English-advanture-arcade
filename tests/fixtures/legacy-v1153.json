@@ -1,0 +1,19 @@
+{
+  "coins": 137,
+  "stars": 42,
+  "words": 23,
+  "character": "girl",
+  "unlocked": ["cat", "dog", "fish", "apple", "bee", "legacy-extra"],
+  "mastery": {"cat": 95, "dog": 30, "fish": 15, "apple": 100, "bee": 55, "legacy-extra": 73},
+  "reviewCorrect": 7,
+  "reviewTotal": 11,
+  "gateCorrect": 9,
+  "gateWrong": 4,
+  "monsterWins": 14,
+  "monsterLosses": 3,
+  "lastPlayed": "2026-08-16T04:58:40.000Z",
+  "checkpointReached": true,
+  "chestsOpened": 3,
+  "stage": 3,
+  "futureMetadata": {"keep": true, "note": "synthetic test fixture, no real player data"}
+}
