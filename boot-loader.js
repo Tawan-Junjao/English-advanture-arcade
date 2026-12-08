@@ -35,7 +35,7 @@
         if(node.dataset.src.startsWith('main.js')){
           if(!root.Phaser||root.Phaser.VERSION!=='3.90.0'||!root.ArcadeSaveStore||!root.ArcadeAudio||!root.ArcadeSceneLoader)throw Error('ส่วนประกอบเกมยังไม่ครบ');
           progress('กำลังเตรียมภาพ…');
-          await Promise.all(['background.png','checkpoint.png','chest.png','coin.png','gate.png','heroes.png','logo.png','mascot.png','monster.png','stone-platform.png'].map(picture));
+          await Promise.all(['background.png','background-sky.png','background-cave.png','background-castle.png','checkpoint.png','chest.png','coin.png','gate.png','heroes.png','logo.png','mascot.png','monster.png','stone-platform.png'].map(picture));
         }
         await script(node.dataset.src);
       }

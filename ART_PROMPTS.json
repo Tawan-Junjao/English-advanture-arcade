@@ -1,0 +1,31 @@
+{
+  "tool": "Built-in imagegen (not CLI/API)",
+  "date": "2026-12-08",
+  "processing": "Proportional high-quality resize with System.Drawing; no game code or audio from V8. Original generated files retained in work/round9-art. Two platform candidates rejected; original stone-platform.png retained.",
+  "prompts": [
+    {
+      "file": "heroes.png",
+      "prompt": "Use case: style-transfer. Edit target: supplied game character sprite sheet. Production transparent PNG landscape exact2:1. Exactly4 equally sized columns by2rows,8frames,no gutters or labels. Upper row same cute little boy blue outfit/yellow backpack; lower row same cute little girl brown pigtails/pink outfit/yellow backpack. Preschool storybook chibi children,large expressive brown eyes,friendly small smiles,warm tan skin,soft thick dark brown outlines,subtle shading,rounded sneakers. Full body centered in each cell,feet baseline94%,hair top6%,no cutoff. Columns1idle,2walk left leg forward,3walk right leg forward,4idle. Consistent heads/body/outfits. Front-facing with slight right stance. True transparency between figures,no scenery,text,weapons or extra characters."
+    },
+    {
+      "file": "background.png",
+      "prompt": "Use case: style-transfer. Repaint supplied side-scrolling background as cheerful preschool storybook art,wide16:9,soft rounded illustration with subtle watercolor texture. Clear pale cyan sky upperhalf,3puffy cream clouds,layered rolling green hills lowerhalf,distant mint/sage trees,tiny daisies/peach bushes low in frame,warm sunshine,few tiny distant butterflies. Low contrast; edges hills and sky. Horizon45%,quiet open sky. No characters,buildings,platforms,paths,letters,text or collectible-looking objects."
+    },
+    {
+      "file": "background-sky.png",
+      "prompt": "Use case: illustration-story. BACKGROUND ONLY Sky Bridge preschool2Dplatform adventure,wide16:9. Cheerful cyan sky over airy pale mint/cream clouds,distant rounded floating meadow islands lowerleft/right,small rainbow upperright,distant low-contrast rope bridge between tiny islands lowerthird. Quiet middle for gameplay,warm daylight,teal/lilac/peach accents,soft storybook watercolor,side view. No large foreground platforms,playable ground,characters,coins,stars,text,UI or borders; lower20%quiet clouds."
+    },
+    {
+      "file": "background-cave.png",
+      "prompt": "Use case: illustration-story. BACKGROUND ONLY Stone Cave preschool2Dplatformer,wide16:9. Friendly luminous crystal grotto,rounded lavender/periwinkle walls framing top/sides,soft turquoise daylight opening far center,pastel mint/pink/lilac rounded crystals lowedges,tiny distant pale mushrooms,smooth layered stone,bright midtones. Quiet center60%,lower20%muted lilac,no foreground platform/ground line. Side-on clean rounded storybook watercolor. No black darkness,scary faces,teeth,threats,characters,coins,stars,text,UI,borders."
+    },
+    {
+      "file": "background-castle.png",
+      "prompt": "Use case: illustration-story. BACKGROUND ONLY Castle Path preschool side-scroller,wide16:9. Sunny friendly fairytale garden,distant small cream castle upperright,rounded towers,peach/lavender cone roofs,pastel pennants,mint lawns,pink blossom trees far sides,white clouds/blue sky,gentle pale winding distant path. Clean rounded soft watercolor,low contrast,quiet left/middle,lower20%quiet green grass,no foreground platform line. No characters,coins,stars,UI,letters,text,logos,borders or scary spiky castle."
+    },
+    {
+      "file": "monster.png",
+      "prompt": "Use case: style-transfer. Edit supplied round purple friendly monster. Single charming squashy purple monster friend,transparent squarePNG. Preserve round body,two tiny ears,two big eyes,two stubby hands/feet,friendly smile. Soft polished storybook art,rounded harmless ears,large sparkling friendly eyes,lavender cheek blush,broad closed smile,no teeth. Full body centered85%canvas with transparent margin,no crop,no groundshadow/backdrop. Bright lilac/warm violet,cream eyes,cuddly toy feeling,no text,extra limbs/accessories."
+    }
+  ]
+}
