@@ -1,16 +1,28 @@
 # PROJECT_CONTEXT — English Adventure Arcade
 
-## อัปเดตการเผยแพร่รอบ 7 — 7 ธันวาคม 2026
+## ชุดเผยแพร่รอบ8 — อนุมัติ 8 ธันวาคม 2026
 
-เจ้าของอนุมัติ push/merge/deploy เฉพาะรอบ 7 แล้ว และยืนยันให้ทำต่อวันที่ 7 ธันวาคม 2026 ข้อความห้ามเผยแพร่ในรายงานรอบก่อนด้านล่างเป็นประวัติ ส่วนรอบ 8 ยังไม่อนุมัติเผยแพร่ ห้ามนำมารวมกับชุดนี้
+เจ้าของอนุมัติ push และ deploy รอบ8 ในแชท Arcade โดยเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำสั่งนี้แทนข้อความห้ามเผยแพร่รอบ8ในประวัติด้านล่าง. ใช้ runtime จาก ZIP English-Adventure-Arcade-Round8-Review.zip (SHA-256 ebdf88dc8f604faf98d9e3d498ad3081b6d293ab36f53ce96ff91bacdcd5bbf4) ตรง byte ทุกไฟล์; BUILD1153-r8p1 / release1153-r8p1-b7d3dac3d8a87515.
 
-PR #1 เผยแพร่ snapshot รอบ 7 ที่ commit 78cac858ad8415b532e24c3693d587367cc13f2b แล้ว แต่ตรวจเว็บจริงพบ GitHub Pages ส่ง MP3 เป็น audio/mp3 ขณะที่ worker เดิมรับเฉพาะ audio/mpeg ทำให้แคชเกมไม่ครบ ชุดแก้การเผยแพร่นี้ใช้ BUILD=1153-r7p1 / release=1153-r7p1-c3f0eba4ff772b83 รับสอง MIME นี้เฉพาะ MP3 พร้อมตรวจ SHA-256 ทุกไฟล์เหมือนเดิม ไม่รับ MIME ปลอมหรือ byte เสีย
+ฐานก่อนเผยแพร่ main e0ffca0766424dcbbc18bdc0ddca25568530ab83 เก็บที่ archive/arcade-before-round8-20261208 และ ZIPรอบ7p1เดิม; รักษา URL https://tawan-junjao.github.io/English-advanture-arcade/ และ key englishAdventureV11/schemaVersion1. ไม่ล้าง cache/เซฟ ไม่ force reload/skipWaiting ไม่แก้V8. ชุดเผยแพร่ต่างจากชุดตรวจเฉพาะเอกสารสถานะอนุมัติและ DEPLOYMENT_ROUND8.md.
 
-ผ่าน Node tests 234/234 รวมกรณี header ของ Pages จริง, พารามิเตอร์/ตัวพิมพ์ใหญ่, offline และ range; เป็น API simulation ในเครื่อง ไม่ใช่ Safari/iPhone/iPad จริง ต้องตรวจผลเว็บหลัง deploy แยกต่างหาก ขณะจัดชุดนี้ยังไม่อ้างผลหลังเผยแพร่ patch
+Node263/263, Windowsเสียง41/แคช61/PointerEventจำลอง4ด่าน/เปิดใหม่เมื่อหยุดlocalhost ผ่านในชุดตรวจ. ผลหลังเผยแพร่ต้องตรวจแยก; ยังไม่ทดสอบSafari/iPhone/iPadจริง สองนิ้วจริง toolbar Airplane Mode หรือrestartแอป/OS ดู SAFARI_DEVICE_CHECKLIST.md.
 
-main.js, save-store.js, audio-controller.js, audio-manifest.js, CSS, Phaser, PNG10 และ MP3 41 ไฟล์ตรง byte รอบ 7 เดิม ไม่มีการเปลี่ยนเกม/ด่าน/เซฟ ใช้ englishAdventureV11/schemaVersion1 และ origin/path เดิม ห้ามล้างข้อมูลเว็บไซต์เพื่อรับอัปเดต เก็บรุ่นก่อนที่ archive/arcade-before-round7-20261206 และชุดรอบ7แรกที่ release/arcade-round7 พร้อม ZIP เดิม
+## รอบที่ 8 พร้อมส่งตรวจ — 8 ธันวาคม 2026
 
-กติกาถาวร: ทดสอบ Content-Type จากโฮสต์จริงด้วย โดยอนุญาต audio/mpeg หรือ audio/mp3 แบบตรงค่า หลังตัดพารามิเตอร์และปรับตัวพิมพ์เล็ก เงื่อนไข MIME ไม่แทน hash; เปลี่ยน runtime/template ต้อง rebuild worker/manifest และอัปเดต BUILD/query ให้ครบ ยังคง scope เฉพาะ Arcade ไม่มี skipWaiting/cache deletion/localStorage reset ดู DEPLOYMENT_ROUND7.md
+ผู้ใช้อนุมัติทำรอบ8ต่อ รวม MIME ของรอบ7p1 ตรวจเสียง ออฟไลน์ และเดินพร้อมกระโดด รักษาเซฟเดิม **ยังไม่ push หรือ deploy รอบ8**. ชุดนี้ BUILD=1153-r8p1, release=1153-r8p1-b7d3dac3d8a87515; production ยังเป็น main e0ffca0766424dcbbc18bdc0ddca25568530ab83 / 1153-r7p1 ตรวจ remote แบบอ่านอย่างเดียววันที่ 8 ธันวาคม 2026.
+
+ผ่าน Node 263/263 และตรวจบน Windows ด้วยเสียง/แคช/Phaser จริง: เสียง41/41ทั้งออนไลน์และปิด fetch เสียง, hashแคช61/61, PointerEvent จำลองทั้ง4ด่าน, เปิดแท็บใหม่/Continue/reloadหลังหยุดเซิร์ฟเวอร์จริง และ rawเซฟfixtureคงเดิม. **ยังไม่ผ่านการทดสอบ Safari/iPhone/iPad เครื่องจริง** ดู ROUND8_REPORT.md และ SAFARI_DEVICE_CHECKLIST.md.
+
+รอบ7เผยแพร่แล้วผ่าน PR#1/#2; การแก้ MIME รับ audio/mpeg หรือ audio/mp3 แบบตรงค่าและยังตรวจ SHA-256 ถูกนำมารวมในรอบ8แล้ว ไม่ขยาย scope ไม่ล้าง cache/localStorage. ข้อความสถานะของรอบก่อนด้านล่างเป็นประวัติ ณ ตอนนั้น.
+
+## สถานะเผยแพร่ล่าสุด — 7 ธันวาคม 2026
+
+- เจ้าของยืนยันให้เผยแพร่รอบ7ต่อแล้ว เสร็จที่ main e0ffca0766424dcbbc18bdc0ddca25568530ab83, BUILD1153-r7p1/release1153-r7p1-c3f0eba4ff772b83; PR#1/#2, Pages run47800716546 success ข้อความห้ามpush/deployในประวัติรอบ7ด้านล่างถูกแทนด้วยคำอนุมัตินี้เฉพาะรอบ7
+- หลังเผยแพร่พบ Pagesส่ง audio/mp3 จึงแก้เฉพาะ service-worker-template ให้รับ audio/mpeg/audio/mp3 แบบตรงค่าและยังตรวจSHA256 พร้อมbump/rebuild/tests เอกสารชุดเผยแพร่อยู่ work/arcade-r7-pages-fix และ outputs/round7-published; sourceตรงremote121/121, tests234/234, livehash63/63 และSettingsพร้อม61/61
+- คงสาขา archive/arcade-before-round7-20261206=f98e2d8d7b36a6920cde805f128e75395557134f และ release/arcade-round7=e123a4753487f5cac5b694fcfdee1ec770a51a8e; ZIPรอบ7เดิมห้ามแก้ย้อนหลัง รักษาURL/key/schemaเดิม ห้ามล้างcacheหรือเซฟเพื่ออัปเดต
+- work/arcade เป็นงานรอบ8พร้อมส่งตรวจตามสถานะด้านบน ยังไม่อนุมัติเผยแพร่ รวม MIME จาก production แล้ว ห้ามนำไปpublishแทนรอบ7โดยไม่มีอนุมัติ
+- รายงานหลังเผยแพร่อยู่ outputs/ROUND7_POST_DEPLOY_REPORT.md และZIPใหม่ชื่อ English-Adventure-Arcade-Round7-Published-R7p1.zip ผลจริงWindows/HTTP/Node ไม่ใช่Safari/iPhone/iPadจริง ยังต้องตรวจ physicalmultitouch, toolbar,airplane mode, browserrestart บนอุปกรณ์จริง
 
 
 ## สถานะล่าสุดรอบที่ 7

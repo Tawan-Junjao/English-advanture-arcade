@@ -18,7 +18,7 @@
     const notify=options.onStatus||(()=>{});
     const createContext=options.createContext||(()=>{const C=root.AudioContext||root.webkitAudioContext;return C?new C():null;});
     const createMedia=options.createMedia||(()=>root.Audio?new root.Audio():null);
-    let generation=0,context=null,media=null,stopCurrent=null,active=false,preparing=null;
+    let generation=0,context=null,media=null,stopCurrent=null,active=false,preparing=null,resumePending=null;
     const decoded=new Map(),pendingFiles=new Map(),mediaURLs=new Map();
     const cacheName="englishAdventureV11-audio-"+manifest.version;
     function voices(){try{return (speech?.getVoices()||[]).filter(v=>/^en[-_]/i.test(v.lang)||/^en$/i.test(v.lang));}catch{return [];}}
@@ -28,14 +28,36 @@
       try{speech?.cancel();}catch{}
       notify({state:"idle"});
     }
-    // Called directly from click/pointerup: resume before any fetch/decode await.
+    // Called in the gesture itself; Safari may finish resume asynchronously.
     function unlock(){
       if(hidden())return;
       try{
-        context=context||createContext();
-        if(context&&context.state!=="running"){const p=context.resume();if(p?.catch)p.catch(()=>{});}
+        if(!context||context.state==="closed"){
+          context=createContext();resumePending=null;
+          const owned=context;
+          context?.addEventListener?.("statechange",()=>{
+            if(context!==owned||!active||owned.state==="running")return;
+            // Calls, Siri, background suspension: stop rather than continue a stale queue.
+            cancel();notify({state:"needs-tap"});
+          });
+        }
+        if(context&&context.state!=="running"&&!resumePending){
+          const pending=Promise.resolve(context.resume()).catch(()=>{});
+          resumePending=pending;
+          pending.then(()=>{if(resumePending===pending)resumePending=null;});
+        }
       }catch{context=null;}
       return context;
+    }
+    function waitForResume(){
+      const pending=resumePending;
+      if(!pending||context?.state==="running")return Promise.resolve();
+      return new Promise(resolve=>{
+        let done=false;
+        const finish=()=>{if(done)return;done=true;unschedule(timer);if(stopCurrent===finish)stopCurrent=null;resolve();};
+        const timer=schedule(()=>{if(resumePending===pending)resumePending=null;finish();},1500);stopCurrent=finish;
+        pending.then(finish);
+      });
     }
     function ensureMedia(){
       if(!media){media=createMedia();if(media){media.preload="auto";media.setAttribute?.("playsinline","");}}
@@ -124,6 +146,8 @@
       if(!decoded.has(clip.file)||context?.state!=="running"){
         try{response=await resource(clip.file);}catch{return token===generation?"unavailable":"cancel";}
       }
+      if(token!==generation||hidden())return "cancel";
+      await waitForResume();
       if(token!==generation||hidden())return "cancel";
       // A running context permits asynchronous decoding and consecutive letters on Safari.
       if(context?.state==="running"){
