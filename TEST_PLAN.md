@@ -1,5 +1,29 @@
 # TEST_PLAN — English Adventure Arcade
 
+## ชุดเผยแพร่รอบ8 — อนุมัติ 8 ธันวาคม 2026
+
+เจ้าของอนุมัติ push และ deploy รอบ8 ในแชท Arcade โดยเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำสั่งนี้แทนข้อความห้ามเผยแพร่รอบ8ในประวัติด้านล่าง. ใช้ runtime จาก ZIP English-Adventure-Arcade-Round8-Review.zip (SHA-256 ebdf88dc8f604faf98d9e3d498ad3081b6d293ab36f53ce96ff91bacdcd5bbf4) ตรง byte ทุกไฟล์; BUILD1153-r8p1 / release1153-r8p1-b7d3dac3d8a87515.
+
+ฐานก่อนเผยแพร่ main e0ffca0766424dcbbc18bdc0ddca25568530ab83 เก็บที่ archive/arcade-before-round8-20261208 และ ZIPรอบ7p1เดิม; รักษา URL https://tawan-junjao.github.io/English-advanture-arcade/ และ key englishAdventureV11/schemaVersion1. ไม่ล้าง cache/เซฟ ไม่ force reload/skipWaiting ไม่แก้V8. ชุดเผยแพร่ต่างจากชุดตรวจเฉพาะเอกสารสถานะอนุมัติและ DEPLOYMENT_ROUND8.md.
+
+Node263/263, Windowsเสียง41/แคช61/PointerEventจำลอง4ด่าน/เปิดใหม่เมื่อหยุดlocalhost ผ่านในชุดตรวจ. ผลหลังเผยแพร่ต้องตรวจแยก; ยังไม่ทดสอบSafari/iPhone/iPadจริง สองนิ้วจริง toolbar Airplane Mode หรือrestartแอป/OS ดู SAFARI_DEVICE_CHECKLIST.md.
+
+## รอบที่ 8 พร้อมส่งตรวจ — 8 ธันวาคม 2026
+
+ผู้ใช้อนุมัติทำรอบ8ต่อ รวม MIME ของรอบ7p1 ตรวจเสียง ออฟไลน์ และเดินพร้อมกระโดด รักษาเซฟเดิม **ยังไม่ push หรือ deploy รอบ8**. ชุดนี้ BUILD=1153-r8p1, release=1153-r8p1-b7d3dac3d8a87515; production ยังเป็น main e0ffca0766424dcbbc18bdc0ddca25568530ab83 / 1153-r7p1 ตรวจ remote แบบอ่านอย่างเดียววันที่ 8 ธันวาคม 2026.
+
+ผ่าน Node 263/263 และตรวจบน Windows ด้วยเสียง/แคช/Phaser จริง: เสียง41/41ทั้งออนไลน์และปิด fetch เสียง, hashแคช61/61, PointerEvent จำลองทั้ง4ด่าน, เปิดแท็บใหม่/Continue/reloadหลังหยุดเซิร์ฟเวอร์จริง และ rawเซฟfixtureคงเดิม. **ยังไม่ผ่านการทดสอบ Safari/iPhone/iPad เครื่องจริง** ดู ROUND8_REPORT.md และ SAFARI_DEVICE_CHECKLIST.md.
+
+รอบ7เผยแพร่แล้วผ่าน PR#1/#2; การแก้ MIME รับ audio/mpeg หรือ audio/mp3 แบบตรงค่าและยังตรวจ SHA-256 ถูกนำมารวมในรอบ8แล้ว ไม่ขยาย scope ไม่ล้าง cache/localStorage. ข้อความสถานะของรอบก่อนด้านล่างเป็นประวัติ ณ ตอนนั้น.
+
+### วิธีทดสอบรอบ8ซ้ำ
+
+1. ใน arcade/: รัน node tools/build-offline.cjs แล้ว node --test tests/*.test.cjs (PowerShell รุ่นที่ไม่ขยาย wildcard ให้ส่งรายชื่อ .test.cjs ผ่าน Get-ChildItem).
+2. รัน node tests/serve-round8.cjs 8772 แล้วเปิด http://127.0.0.1:8772/arcade/tests/safari-round8-manual.html; ปุ่มเขียน fixture เฉพาะ origin นี้ และเก็บ JSON ใน round8-evidence/browser ที่อยู่ข้างโฟลเดอร์ arcade.
+3. ตรวจ controls, audio, offlineAudio, gap, cancel, suspend แล้ว resume; inspect ต้อง61/61. รอแต่ละงานเสร็จก่อนกดถัดไป. หากมีแคชเก่าให้เปิดเกมรอข้อความอัปเดต ปิดทุกแท็บแล้วเปิดใหม่ ห้ามล้าง storage.
+4. เก็บ inspect ก่อน ใส่ fixture Stage4 เปิดเกมรอ61/61 ปิดแท็บทั้งหมด หยุด server เปิดแท็บใหม่เข้า /arcade/ ตรวจ Continue/reload/Dashboard. เปิด server กลับแล้ว inspect เพื่อเทียบ raw ก่อน/หลัง.
+5. กรณี HTTP/MIME/hash/partial/update/quota/range ใช้ tests/offline-game.test.cjs ซึ่งเป็น API simulation. ฟังเสียงคุณภาพ/นิ้วจริง/toolbar/airplane/restart ให้ใช้ SAFARI_DEVICE_CHECKLIST.md.
+
 ## อัปเดตการเผยแพร่รอบ 7 — 7 ธันวาคม 2026
 
 เจ้าของอนุมัติ push/merge/deploy เฉพาะรอบ 7 แล้ว และยืนยันให้ทำต่อวันที่ 7 ธันวาคม 2026 ข้อความห้ามเผยแพร่ในรายงานรอบก่อนด้านล่างเป็นประวัติ ส่วนรอบ 8 ยังไม่อนุมัติเผยแพร่ ห้ามนำมารวมกับชุดนี้

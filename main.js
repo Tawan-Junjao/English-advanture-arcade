@@ -12,25 +12,37 @@ document.addEventListener("gesturestart",preventIOSMenu,{passive:false});
 document.addEventListener("gesturechange",preventIOSMenu,{passive:false});
 document.addEventListener("gestureend",preventIOSMenu,{passive:false});
 
+const heldControls=[];
+function releaseControls(){heldControls.forEach(release=>release());}
 function bindHoldButton(element,onStart,onEnd){
+  const pointers=new Set();
+  function releaseCapture(id){try{element.releasePointerCapture?.(id)}catch{}}
+  heldControls.push(()=>{
+    const held=[...pointers];pointers.clear();
+    held.forEach(releaseCapture);
+    if(held.length)onEnd();
+  });
   const start=(event)=>{
     event.preventDefault();
+    if(pointers.has(event.pointerId)||(event.button!==undefined&&event.button!==0))return;
+    pointers.add(event.pointerId);
     if(event.pointerId!==undefined && element.setPointerCapture){
       try{element.setPointerCapture(event.pointerId)}catch{}
     }
-    onStart();
+    if(pointers.size===1)onStart();
   };
   const end=(event)=>{
+    if(!pointers.delete(event.pointerId))return;
     event.preventDefault();
-    if(event.pointerId!==undefined && element.releasePointerCapture){
-      try{element.releasePointerCapture(event.pointerId)}catch{}
-    }
-    onEnd();
+    releaseCapture(event.pointerId);
+    if(!pointers.size)onEnd();
   };
   element.addEventListener("pointerdown",start,{passive:false});
   ["pointerup","pointercancel","lostpointercapture"].forEach(type=>{
     element.addEventListener(type,end,{passive:false});
   });
+  // A capture failure must not leave walking stuck after the finger exits a button.
+  ["pointerup","pointercancel"].forEach(type=>document.addEventListener(type,end,{passive:false}));
   element.addEventListener("touchstart",event=>event.preventDefault(),{passive:false});
   element.addEventListener("touchend",event=>event.preventDefault(),{passive:false});
 }
@@ -60,7 +72,7 @@ function audioGesture(){
   audioController.unlock();
   if(!offlineStarted){offlineStarted=true;audioController.prepareOffline();}
 }
-["pointerup","click","keydown"].forEach(type=>document.addEventListener(type,audioGesture,{capture:true,passive:true}));
+["pointerdown","pointerup","click","keydown"].forEach(type=>document.addEventListener(type,audioGesture,{capture:true,passive:true}));
 function syncViewport(){
   const height=window.visualViewport?.height||window.innerHeight;
   document.documentElement.style.setProperty("--visible-height",Math.round(height)+"px");
@@ -134,6 +146,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  releaseControls();
   if(id!=="characterScreen")replayPending=false;
   closeBookReview(false);
   stopMonsterEscape();
@@ -809,6 +822,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  releaseControls();
   pauseMonsterEscape();
   stopSpeech();[scene,stage2Scene].forEach(s=>{if(s?.keys){s.keys.left=false;s.keys.right=false}});
 }
