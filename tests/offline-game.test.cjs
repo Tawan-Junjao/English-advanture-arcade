@@ -13,10 +13,10 @@ function worker(options={}){
  return {stores,requests,posts,event,message,fetchPage,setOffline:v=>offline=v,setQuota:v=>quota=v,setCacheDenied:v=>cacheDenied=v,get claims(){return claim;},get cache(){return [...stores.entries()].find(([k])=>k.includes('shell:')&&k.endsWith(options.next?manifest.release+'-next':manifest.release))?.[1];}};
 }
 
-test('offline manifest pins all runtime scripts, ten pictures and 41 unchanged slow MP3s',()=>{
- assert.equal(manifest.files.length,61);assert.equal(new Set(manifest.files.map(f=>f.url)).size,61);
+test('offline manifest pins all runtime scripts, thirteen pictures and 41 unchanged slow MP3s',()=>{
+ assert.equal(manifest.files.length,64);assert.equal(new Set(manifest.files.map(f=>f.url)).size,64);
  for(const f of manifest.files){const b=fs.readFileSync(path.join(repo,f.url.split('?')[0]));assert.equal(b.length,f.bytes);assert.equal(hash(b),f.sha256);assert.ok(!f.url.includes('://'));}
- assert.equal(manifest.files.filter(f=>f.type==='image/png').length,10);assert.equal(manifest.files.filter(f=>f.type==='audio/mpeg').length,41);
+ assert.equal(manifest.files.filter(f=>f.type==='image/png').length,13);assert.equal(manifest.files.filter(f=>f.type==='audio/mpeg').length,41);
  for(const clip of require('../audio/manifest.json').clips)assert.equal(manifest.files.find(f=>f.url.split('?')[0]===clip.file).sha256,clip.sha256);
  const html=fs.readFileSync(path.join(repo,'index.html'),'utf8');assert(!html.includes('cdn.jsdelivr.net'));assert(html.includes('vendor/phaser-3.90.0.min.js'));assert(html.includes('<main hidden>'));assert(html.includes('retryLoad'));
  for(const m of html.matchAll(/(?:src|href)="([^"?]+(?:\?[^" ]*)?)"/g))assert(manifest.files.some(f=>f.url===m[1]),m[1]);
@@ -25,12 +25,12 @@ test('bundled Phaser is pinned to 3.90.0 with verified artifact hash and MIT lic
  const p=require('../vendor/phaser-provenance.json');assert.equal(p.version,'3.90.0');assert.equal(hash(fs.readFileSync(path.join(repo,'vendor/phaser-3.90.0.min.js'))),p.sha256);assert.match(fs.readFileSync(path.join(repo,'vendor/PHASER-LICENSE.md'),'utf8'),/MIT License/);assert(p.integrity.startsWith('sha512-'));
 });
 test('install caches every exact byte before activation and keeps unrelated/legacy caches',async()=>{
- const stores=new Map([['englishAdventureV11-audio-piper-ljspeech-slow-r6',new Map([['legacy','preserve']])],['v8-own-cache',new Map([['x','keep']])]]),w=worker({stores});await w.event('install');assert.equal(w.requests.length,61);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).ready,true);await w.event('activate');assert.equal(w.claims,1);assert.equal(stores.get('v8-own-cache').get('x'),'keep');assert.equal(stores.get('englishAdventureV11-audio-piper-ljspeech-slow-r6').get('legacy'),'preserve');
+ const stores=new Map([['englishAdventureV11-audio-piper-ljspeech-slow-r6',new Map([['legacy','preserve']])],['v8-own-cache',new Map([['x','keep']])]]),w=worker({stores});await w.event('install');assert.equal(w.requests.length,64);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).ready,true);await w.event('activate');assert.equal(w.claims,1);assert.equal(stores.get('v8-own-cache').get('x'),'keep');assert.equal(stores.get('englishAdventureV11-audio-piper-ljspeech-slow-r6').get('legacy'),'preserve');
 });
-test('all 61 resources load from a new worker instance with network unavailable',async()=>{
+test('all 64 resources load from a new worker instance with network unavailable',async()=>{
  const first=worker();await first.event('install');const fresh=worker({stores:first.stores});fresh.setOffline(true);
  for(const f of manifest.files){const res=await fresh.fetchPage(f.url);assert.equal(res.status,200,f.url);assert.equal(hash(Buffer.from(await res.arrayBuffer())),f.sha256);}
- assert.equal(fresh.requests.length,0);assert.equal((await fresh.message('STATUS')).count,61);
+ assert.equal(fresh.requests.length,0);assert.equal((await fresh.message('STATUS')).count,64);
 });
 test('root and index navigations with query return complete cached HTML offline',async()=>{
  const w=worker();await w.event('install');w.setOffline(true);
@@ -40,13 +40,13 @@ test('worker does not intercept another game, test pages, wrong versions, remote
  const w=worker();for(const [url,opts]of [['../English-Advanture/v8.2.5/',{navigate:true}],['tests/audio-round6-manual.html',{navigate:true}],['main.js?v=another',{}],['https://other.test/index.html',{navigate:true}],['index.html',{method:'POST'}]])assert.equal(await w.fetchPage(url,opts),undefined);assert.equal(w.requests.length,0);
 });
 for(const kind of ['fail','html','corrupt'])test(kind+' image blocks install/readiness and retry repairs only the missing file',async()=>{
- let broken=true;const w=worker({[kind]:f=>broken&&f.url==='heroes.png'});await assert.rejects(w.event('install'),/incomplete/);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).count,60);const before=w.requests.length;broken=false;await w.event('install');assert.equal(w.requests.length-before,1);assert.equal((await w.message('STATUS')).ready,true);
+ let broken=true;const w=worker({[kind]:f=>broken&&f.url==='heroes.png'});await assert.rejects(w.event('install'),/incomplete/);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).count,63);const before=w.requests.length;broken=false;await w.event('install');assert.equal(w.requests.length-before,1);assert.equal((await w.message('STATUS')).ready,true);
 });
 test('failed new-version install leaves a complete old-version cache usable offline',async()=>{
  const old=worker();await old.event('install');const snapshot=[...old.cache.keys()];const newer=worker({stores:old.stores,next:true,fail:f=>f.url==='vendor/phaser-3.90.0.min.js'});await assert.rejects(newer.event('install'));assert.deepEqual([...old.cache.keys()],snapshot);old.setOffline(true);assert.equal((await old.fetchPage('index.html',{navigate:true})).status,200);assert.equal((await old.message('STATUS')).ready,true);assert.equal((await newer.message('STATUS')).ready,false);assert(!source.includes('skipWaiting('));assert(!source.includes('caches.delete('));
 });
 test('evicted or corrupted cached resource cannot report ready or return stale bytes',async()=>{
- const w=worker();await w.event('install');w.cache.set(new URL('heroes.png',scope).href,new Response('corrupt',{headers:{'content-type':'image/png'}}));w.setOffline(true);assert.equal((await w.message('STATUS')).count,60);assert.equal((await w.fetchPage('heroes.png')).status,503);assert.equal((await w.message('PREPARE')).ready,false);w.setOffline(false);assert.equal((await w.message('PREPARE')).ready,true);
+ const w=worker();await w.event('install');w.cache.set(new URL('heroes.png',scope).href,new Response('corrupt',{headers:{'content-type':'image/png'}}));w.setOffline(true);assert.equal((await w.message('STATUS')).count,63);assert.equal((await w.fetchPage('heroes.png')).status,503);assert.equal((await w.message('PREPARE')).ready,false);w.setOffline(false);assert.equal((await w.message('PREPARE')).ready,true);
 });
 test('incomplete offline navigation provides recoverable Thai error without altering save',async()=>{
  const w=worker();w.setOffline(true);const res=await w.fetchPage('./',{navigate:true});assert.equal(res.status,503);assert.match(await res.text(),/ข้อมูลที่บันทึกไว้ยังอยู่/);assert(!/localStorage[.\[]/.test(source));assert(!source.includes('indexedDB'));assert(!source.includes('unregister('));
@@ -60,7 +60,7 @@ test('cached MP3 supports byte ranges and suffix ranges without network',async()
  assert.equal((await w.fetchPage(file.url,{range:'bytes=999999-'})).status,416);assert.equal((await w.fetchPage(file.url,{range:'bytes=0-2,5-7'})).status,416);
 });
 test('parallel preparation coalesces and a completed recheck downloads no resources',async()=>{
- const w=worker();await Promise.all([w.message('PREPARE'),w.message('PREPARE')]);assert.equal(w.requests.length,61);await w.message('PREPARE');assert.equal(w.requests.length,61);
+ const w=worker();await Promise.all([w.message('PREPARE'),w.message('PREPARE')]);assert.equal(w.requests.length,64);await w.message('PREPARE');assert.equal(w.requests.length,64);
 });
 
 function sceneFixture(){
@@ -75,13 +75,13 @@ test('missing texture blocks create without relying on loaderror',()=>{const h=s
 test('scene load timeout is recoverable and shutdown removes callbacks',()=>{const h=sceneFixture();h.loader.watch(h.scene);h.timers.get(1)();assert.equal(h.loader.ready(h.scene,['heroes']),false);h.events.shutdown();assert.equal(h.timers.size,0);assert.deepEqual(Object.keys(h.callbacks),[]);});
 test('complete texture set allows scene and dismisses loading UI',()=>{const h=sceneFixture();h.loader.watch(h.scene);h.callbacks.complete();assert.equal(h.loader.ready(h.scene,['heroes']),true);assert(!h.stopped);assert.equal(h.notices.at(-1)[0],'complete');});
 
-for(const mime of ['audio/mp3','Audio/MP3; charset=binary','audio/mpeg'])test('Pages MP3 media type '+mime+' installs 61 files and serves them offline',async()=>{
- const w=worker({mime:f=>f.type==='audio/mpeg'?mime:null});await w.event('install');assert.equal((await w.message('STATUS')).count,61);w.setOffline(true);
+for(const mime of ['audio/mp3','Audio/MP3; charset=binary','audio/mpeg'])test('Pages MP3 media type '+mime+' installs 64 files and serves them offline',async()=>{
+ const w=worker({mime:f=>f.type==='audio/mpeg'?mime:null});await w.event('install');assert.equal((await w.message('STATUS')).count,64);w.setOffline(true);
  for(const f of manifest.files.filter(x=>x.type==='audio/mpeg')){const res=await w.fetchPage(f.url);assert.equal(res.status,200);assert.equal(hash(Buffer.from(await res.arrayBuffer())),f.sha256);}
  const clip=manifest.files.find(f=>f.type==='audio/mpeg');assert.equal((await w.fetchPage(clip.url,{range:'bytes=0-99'})).status,206);
 });
 test('Pages MP3 alias still rejects corrupt bytes and deceptive media types',async()=>{
  for(const options of [{mime:f=>f.type==='audio/mpeg'?'audio/mp3':null,corrupt:f=>f.type==='audio/mpeg'},{mime:f=>f.type==='audio/mpeg'?'audio/mp3-malicious':null},{mime:f=>f.type==='audio/mpeg'?'text/html':null}]){
-  const w=worker(options);await assert.rejects(w.event('install'),/incomplete/);assert.equal((await w.message('STATUS')).count,20);assert.equal((await w.message('STATUS')).ready,false);
+  const w=worker(options);await assert.rejects(w.event('install'),/incomplete/);assert.equal((await w.message('STATUS')).count,23);assert.equal((await w.message('STATUS')).ready,false);
  }
 });

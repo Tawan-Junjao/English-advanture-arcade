@@ -90,10 +90,61 @@ function canCollect(owner,stage){
   return state.stage===stage&&!owner.finished&&
     (stage===1?currentScreen==="gameScreen"&&scene===owner:currentScreen==="stage2Screen"&&stage2Scene===owner);
 }
+
+// Short, optional goals use existing reward IDs; they never grant extra currency.
+const TRAIL=[
+  {name:"สวนแสนสนุก",icon:"🌳",image:"background.png",exit:"ประตูคำศัพท์"},
+  {name:"สะพานฟ้า",icon:"🌈",image:"background-sky.png",exit:"ธงปลายทาง"},
+  {name:"ถ้ำคริสตัล",icon:"💎",image:"background-cave.png",exit:"ธงทางออก"},
+  {name:"สวนปราสาท",icon:"🏰",image:"background-castle.png",exit:"ประตูปราสาท"}
+];
+function stageCoinCount(stage){return state.adventure.rewards.filter(id=>new RegExp("^stage"+stage+"\\.coin\\.\\d+$").test(id)).length;}
+function renderTrail(){
+  const cards=TRAIL.map((place,i)=>{
+    const done=hasReward("stage"+(i+1)+".finish"),current=state.stage===i+1;
+    return '<div class="trail-stop '+(done?'earned':current?'current':'coming')+'"'+(current?' aria-current="step"':'')+'><img src="'+place.image+'" alt=""><span class="trail-stamp" aria-hidden="true">'+(done?'⭐':place.icon)+'</span><b>'+place.name+'</b><small>'+(done?'ได้ตราแล้ว':current?'กำลังผจญภัย':'รอไปสำรวจ')+'</small></div>';
+  }).join('');
+  $("#adventureTrail").innerHTML=cards;$("#completedTrail").innerHTML=cards;
+  $("#trailCaption").textContent=state.stage===5?'ผจญภัยจบแล้ว เลือกพักหรือออกผจญภัยรอบใหม่ได้':'รอบที่ '+state.adventure.run+' · ต่อไปสำรวจ'+TRAIL[state.stage-1].name;
+}
+function renderCoinGoal(stage){
+  if(stage<1||stage>4)return;
+  if(currentScreen==="stage2Screen"&&stage2Scene?.finished)return;
+  const count=Math.min(3,stageCoinCount(stage)),target=stage===1?$("#adventureGoal"):$("#extraStageSubtitle");
+  target.innerHTML='<span class="mission-copy">'+(count===3?'เก็บครบแล้ว!':'ลองเก็บ 3 เหรียญ')+'</span><span class="mission-coins" aria-label="เก็บเหรียญ '+count+' จาก 3">'+[0,1,2].map(i=>'<span class="mission-coin '+(i<count?'earned':'')+'" aria-hidden="true">🪙</span>').join('')+'</span><span class="mission-exit">→ '+TRAIL[stage-1].exit+'</span>';
+}
+function clearPlayFeedback(){
+  feedbackTimers.clear();$("#pickupFeedback").hidden=true;$("#celebration").classList.remove("active");
+}
+function celebrate(){
+  const el=$("#celebration");el.classList.remove("active");void el.offsetWidth;el.classList.add("active");
+}
+function pickupFeedback(stage){
+  feedbackTimers.clear();const count=stageCoinCount(stage),el=$("#pickupFeedback");
+  el.textContent=count===3?'เก็บครบ 3 เหรียญแล้ว! 🌟':'+1 🪙';el.hidden=false;
+  el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+  feedbackTimers.after(()=>{el.hidden=true;$("#celebration").classList.remove("active")},1000);
+  if(count===3)celebrate();renderCoinGoal(stage);
+}
+// A brief early/late tap allowance; the same -620 impulse and gravity are retained.
+function clearJumpRequest(owner){if(owner?.jumpAssist){owner.jumpAssist.until=-Infinity;owner.jumpAssist.groundedAt=-Infinity;}}
+function jumpAssistStep(owner,stage,request=false){
+  if(!owner?.hero?.body||!canCollect(owner,stage)||owner.modal||document.hidden)return;
+  const now=performance.now(),grounded=owner.hero.body.blocked.down;
+  const a=owner.jumpAssist||(owner.jumpAssist={until:-Infinity,groundedAt:-Infinity,consumed:false,airborne:false});
+  if(!grounded)a.airborne=true;
+  else if(a.airborne){a.consumed=false;a.airborne=false;}
+  if(grounded&&!a.consumed)a.groundedAt=now;
+  if(request)a.until=now+140;
+  if(!a.consumed&&a.until>=now&&(grounded||now-a.groundedAt<=100)){
+    owner.hero.setVelocityY(-620);a.until=-Infinity;a.groundedAt=-Infinity;a.consumed=true;
+  }
+}
+
 function collectCoin(owner,stage,coin){
   if(!canCollect(owner,stage)||!coin.active)return;
   coin.disableBody(true,true);
-  if(claimReward(coin.getData("rewardId"),()=>state.coins++))save();
+  if(claimReward(coin.getData("rewardId"),()=>state.coins++)){save();pickupFeedback(stage);}
   if(stage>1)updateStage2Hud();
 }
 
@@ -140,13 +191,13 @@ function makeTimers(){
     clear(){generation++;timeouts.forEach(clearTimeout);intervals.forEach(clearInterval);timeouts.clear();intervals.clear()}
   };
 }
-const reviewTimers=makeTimers(),monsterTimers=makeTimers(),gateTimers=makeTimers(),stageTimers=makeTimers(),toastTimers=makeTimers();
+const reviewTimers=makeTimers(),monsterTimers=makeTimers(),gateTimers=makeTimers(),stageTimers=makeTimers(),toastTimers=makeTimers(),feedbackTimers=makeTimers();
 function stopSpeech(){audioController.cancel()}
 function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
-  releaseControls();
+  releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
   if(id!=="characterScreen")replayPending=false;
   closeBookReview(false);
   stopMonsterEscape();
@@ -163,13 +214,14 @@ function show(id){
   $$(".screen").forEach(x=>x.classList.remove("active"));
   $("#"+id).classList.add("active");
   document.body.classList.toggle("game-active",id==="gameScreen"||id==="monsterScreen"||id==="stage2Screen");
+  if(id==="menuScreen"||id==="completedScreen")renderTrail();
   if(id==="parentsScreen")renderParents();
   if(id==="settingsScreen")loadVoices();
   if(id==="completedScreen"){
     $("#completedSummary").textContent="ผ่านครบ 4 ด่านแล้ว! 🪙 "+state.coins+"  ⭐ "+state.stars;
   }
 }
-function updateHud(){$("#coins").textContent=state.coins;$("#stars").textContent=state.stars}
+function updateHud(){$("#coins").textContent=state.coins;$("#stars").textContent=state.stars;renderCoinGoal(state.stage)}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 
 function applySpellingLayout(slotSelector,keySelector,length){
@@ -195,6 +247,7 @@ function speak(text,rate=voiceRate){return audioController.say(text,{voiceName,r
 function spell(word){return audioController.spell(word,{voiceName,rate:voiceRate,mode:audioMode})}
 function saveAudioSettings(){state.audioSettings={...state.audioSettings,mode:audioMode,voiceName,rate:voiceRate};save()}
 function drawPreview(canvas,row){const c=canvas.getContext("2d"),im=new Image();im.onload=()=>{c.fillStyle="#dff6ff";c.fillRect(0,0,220,230);c.drawImage(im,0,row*128,128,128,35,25,150,150)};im.onerror=()=>window.ArcadeLoader?.fail("โหลดภาพตัวละครไม่สำเร็จ");im.src="heroes.png"}
+let reviewSession={queue:[],done:0,correct:0};
 let bookFilter="all",selectedBookWord=null,reviewWord=null,reviewActive=false,reviewLocked=true,reviewQuestionId=0;function masteryFor(word){if(!state.mastery)state.mastery={};return Math.max(0,Math.min(100,Number(state.mastery[word]||0)))}function renderBook(){const unlocked=WORDS.filter(w=>state.unlocked.includes(w.word)).length;$("#bookUnlocked").textContent=unlocked;$("#bookTotal").textContent=WORDS.length;$("#bookPercent").textContent=Math.round(unlocked/WORDS.length*100)+"%";const rows=WORDS.filter(w=>bookFilter==="all"||state.unlocked.includes(w.word));$("#bookGrid").innerHTML=rows.map(w=>{const open=state.unlocked.includes(w.word);return `<button class="book-card ${open?"":"locked"}" data-word="${w.word}" ${open?"":"disabled"}><span class="pic">${open?w.pic:"🔒"}</span><span class="copy"><b>${open?w.word.toUpperCase():"ยังไม่ปลดล็อก"}</b><small>${open?w.sentence:"เล่นเพื่อสะสมคำนี้"}</small></span><b>${open?masteryFor(w.word)+"%":"LOCK"}</b></button>`}).join("");$$(".book-card:not(.locked)").forEach(b=>b.onclick=()=>openWordDetail(b.dataset.word))}function openWordDetail(word){selectedBookWord=WORDS.find(w=>w.word===word);if(!selectedBookWord)return;$("#detailPic").textContent=selectedBookWord.pic;$("#detailWord").textContent=selectedBookWord.word.toUpperCase();$("#detailSentence").textContent=selectedBookWord.sentence;const m=masteryFor(word);$("#masteryText").textContent=m+"%";$("#masteryFill").style.width=m+"%";$("#wordDetailModal").classList.remove("hidden")}function unlockedWords(){return WORDS.filter(w=>state.unlocked.includes(w.word))}function closeBookReview(refresh=true){
   reviewTimers.clear();reviewActive=false;reviewLocked=true;reviewQuestionId++;reviewWord=null;
   $("#reviewModal").classList.add("hidden");stopSpeech();
@@ -204,6 +257,9 @@ function startBookReview(){
   const list=unlockedWords();
   if(list.length<2){alert("ปลดล็อกอย่างน้อย 2 คำก่อนเริ่มทบทวน");return}
   closeBookReview(false);reviewActive=true;
+  reviewSession={queue:shuffle(list).slice(0,3),done:0,correct:0};
+  $("#reviewAgain").hidden=true;$("#reviewRest").hidden=true;$("#reviewHear").disabled=false;
+  $("#reviewHear").hidden=false;$("#reviewInstruction").hidden=false;
   $("#wordDetailModal").classList.add("hidden");
   $("#reviewModal").classList.remove("hidden");nextReviewQuestion();
 }
@@ -212,7 +268,9 @@ function nextReviewQuestion(){
   reviewTimers.clear();stopSpeech();
   const list=unlockedWords();
   if(list.length<2){closeBookReview();return}
-  reviewWord=list[Math.floor(Math.random()*list.length)];reviewLocked=false;
+  if(reviewSession.done>=reviewSession.queue.length){finishReviewSession();return;}
+  reviewWord=reviewSession.queue[reviewSession.done];reviewLocked=false;
+  $("#reviewProgress").textContent="คำที่ "+(reviewSession.done+1)+" / "+reviewSession.queue.length;
   const word=reviewWord,questionId=++reviewQuestionId;
   const choices=shuffle([word,...shuffle(list.filter(w=>w.word!==word.word)).slice(0,3)]);
   $("#reviewPic").textContent=word.pic;$("#reviewMessage").textContent="";
@@ -227,10 +285,18 @@ function answerReview(b,questionId=reviewQuestionId){
   const ok=b.dataset.word===reviewWord.word;
   state.reviewTotal++;
   if(ok)state.reviewCorrect++;
+  reviewSession.done++;if(ok)reviewSession.correct++;
   state.mastery[reviewWord.word]=Math.max(0,Math.min(100,masteryFor(reviewWord.word)+(ok?10:-4)));
   b.classList.add(ok?"correct":"wrong");
   $("#reviewMessage").textContent=ok?"ถูกต้อง เก่งมาก ⭐":"คำตอบคือ "+reviewWord.word.toUpperCase();
   save();renderBook();reviewTimers.after(nextReviewQuestion,900);
+}
+function finishReviewSession(){
+  reviewTimers.clear();stopSpeech();reviewActive=false;reviewLocked=true;reviewWord=null;
+  $("#reviewPic").textContent="🌟";$("#reviewProgress").textContent="จบชุดเล็กแล้ว!";
+  $("#reviewChoices").innerHTML="";$("#reviewMessage").textContent="ตอบถูก "+reviewSession.correct+" / "+reviewSession.queue.length+" คำ · ขอบคุณที่ตั้งใจ ลองอีกชุดหรือพักก่อนได้";
+  $("#reviewHear").disabled=true;$("#reviewAgain").hidden=false;$("#reviewRest").hidden=false;celebrate();
+  $("#reviewHear").hidden=true;$("#reviewInstruction").hidden=true;
 }
 function renderParents(){
   const unlocked=WORDS.filter(w=>state.unlocked.includes(w.word));
@@ -399,17 +465,17 @@ function monsterCaught(reason="time"){
   };
 }
 
-function showRewardToast(text){const old=document.querySelector(".reward-toast");if(old)old.remove();const el=document.createElement("div");el.className="reward-toast";el.textContent=text;document.body.appendChild(el);toastTimers.after(()=>el.remove(),1300)}
+function showRewardToast(text){toastTimers.clear();celebrate();const old=document.querySelector(".reward-toast");if(old)old.remove();const el=document.createElement("div");el.className="reward-toast";el.textContent=text;document.body.appendChild(el);toastTimers.after(()=>el.remove(),1300)}
 class World extends Phaser.Scene{
  constructor(){super("World")}
  preload(){ArcadeSceneLoader.watch(this);this.load.image("bg","background.png");this.load.spritesheet("heroes","heroes.png",{frameWidth:128,frameHeight:128});this.load.image("coin","coin.png");this.load.image("gate","gate.png");this.load.image("checkpoint","checkpoint.png");this.load.image("chest","chest.png");this.load.image("stone","stone-platform.png")}
  create(){
   if(!ArcadeSceneLoader.ready(this,["bg","heroes","coin","gate","checkpoint","chest","stone"]))return;
   scene=this;this.physics.world.setBounds(0,0,3200,540);this.cameras.main.setBounds(0,0,3200,540);
-  this.add.image(800,270,"bg").setDisplaySize(1600,900).setScrollFactor(.15);
-  this.add.image(2400,270,"bg").setDisplaySize(1600,900).setScrollFactor(.15);
-  const ground=this.add.rectangle(1600,500,3200,80,0x8b5a36);this.physics.add.existing(ground,true);
-  this.add.rectangle(1600,455,3200,18,0x6fc64f);
+  this.add.image(480,270,"bg").setDisplaySize(960,540).setScrollFactor(0);
+
+  const ground=this.add.rectangle(1600,500,3200,80,0xc99765);this.physics.add.existing(ground,true);
+  this.add.rectangle(1600,455,3200,18,0x82cd76);
   this.platforms=this.physics.add.staticGroup();
   [[650,390,190],[1120,350,200],[1600,400,230],[2200,360,200]].forEach(([x,y,w])=>{const p=this.physics.add.staticImage(x,y,"stone").setDisplaySize(w,72);p.refreshBody();this.platforms.add(p)});
   const row=state.character==="girl"?1:0;this.hero=this.physics.add.sprite(state.checkpointReached?1860:100,380,"heroes",row*4).setDisplaySize(96,96).setCollideWorldBounds(true);
@@ -431,10 +497,11 @@ class World extends Phaser.Scene{
   if(this.chestOpened)this.chest.setTint(0xfff2a8);
   this.gate=this.physics.add.staticImage(2850,380,"gate").setScale(.5);this.physics.add.overlap(this.hero,this.gate,()=>this.openGate());
   this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-  this.keys={left:false,right:false};
+  this.keys={left:false,right:false};renderCoinGoal(1);
  }
  update(){if(!this.hero||!this.keys)return;
   if(this.modal)return;
+  jumpAssistStep(this,1);
   const speed=260;
   if(this.keys.left){this.hero.setVelocityX(-speed);this.hero.setFlipX(true);this.hero.anims.play("walk",true)}
   else if(this.keys.right){this.hero.setVelocityX(speed);this.hero.setFlipX(false);this.hero.anims.play("walk",true)}
@@ -462,7 +529,7 @@ class Stage2 extends Phaser.Scene{
   constructor(){super("Stage2")}
   preload(){
     ArcadeSceneLoader.watch(this);
-    this.load.image("bg2","background.png");
+    this.load.image("bg2","background-sky.png");
     this.load.spritesheet("heroes2","heroes.png",{frameWidth:128,frameHeight:128});
     this.load.image("coin2","coin.png");
     this.load.image("stone2","stone-platform.png");
@@ -474,11 +541,11 @@ class Stage2 extends Phaser.Scene{
     this.physics.world.setBounds(0,0,3600,540);
     this.cameras.main.setBounds(0,0,3600,540);
 
-    this.add.image(800,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
-    this.add.image(2400,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
-    this.add.image(3400,270,"bg2").setDisplaySize(1600,900).setScrollFactor(.12);
+  this.add.image(480,270,"bg2").setDisplaySize(960,540).setScrollFactor(0);
 
-    const ground=this.add.rectangle(1800,505,3600,70,0x8b5a36);
+
+
+    const ground=this.add.rectangle(1800,505,3600,70,0xb7a6cd);
     this.physics.add.existing(ground,true);
 
     this.platforms=this.physics.add.staticGroup();
@@ -522,6 +589,7 @@ class Stage2 extends Phaser.Scene{
   }
 
   update(){if(!this.hero||!this.keys)return;
+    jumpAssistStep(this,2);
     const speed=270;
     if(this.keys.left){
       this.hero.setVelocityX(-speed);this.hero.setFlipX(true);this.hero.anims.play("walk2",true);
@@ -553,7 +621,7 @@ class Stage3 extends Phaser.Scene{
   constructor(){super("Stage3")}
   preload(){
     ArcadeSceneLoader.watch(this);
-    this.load.image("bg3","background.png");
+    this.load.image("bg3","background-cave.png");
     this.load.spritesheet("heroes3","heroes.png",{frameWidth:128,frameHeight:128});
     this.load.image("coin3","coin.png");
     this.load.image("stone3","stone-platform.png");
@@ -567,15 +635,15 @@ class Stage3 extends Phaser.Scene{
     this.cameras.main.setBounds(0,0,3700,540);
 
     this.add.rectangle(1850,270,3700,540,0x31445c);
-    this.add.image(800,270,"bg3").setDisplaySize(1600,900).setScrollFactor(.1).setTint(0x667788).setAlpha(.38);
-    this.add.image(2400,270,"bg3").setDisplaySize(1600,900).setScrollFactor(.1).setTint(0x667788).setAlpha(.38);
+  this.add.image(480,270,"bg3").setDisplaySize(960,540).setScrollFactor(0);
 
-    const ground=this.add.rectangle(1850,505,3700,70,0x55545a);
+
+    const ground=this.add.rectangle(1850,505,3700,70,0x817daf);
     this.physics.add.existing(ground,true);
 
     this.platforms=this.physics.add.staticGroup();
     [[380,405,190],[720,340,200],[1050,285,170],[1360,365,230],[1720,310,190],[2070,250,175],[2430,355,230],[2820,300,200],[3190,370,220],[3480,315,180]].forEach(([x,y,w])=>{
-      const p=this.physics.add.staticImage(x,y,"stone3").setDisplaySize(w,72).setTint(0xb5b5c0);
+      const p=this.physics.add.staticImage(x,y,"stone3").setDisplaySize(w,72).setTint(0xded6ff);
       p.refreshBody();p.body.setSize(w,58).setOffset(0,8);this.platforms.add(p);
     });
 
@@ -605,6 +673,7 @@ class Stage3 extends Phaser.Scene{
     updateStage2Hud();
   }
   update(){if(!this.hero||!this.keys)return;
+    jumpAssistStep(this,3);
     const s=270;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk3",true)}
     else if(this.keys.right){this.hero.setVelocityX(s);this.hero.setFlipX(false);this.hero.anims.play("walk3",true)}
@@ -629,7 +698,7 @@ class Stage4 extends Phaser.Scene{
   constructor(){super("Stage4")}
   preload(){
     ArcadeSceneLoader.watch(this);
-    this.load.image("bg4","background.png");
+    this.load.image("bg4","background-castle.png");
     this.load.spritesheet("heroes4","heroes.png",{frameWidth:128,frameHeight:128});
     this.load.image("coin4","coin.png");
     this.load.image("stone4","stone-platform.png");
@@ -642,11 +711,11 @@ class Stage4 extends Phaser.Scene{
     this.cameras.main.setBounds(0,0,3900,540);
 
     this.add.rectangle(1950,270,3900,540,0x9fd7ff);
-    this.add.image(800,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
-    this.add.image(2400,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
-    this.add.image(3650,270,"bg4").setDisplaySize(1600,900).setScrollFactor(.13);
+  this.add.image(480,270,"bg4").setDisplaySize(960,540).setScrollFactor(0);
 
-    const ground=this.add.rectangle(1950,505,3900,70,0x8a6348);
+
+
+    const ground=this.add.rectangle(1950,505,3900,70,0xc89683);
     this.physics.add.existing(ground,true);
 
     this.platforms=this.physics.add.staticGroup();
@@ -676,6 +745,7 @@ class Stage4 extends Phaser.Scene{
     updateStage2Hud();
   }
   update(){if(!this.hero||!this.keys)return;
+    jumpAssistStep(this,4);
     const s=275;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk4",true)}
     else if(this.keys.right){this.hero.setVelocityX(s);this.hero.setFlipX(false);this.hero.anims.play("walk4",true)}
@@ -714,7 +784,7 @@ function startStage4(){
 
 function updateStage2Hud(){
   $("#stage2Coins").textContent=state.coins;
-  $("#stage2Stars").textContent=state.stars;
+  $("#stage2Stars").textContent=state.stars;renderCoinGoal(state.stage);
 }
 
 function startStage2(){
@@ -754,7 +824,7 @@ function pressLetter(b,it){
     state.mastery[it.word]=Math.min(100,masteryFor(it.word)+15);
   });
   // Persist the destination with the reward, even if Home is pressed during the delay.
-  state.stage=2;save();$("#message").textContent="เปิดประตูสำเร็จ! ⭐";
+  state.stage=2;save();$("#message").textContent="เปิดประตูสำเร็จ! ได้ตราสวนแล้ว ⭐";celebrate();
   const owner=scene;
   gateTimers.after(()=>{if(scene===owner)startStage2()},700);
 }
@@ -803,7 +873,7 @@ $("#homeBtn").onclick=()=>{if(game){game.destroy(true);game=null}show("menuScree
 bindHoldButton($("#left"),()=>{if(scene)scene.keys.left=true},()=>{if(scene)scene.keys.left=false});
 bindHoldButton($("#right"),()=>{if(scene)scene.keys.right=true},()=>{if(scene)scene.keys.right=false});
 bindHoldButton($("#jump"),()=>{
-  if(scene&&scene.hero&&scene.hero.body.blocked.down)scene.hero.setVelocityY(-620);
+  jumpAssistStep(scene,1,true);
 },()=>{});
 $("#stage2HomeBtn").onclick=()=>{
   if(stage2Game){stage2Game.destroy(true);stage2Game=null}
@@ -812,7 +882,7 @@ $("#stage2HomeBtn").onclick=()=>{
 bindHoldButton($("#stage2Left"),()=>{if(stage2Scene)stage2Scene.keys.left=true},()=>{if(stage2Scene)stage2Scene.keys.left=false});
 bindHoldButton($("#stage2Right"),()=>{if(stage2Scene)stage2Scene.keys.right=true},()=>{if(stage2Scene)stage2Scene.keys.right=false});
 bindHoldButton($("#stage2Jump"),()=>{
-  if(stage2Scene&&stage2Scene.hero&&stage2Scene.hero.body.blocked.down)stage2Scene.hero.setVelocityY(-620);
+  jumpAssistStep(stage2Scene,state.stage,true);
 },()=>{});
 $("#hearWord").onclick=()=>gateWord&&speak(gateWord.word);$("#hearSpell").onclick=()=>gateWord&&spell(gateWord.word);
 $("#voiceSelect").onchange=e=>{stopSpeech();voiceName=e.target.value;saveAudioSettings();};
@@ -822,7 +892,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
-  releaseControls();
+  releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
   pauseMonsterEscape();
   stopSpeech();[scene,stage2Scene].forEach(s=>{if(s?.keys){s.keys.left=false;s.keys.right=false}});
 }
@@ -836,6 +906,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.setAttribute("draggable","false");
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
-$("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);
+$("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
 window.ArcadeGameReady=true;
 })();

@@ -1,5 +1,35 @@
 # AGENTS — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ10 รวมภาพรอบ9 — 8 ธันวาคม 2026
+
+เจ้าของอนุมัติpush/deployรอบ10รวมภาพรอบ9โดยเก็บรุ่นเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความห้ามเผยแพร่รอบ9/10ในประวัติด้านล่าง. ใช้runtimeตรงZIPรอบ10 SHA-256 8b352334181b60078db8f6b9d56edfaa421cfeda49a60ebbfc2acc665b74a7a2; BUILD1153-r10/release1153-r10-ef96aaac94a9f53e/64ไฟล์. ไม่มีการแก้runtimeเพิ่มเติมเพื่อเผยแพร่.
+
+ฐานmainก่อนเผยแพร่=0040b64a41a54f9083db38b0acb28d7d42ebd80d; เก็บสาขา archive/arcade-before-round10-20261208 และZIPรอบ8เดิม. คงURL https://tawan-junjao.github.io/English-advanture-arcade/ และkey englishAdventureV11/schema1. ห้ามresetเซฟ/cache, forceactivateworker, เปลี่ยนorigin/pathหรือแตะV8. เอกสารชุดนี้ปรับสถานะอนุมัติเท่านั้น; ผลเว็บจริงให้ดูรายงานหลังเผยแพร่แยกจากผลlocalhost294/294. Safari/iPhone/iPadจริงและเด็กเล่นจริงยังไม่ได้ตรวจ.
+
+## รอบที่ 10 — เป้าหมายสั้นและจังหวะเล่นที่เป็นมิตร (8 ธันวาคม 2026)
+
+ผู้ใช้สั่งให้เกมสนุกขึ้น เหมาะกับวัยและอยากเล่นต่อ. พัฒนาต่อบน work/arcade-r10 จากชุดตรวจรอบ9 โดยรักษาภาพใหม่และระบบเดิม. BUILD=1153-r10, release=1153-r10-ef96aaac94a9f53e; runtime64ไฟล์ รวม8,908,545bytes. **ยังไม่ push/deploy รอบ9หรือรอบ10**; production ยังคงรอบ8 main0040b64a41a54f9083db38b0acb28d7d42ebd80d ที่ตรวจremoteแบบอ่านอย่างเดียวในรอบนี้.
+
+- เป้าหมายเสริมเก็บ3เหรียญต่อด่านนับจาก reward ID เดิม stageN.coin.<ตำแหน่ง> เท่านั้น; ไม่เพิ่มรางวัล/เงื่อนไขผ่านด่าน/ฟิลด์เซฟ ไม่อนุมานจากยอดสะสม. แสดงผลสั้น1วินาทีและดาวฉลองที่ไม่บังการกด ปิดผลค้างเมื่อเปลี่ยนหน้า/background และรองรับ reduced motion.
+- ตราประจำด่านอ่าน stageN.finish ของรอบปัจจุบันจาก ledger เดิม; เป็นภาพแสดงความก้าวหน้า ไม่ใช่ปุ่มข้ามด่าน. เล่นซ้ำล้างเฉพาะ ledger ของรอบตามกติกาเดิม. เซฟเก่าใช้เฉพาะหลักฐานที่ save-store เดิมกู้ได้ ไม่สร้างประวัติย้อนหลังจากยอดเหรียญ.
+- กระโดดรับการแตะก่อนลงพื้นได้140ms และหลังพ้นขอบ100ms ใช้ performance.now. คงแรงกระโดด-620, ความเร็วเดิน, แรงโน้มถ่วง, hitbox, แท่นและจุดรางวัลเดิม. ห้ามกระโดดกลางอากาศซ้ำ; pending jump ต้องหายเมื่อเปลี่ยนหน้า/blur/pagehide/hidden. การปล่อยปุ่มเดินแต่ละนิ้วยังคงเดิม.
+- ทบทวนครั้งละ2–3คำที่ปลดล็อก ไม่ซ้ำในชุด มีความคืบหน้า/หน้าจบและปุ่มเล่นอีกชุดหรือพัก ไม่มีการเริ่มชุดใหม่เอง. สถิติและmasteryยังบันทึกทีละคำด้วยสูตรเดิม; session อยู่ในหน่วยความจำเท่านั้น ไม่มีbonus/ฟิลด์เซฟใหม่. ปุ่มเก่าที่ซ่อนแล้วต้องไม่เปิด modal กลับเอง.
+- รักษา englishAdventureV11/schema1, unknown fields, mastery, audioSettings, cursor และ ledger. save-store/เสียง/loader/ภาพ/vendor/SWtemplate รวม66ไฟล์ตรงbyteรอบ9; คำ10คำ, MonsterTimer/คิว, ParentDashboard, geometry/รางวัลด่าน, Continue/Replay คงเดิม. ไม่มีโค้ดหรือการเขียนพื้นที่V8.
+- ทุกครั้งที่แก้เป้าหมาย/กระโดด/ทบทวน ตรวจ tests/playful-progress.test.cjs ร่วม regression. ผลรอบนี้ Node294/294; Windows Chromium158: เป้าหมาย4ด่าน, syntheticpointer4ด่านและrawเซฟfixture, review3คำ/หยุดชุด, viewportจำลอง12กรณี, cachehash64/64, เปิดใหม่/Continue/reloadเมื่อหยุดlocalhost8777 ผ่าน. แยกผลแบบจำลองและเว็บทดสอบออกจากเครื่องจริงเสมอ.
+- ยังไม่ได้ทดสอบ Safari/iPhone/iPad จริง, นิ้วจริง, toolbar, Airplane Mode, restartแอป/OS, อัปเดตproduction profile หรือเด็กเล่นจริง. ห้ามอ้างว่าความสนุก/ผลเรียนรู้ได้รับการพิสูจน์. ดู ROUND10_REPORT.md; ZIPรอบ9เดิมคงhashเดิม.
+
+## รอบที่ 9 — ปรับภาพสำหรับเด็กอนุบาล (8 ธันวาคม 2026)
+
+ผู้ใช้อนุมัติปรับตัวละครและฉากให้น่ารัก สดใส โดยรักษาระบบเกมและเซฟเดิม. ทำบนสำเนา work/arcade-r9 จาก production main 0040b64a41a54f9083db38b0acb28d7d42ebd80d ที่ตรวจ remote แล้ว. BUILD=1153-r9p1, release=1153-r9p1-965a6ea43c7cd36d. ชุดนี้สำหรับตรวจ **ยังไม่ push/deploy**; คำอนุมัติเผยแพร่รอบ8ไม่ครอบคลุมภาพรอบ9โดยอัตโนมัติ.
+
+- ตัวละครเด็กชาย/เด็กหญิงยังเป็น heroes.png 512×256: 4เฟรมต่อแถว แถวบนเด็กชาย แถวล่างเด็กหญิง frame128×128; idle0/4, walk1–2/5–6. เปลี่ยนเฉพาะภาพ ไม่เปลี่ยนhitbox/animation timing/ขนาดตัวละครในโลก.
+- ภาพPNGรวม13ไฟล์ในloader/manifest (เดิม10): background.png + background-sky.png/cave/castle สำหรับด่าน1–4. แต่ละฉากใช้ภาพ16:9แบบเต็มเฟรมอยู่กับกล้อง ไม่วนภาพ/ลดสีจนมืด. รักษาจุดเกิดแท่น/เหรียญ/Checkpoint/Gate/หีบและรางวัลเดิม.
+- CSSจัดcanvasให้พอดีพื้นที่เหนือปุ่มด้วยobject-fit:contain ทั้งStage1และStage2–4; ไม่ลดขนาดปุ่มสัมผัสหรือเปลี่ยนขนาดโลก960×540. ตรวจพื้นที่เตี้ย/แนวนอนทุกครั้งที่แก้layout. Monsterคงกติกาviewportเดิม.
+- แคชruntime64ไฟล์ = HTML/CSS/JS/Phaser10 + PNG13 + MP3ช้า41 รวม8,898,535bytes. ทุกภาพใหม่ต้องอยู่ในboot-loaderและbuild-offlineพร้อมhash. ห้ามรายงานพร้อมจาก61ไฟล์แบบรุ่นก่อน. เก็บcacheเก่า ไม่ล้างเซฟ ไม่skipWaiting.
+- 52ไฟล์สำคัญ (save/audio/vendor/SWtemplate/scene-loader) ตรงbyteรอบ8; main.jsนอกส่วนภาพ/สีตรงเดิม. key englishAdventureV11/schemaVersion1 ไม่เปลี่ยน. ไม่แตะV8.
+- ผลจริงNode263/263, Windows Chromium: ภาพตัวละคร2×4ด่าน, PointerEventจำลอง4ด่านพร้อมrawเซฟfixtureตรงเดิม, แคชhash64/64, เปิดใหม่/ContinueCastlePath/reloadหลังปิดทุกแท็บเกมทดสอบและหยุดlocalhost8775 ผ่าน. ไม่มีSafari/iPhone/iPadจริง,นิ้วจริง,toolbarจริง,Airplane Modeหรือapp/OSrestart. ดูROUND9_REPORT.md.
+
+
 ## ชุดเผยแพร่รอบ8 — อนุมัติ 8 ธันวาคม 2026
 
 เจ้าของอนุมัติ push และ deploy รอบ8 ในแชท Arcade โดยเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำสั่งนี้แทนข้อความห้ามเผยแพร่รอบ8ในประวัติด้านล่าง. ใช้ runtime จาก ZIP English-Adventure-Arcade-Round8-Review.zip (SHA-256 ebdf88dc8f604faf98d9e3d498ad3081b6d293ab36f53ce96ff91bacdcd5bbf4) ตรง byte ทุกไฟล์; BUILD1153-r8p1 / release1153-r8p1-b7d3dac3d8a87515.

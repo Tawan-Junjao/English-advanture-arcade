@@ -17,15 +17,15 @@ test('missing picture blocks main and preserves a useful retry message',async()=
 test('script loaded but main did not initialize is reported as a startup error',async()=>{const h=await boot({mainFailure:true});assert(h.main.hidden);assert.match(h.els.loadMessage.textContent,/เริ่มเกมไม่สำเร็จ/);assert.equal(h.started,0);});
 
 async function client(options={}){
- const els={offlineGameStatus:{textContent:''},prepareGame:{disabled:false}},requests=[],full={build:'1153-r8p1',ready:true,count:61,total:61};
- const active={state:'activated',postMessage:(message,ports)=>{requests.push(message.type);ports[0].postMessage(message.type==='PREPARE'?(options.partial?{...full,ready:false,count:60}:full):(options.wrongBuild?{...full,build:'old'}:full));}};
+ const els={offlineGameStatus:{textContent:''},prepareGame:{disabled:false}},requests=[],full={build:'1153-r10',ready:true,count:64,total:64};
+ const active={state:'activated',postMessage:(message,ports)=>{requests.push(message.type);ports[0].postMessage(message.type==='PREPARE'?(options.partial?{...full,ready:false,count:63}:full):(options.wrongBuild?{...full,build:'old'}:full));}};
  const reg={active,...(options.waiting?{waiting:active}:{})},root={isSecureContext:!options.insecure,caches:{},document:{getElementById:id=>els[id]},setTimeout,clearTimeout,navigator:{serviceWorker:{controller:active,register:async(url,settings)=>{assert.equal(url,'./service-worker.js');assert.equal(settings.scope,'./');if(options.reject)throw Error('registration failed');return reg;},addEventListener(){}}},MessageChannel:class{constructor(){this.port1={close(){}};this.port2={postMessage:data=>queueMicrotask(()=>this.port1.onmessage({data}))};}}};
  Object.defineProperty(root,'localStorage',{get(){throw Error('Offline setup must never access save');}});
  vm.runInNewContext(fs.readFileSync(path.join(repo,'offline-client.js'),'utf8'),{window:root,Date});await root.ArcadeOffline.prepare();return {els,requests};
 }
-test('complete worker and controlled page report ready with no player save access',async()=>{const h=await client();assert.match(h.els.offlineGameStatus.textContent,/พร้อมเปิดออฟไลน์ครบ 61/);assert.deepEqual(h.requests,['PREPARE','STATUS']);assert.equal(h.els.prepareGame.disabled,false);});
+test('complete worker and controlled page report ready with no player save access',async()=>{const h=await client();assert.match(h.els.offlineGameStatus.textContent,/พร้อมเปิดออฟไลน์ครบ 64/);assert.deepEqual(h.requests,['PREPARE','STATUS']);assert.equal(h.els.prepareGame.disabled,false);});
 test('unsupported insecure origin explains offline unavailable and does not claim readiness',async()=>{const h=await client({insecure:true});assert.match(h.els.offlineGameStatus.textContent,/HTTPS/);assert.equal(h.requests.length,0);});
 test('registration failure keeps online play available and offers retry',async()=>{const h=await client({reject:true});assert.match(h.els.offlineGameStatus.textContent,/ยังเตรียมเกมออฟไลน์ไม่สำเร็จ/);assert.equal(h.els.prepareGame.disabled,false);});
-test('partial installation does not report ready',async()=>{const h=await client({partial:true});assert.match(h.els.offlineGameStatus.textContent,/60\/61/);assert.deepEqual(h.requests,['PREPARE']);});
+test('partial installation does not report ready',async()=>{const h=await client({partial:true});assert.match(h.els.offlineGameStatus.textContent,/63\/64/);assert.deepEqual(h.requests,['PREPARE']);});
 test('waiting update never forces activation or reload in an open game',async()=>{const h=await client({waiting:true});assert.match(h.els.offlineGameStatus.textContent,/ปิดแท็บเกมทั้งหมด/);assert.equal(h.requests.length,0);});
 test('another build controlling the page cannot report this build ready',async()=>{const h=await client({wrongBuild:true});assert.match(h.els.offlineGameStatus.textContent,/ยังเตรียมเกมไม่ครบ/);});

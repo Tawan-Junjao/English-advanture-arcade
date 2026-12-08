@@ -1,0 +1,62 @@
+[
+  {
+    "height": 256,
+    "bytes": 176758,
+    "file": "heroes.png",
+    "source": "exec-c678d91d-93d0-42ec-987b-a78c173819d3.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "1b8f165fbcd72fd72461f6b499a7ad86bc6ce48a0574378390610e7d7391bc51",
+    "width": 512,
+    "sha256": "d425a7d0765f56e6beb4597a5125d771ac1b75f860d83469740d302524e4bccc"
+  },
+  {
+    "height": 720,
+    "bytes": 1577203,
+    "file": "background.png",
+    "source": "exec-4ccf969c-e59b-4817-84c1-4294ea88f1bb.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "aee797e1e707cfaa624583a153fb4c1e0738c4830769211ff44333feec7fb227",
+    "width": 1280,
+    "sha256": "f96e3f8356816d7b948c69224b5c4232a7ef7ea62a9edbc343d5810c91b03b74"
+  },
+  {
+    "height": 720,
+    "bytes": 1501175,
+    "file": "background-sky.png",
+    "source": "exec-63b48241-7c3d-49e4-9e31-a6b968db62c2.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "37bc193a9fec7adbceb4b3471f501dfc84a45541a1264c8400f2d7756fb16186",
+    "width": 1280,
+    "sha256": "7d61b38e82354d5776009f52a4195fca5a0a37a75d201a8fddcd5f33133a6f4f"
+  },
+  {
+    "height": 720,
+    "bytes": 1904562,
+    "file": "background-cave.png",
+    "source": "exec-1e147b30-f31e-4b24-a1d5-3a26a80bf29c.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "5e51fb0c4d0400e33e4c9dc90f33a50c094ad07ef268929a45a647ebe9b1ee0b",
+    "width": 1280,
+    "sha256": "289b66b5d9299267b9d5b0a40e9c7eed84d070bc51360d2b02bc27a91fea4022"
+  },
+  {
+    "height": 720,
+    "bytes": 1966513,
+    "file": "background-castle.png",
+    "source": "exec-8cec2694-68e6-4232-86a9-5dde993bf612.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "5d51883272e06bf7476b139421940f7e3648063ba33f0704577025627cf980b0",
+    "width": 1280,
+    "sha256": "e0220fdcf70918620a28a18308d2789b8f08a9e917e4051ed6ab4767553e863b"
+  },
+  {
+    "height": 220,
+    "bytes": 67462,
+    "file": "monster.png",
+    "source": "exec-529572f8-24d7-4791-ad48-25996569ed73.png",
+    "method": "Built-in imagegen; proportional resize only with System.Drawing; alpha preserved",
+    "sourceSHA256": "b7cdc43c32c72927342748b8ee577df5f3307f18ae31410c62c79211889f6833",
+    "width": 220,
+    "sha256": "8fc17954ef110ad3f986795457bbb1a4a6a5d6f5d41a6f8b9bc8880233120128"
+  }
+]

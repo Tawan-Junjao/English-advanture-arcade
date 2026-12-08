@@ -52,5 +52,7 @@ test('changing screens releases pointer ownership before Continue binds a new sc
 test('a held pointer cannot retrigger jump via duplicate pointerdown',()=>{
   const {h,owner}=start(),jump=h.els.get('jump');jump.emit('pointerdown',11);owner.hero.vy=0;
   jump.emit('pointerdown',11);assert.equal(owner.hero.vy,0);jump.emit('pointerup',11);
-  jump.emit('pointerdown',11);assert.equal(owner.hero.vy,-620);
+  jump.emit('pointerdown',11);assert.equal(owner.hero.vy,0,'new tap cannot jump twice before leaving the ground');
+  owner.hero.body.blocked.down=false;owner.update();
+  owner.hero.body.blocked.down=true;owner.update();assert.equal(owner.hero.vy,-620,'new tap is buffered until landing');
 });

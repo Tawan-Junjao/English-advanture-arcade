@@ -1,5 +1,34 @@
 # TEST_PLAN — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ10 รวมภาพรอบ9 — 8 ธันวาคม 2026
+
+เจ้าของอนุมัติpush/deployรอบ10รวมภาพรอบ9โดยเก็บรุ่นเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความห้ามเผยแพร่รอบ9/10ในประวัติด้านล่าง. ใช้runtimeตรงZIPรอบ10 SHA-256 8b352334181b60078db8f6b9d56edfaa421cfeda49a60ebbfc2acc665b74a7a2; BUILD1153-r10/release1153-r10-ef96aaac94a9f53e/64ไฟล์. ไม่มีการแก้runtimeเพิ่มเติมเพื่อเผยแพร่.
+
+ฐานmainก่อนเผยแพร่=0040b64a41a54f9083db38b0acb28d7d42ebd80d; เก็บสาขา archive/arcade-before-round10-20261208 และZIPรอบ8เดิม. คงURL https://tawan-junjao.github.io/English-advanture-arcade/ และkey englishAdventureV11/schema1. ห้ามresetเซฟ/cache, forceactivateworker, เปลี่ยนorigin/pathหรือแตะV8. เอกสารชุดนี้ปรับสถานะอนุมัติเท่านั้น; ผลเว็บจริงให้ดูรายงานหลังเผยแพร่แยกจากผลlocalhost294/294. Safari/iPhone/iPadจริงและเด็กเล่นจริงยังไม่ได้ตรวจ.
+
+## รอบ10 — ตรวจเป้าหมายสั้นและการกระโดด
+
+ผลจริงล่าสุด: Node294/294, แคช64/64. รายละเอียดและข้อจำกัดอยู่ ROUND10_REPORT.md.
+
+1. รัน node --test tests/*.test.cjs; playful-progress ตรวจรางวัลซ้ำ/reload/unknown fields/save failure, ตราเดิม/Replay, coyote100ms/buffer140ms/หมดเวลา/ห้ามdoublejump/lifecycle, review2–3คำ/ไม่ซ้ำ/สถิติ/หยุดชุด/ปุ่มเก่าที่ซ่อน.
+2. รัน node tests/serve-round10.cjs 8776 แล้วเปิด /arcade/tests/play-round10-manual.html. ใช้เฉพาะlocalhost8776หรือ8777พร้อมเซฟจำลองและสำรองraw ไม่ใช้บนproduction. harnessเปลี่ยนตำแหน่งheroเพื่อทดสอบoverlap และใช้PointerEventสังเคราะห์ ไม่ใช่เด็กเล่นจริง.
+3. ตรวจเป้าหมาย3เหรียญแต่ยังผ่านด่านได้เมื่อไม่ครบ; ตราตรงด่านที่ผ่าน, reloadไม่แจกใหม่, Replayไม่เสียคำศัพท์. ตรวจหน้าจบชุดทบทวนทั้งตอบถูกและผิด, เล่นอีกชุด/พัก/ปิด/ออกหน้าระหว่างรอ.
+4. ตรวจ375×667,667×375,768×1024: canvasไม่ทับcontrols ปุ่มไม่น้อยกว่า60pxและไม่ล้น. ตรวจReview summary/เมนูใหม่แยกจากด่าน. ผลviewportจำลองไม่ใช่iOS.
+5. ตรวจSettingsพร้อม64ไฟล์และhashตรงmanifest; ปิดแท็บทั้งหมด หยุดเซิร์ฟเวอร์ แล้วเปิดลิงก์เดิมในแท็บใหม่ Continue/reload/ParentDashboard. เก็บข้อมูลก่อนหลัง; ห้ามล้างstorage/cacheเพื่อทำให้ผ่าน.
+6. บนอุปกรณ์จริงที่ยังรอ: Safariสองนิ้ว เดิน/กระโดดต้น-ท้ายแท่น, pointercancel, toolbarแนวตั้ง/นอน, blur/background, LJSpeechและช่องว่างเสียง, airplane mode/restartbrowser. ให้เด็กทดลองช่วงสั้นกับผู้ปกครอง สังเกตว่าเข้าใจเป้าหมายและเลือกพักได้ ไม่สรุปความสนุกจากผลอัตโนมัติ.
+
+## รอบที่ 9 — ปรับภาพสำหรับเด็กอนุบาล (8 ธันวาคม 2026)
+
+ผู้ใช้อนุมัติปรับตัวละครและฉากให้น่ารัก สดใส โดยรักษาระบบเกมและเซฟเดิม. ทำบนสำเนา work/arcade-r9 จาก production main 0040b64a41a54f9083db38b0acb28d7d42ebd80d ที่ตรวจ remote แล้ว. BUILD=1153-r9p1, release=1153-r9p1-965a6ea43c7cd36d. ชุดนี้สำหรับตรวจ **ยังไม่ push/deploy**; คำอนุมัติเผยแพร่รอบ8ไม่ครอบคลุมภาพรอบ9โดยอัตโนมัติ.
+
+- ตัวละครเด็กชาย/เด็กหญิงยังเป็น heroes.png 512×256: 4เฟรมต่อแถว แถวบนเด็กชาย แถวล่างเด็กหญิง frame128×128; idle0/4, walk1–2/5–6. เปลี่ยนเฉพาะภาพ ไม่เปลี่ยนhitbox/animation timing/ขนาดตัวละครในโลก.
+- ภาพPNGรวม13ไฟล์ในloader/manifest (เดิม10): background.png + background-sky.png/cave/castle สำหรับด่าน1–4. แต่ละฉากใช้ภาพ16:9แบบเต็มเฟรมอยู่กับกล้อง ไม่วนภาพ/ลดสีจนมืด. รักษาจุดเกิดแท่น/เหรียญ/Checkpoint/Gate/หีบและรางวัลเดิม.
+- CSSจัดcanvasให้พอดีพื้นที่เหนือปุ่มด้วยobject-fit:contain ทั้งStage1และStage2–4; ไม่ลดขนาดปุ่มสัมผัสหรือเปลี่ยนขนาดโลก960×540. ตรวจพื้นที่เตี้ย/แนวนอนทุกครั้งที่แก้layout. Monsterคงกติกาviewportเดิม.
+- แคชruntime64ไฟล์ = HTML/CSS/JS/Phaser10 + PNG13 + MP3ช้า41 รวม8,898,535bytes. ทุกภาพใหม่ต้องอยู่ในboot-loaderและbuild-offlineพร้อมhash. ห้ามรายงานพร้อมจาก61ไฟล์แบบรุ่นก่อน. เก็บcacheเก่า ไม่ล้างเซฟ ไม่skipWaiting.
+- 52ไฟล์สำคัญ (save/audio/vendor/SWtemplate/scene-loader) ตรงbyteรอบ8; main.jsนอกส่วนภาพ/สีตรงเดิม. key englishAdventureV11/schemaVersion1 ไม่เปลี่ยน. ไม่แตะV8.
+- ผลจริงNode263/263, Windows Chromium: ภาพตัวละคร2×4ด่าน, PointerEventจำลอง4ด่านพร้อมrawเซฟfixtureตรงเดิม, แคชhash64/64, เปิดใหม่/ContinueCastlePath/reloadหลังปิดทุกแท็บเกมทดสอบและหยุดlocalhost8775 ผ่าน. ไม่มีSafari/iPhone/iPadจริง,นิ้วจริง,toolbarจริง,Airplane Modeหรือapp/OSrestart. ดูROUND9_REPORT.md.
+
+
 ## ชุดเผยแพร่รอบ8 — อนุมัติ 8 ธันวาคม 2026
 
 เจ้าของอนุมัติ push และ deploy รอบ8 ในแชท Arcade โดยเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำสั่งนี้แทนข้อความห้ามเผยแพร่รอบ8ในประวัติด้านล่าง. ใช้ runtime จาก ZIP English-Adventure-Arcade-Round8-Review.zip (SHA-256 ebdf88dc8f604faf98d9e3d498ad3081b6d293ab36f53ce96ff91bacdcd5bbf4) ตรง byte ทุกไฟล์; BUILD1153-r8p1 / release1153-r8p1-b7d3dac3d8a87515.
