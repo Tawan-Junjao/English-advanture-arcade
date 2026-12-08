@@ -1,9 +1,9 @@
 /* Rebuild after any runtime/asset edit; all resources are pinned to a content hash. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),BUILD='1153-r8p1',context={};
+const root=path.resolve(__dirname,'..'),BUILD='1153-r10',context={};
 vm.runInNewContext(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'),context);
 const versioned=['style.css','boot-loader.js','save-store.js','audio-manifest.js','audio-controller.js','scene-loader.js','offline-client.js','main.js'].map(file=>file+'?v='+BUILD);
-const images=['background.png','checkpoint.png','chest.png','coin.png','gate.png','heroes.png','logo.png','mascot.png','monster.png','stone-platform.png'];
+const images=['background.png','background-sky.png','background-cave.png','background-castle.png','checkpoint.png','chest.png','coin.png','gate.png','heroes.png','logo.png','mascot.png','monster.png','stone-platform.png'];
 const urls=['index.html',...versioned,'vendor/phaser-3.90.0.min.js',...images,...Object.values(context.ArcadeAudioManifest.clips).map(c=>c.file)];
 const types={'.html':'text/html','.css':'text/css','.js':'javascript','.png':'image/png','.mp3':'audio/mpeg'};
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
