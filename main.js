@@ -131,7 +131,7 @@ function pickupFeedback(stage){
 function clearJumpRequest(owner){if(owner?.jumpAssist){owner.jumpAssist.until=-Infinity;owner.jumpAssist.groundedAt=-Infinity;}}
 function jumpAssistStep(owner,stage,request=false){
   if(!owner?.hero?.body||!canCollect(owner,stage)||owner.modal||document.hidden)return;
-  const now=performance.now(),grounded=owner.hero.body.blocked.down;
+  const now=performance.now(),grounded=owner.hero.body.blocked.down||playgroundGrounded(owner);
   const a=owner.jumpAssist||(owner.jumpAssist={until:-Infinity,groundedAt:-Infinity,consumed:false,airborne:false});
   if(!grounded)a.airborne=true;
   else if(a.airborne){a.consumed=false;a.airborne=false;}
@@ -274,8 +274,9 @@ const friendProgress=stage=>hasReward(friendId(stage,'rescued'))?2:hasReward(fri
 const friendCount=()=>FRIENDS.filter(f=>friendProgress(f.stage)===2).length;
 function friendWords(stage,run=state.adventure.run){const pool=FRIENDS[stage-1].pool,start=(run-1)%pool.length;return [pool[start],pool[(start+1)%pool.length]];}
 function renderGarden(){
+  $('#gardenBloom').textContent='🌷 ดอกไม้รอบนี้ '+gardenFlowerCount()+' / 12';
   $('#gardenCount').textContent='เพื่อนรอบนี้ '+friendCount()+' / 4';
-  $('#friendGarden').innerHTML=FRIENDS.map(f=>'<button class="garden-friend '+(friendProgress(f.stage)===2?'home':'waiting')+'" data-friend="'+f.stage+'" '+(friendProgress(f.stage)<2?'disabled':'')+'><span class="garden-pet">'+f.pic+'</span><b>'+f.name+'</b><small>'+(friendProgress(f.stage)===2?'🔊 แตะฟังชื่อ':'รออยู่ด่าน '+f.stage)+'</small></button>').join('');
+  $('#friendGarden').innerHTML=FRIENDS.map(f=>'<button class="garden-friend '+(friendProgress(f.stage)===2?'home':'waiting')+'" data-friend="'+f.stage+'" '+(friendProgress(f.stage)<2?'disabled':'')+'><span class="garden-pet">'+f.pic+'</span><b>'+f.name+'</b><small>'+(friendProgress(f.stage)===2?'🔊 แตะฟังชื่อ':'รออยู่ด่าน '+f.stage)+'</small><span class="garden-blooms" aria-label="ดอกไม้ '+flowerCount(f.stage)+' จาก 3">'+[0,1,2].map(i=>'<span class="'+(hasReward(flowerId(f.stage,i))?'bloomed':'bud')+'">'+(hasReward(flowerId(f.stage,i))?PLAYGROUNDS[f.stage-1].flower:'🌱')+'</span>').join('')+'</span></button>').join('');
   $$('#friendGarden button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const f=FRIENDS[Number(b.dataset.friend)-1];if(f&&friendProgress(f.stage)===2&&currentScreen==='menuScreen'&&!document.hidden)speak(f.voice)},{passive:false}));
   $('#gardenMessage').textContent=friendCount()===4?'เพื่อนกลับสวนครบแล้ว! พักด้วยกันก่อนออกผจญภัยรอบใหม่ 🌼':'ฟัง • กระโดดหาภาพ • พาเพื่อนกลับสวน';
 }
@@ -350,6 +351,66 @@ function openFriendGuide(){
   $('#friendGuideSteps').textContent=f.progress===2?'เก็บเหรียญ สำรวจทางลับ หรือไปต่อด่านได้เลย':'🔊 ฟังคำ → 🕹️ กระโดดแตะภาพ → 🐾 ครบ 2 ใบ พาเพื่อนกลับสวน';
 }
 function closeFriendGuide(resume=true){const session=friendDialog;friendDialog=null;$('#friendModal').classList.add('hidden');if(session){session.owner.modal=false;releaseControls();clearJumpRequest(session.owner);stopSpeech();if(resume&&canCollect(session.owner,session.stage))session.owner.physics.resume();}}
+
+// A gentle optional cloud ride. Only flower flags are saved; currency and learning stats are untouched.
+const PLAYGROUNDS=[
+  {stage:1,name:'เมฆสวนดอกไม้',color:0xffcce1,flower:'🌸'},
+  {stage:2,name:'เมฆสายรุ้ง',color:0xb4ecff,flower:'🌼'},
+  {stage:3,name:'เมฆคริสตัล',color:0xd6c5ff,flower:'💠'},
+  {stage:4,name:'เมฆสวนปราสาท',color:0xffdf9e,flower:'🌺'}
+];
+const flowerId=(stage,index)=>'stage'+stage+'.flower.'+index;
+const flowerCount=stage=>[0,1,2].filter(i=>hasReward(flowerId(stage,i))).length;
+const gardenFlowerCount=()=>PLAYGROUNDS.reduce((sum,p)=>sum+flowerCount(p.stage),0);
+function playgroundGrounded(owner){
+  const h=owner?.hero?.body,p=owner?.playground?.platform?.body;
+  return !!(h&&p?.enable&&h.touching?.down&&p.touching?.up&&h.bottom<=p.top+3&&h.right>p.left&&h.left<p.right);
+}
+function addPlayground(owner,stage){
+  const config=PLAYGROUNDS[stage-1],label=(x,y,t,size)=>owner.add.text(x,y,t,{fontFamily:'Arial, sans-serif',fontSize:size+'px',fontStyle:'bold',color:'#55446d',stroke:'#ffffff',strokeThickness:4,align:'center'}).setOrigin(.5);
+  const p=owner.playground={config,started:false,paused:false,direction:1,left:220,right:720,speed:60,flowers:[],retryAt:0,uiKey:'',decor:[]};
+  const cloud=p.platform=owner.add.rectangle(p.left,365,174,22,config.color).setStrokeStyle(3,0xffffff);
+  owner.physics.add.existing(cloud);cloud.body.setAllowGravity(false);cloud.body.setImmovable(true);cloud.body.setFriction(1,0);
+  cloud.body.checkCollision.up=true;cloud.body.checkCollision.down=false;cloud.body.checkCollision.left=false;cloud.body.checkCollision.right=false;
+  // Decorative lobes never create a second collider or change the supporting top surface.
+  for(const [dx,dy,r]of[[-62,5,20],[-31,12,26],[5,13,28],[40,10,24],[68,5,18]])p.decor.push({object:owner.add.circle(cloud.x+dx,cloud.y+dy,r,config.color).setStrokeStyle(2,0xffffff),dx,dy});
+  p.face=label(cloud.x,cloud.y+8,'• ᴗ •',20);
+  p.sign=label(p.left,463,'☁ กระโดดขึ้นเมฆ\nแล้วไปเก็บดอกไม้',19);
+  p.counter=label(cloud.x,cloud.y+52,'',17);
+  p.bloom=label(785,425,'',34);
+  owner.physics.add.collider(owner.hero,cloud,()=>{
+    if(!p.paused&&!owner.modal&&!document.hidden&&canCollect(owner,stage)&&playgroundGrounded(owner))p.started=true;
+  },hero=>hero.body.velocity.y>=0);
+  [[340,270],[490,220],[650,240]].forEach(([x,y],index)=>{
+    const orb=owner.add.circle(x,y,24,0xfffae3).setStrokeStyle(3,config.color);owner.physics.add.existing(orb,true);
+    const flower={index,orb,pic:label(x,y,config.flower,32),collected:hasReward(flowerId(stage,index))};
+    p.flowers.push(flower);orb.body.enable=!flower.collected;orb.setVisible(!flower.collected);flower.pic.setVisible(!flower.collected);
+    owner.physics.add.overlap(owner.hero,orb,()=>collectPlaygroundFlower(owner,flower));
+  });
+  updatePlayground(owner);
+}
+function pausePlayground(owner){const p=owner?.playground;if(p){p.paused=true;p.platform.body.setVelocityX(0);}}
+function resumePlayground(){const owner=discoveryOwner(),p=owner?.playground;if(p&&!document.hidden&&!owner.modal&&canCollect(owner,p.config.stage))p.paused=false;}
+function updatePlayground(owner){
+  const p=owner?.playground;if(!p)return;
+  const allowed=canCollect(owner,p.config.stage)&&!owner.modal&&!document.hidden&&!p.paused;
+  if(p.platform.x>=p.right)p.direction=-1;else if(p.platform.x<=p.left)p.direction=1;
+  p.platform.body.setVelocityX(allowed&&p.started?p.direction*p.speed:0);
+  for(const d of p.decor){d.object.x=p.platform.x+d.dx;d.object.y=p.platform.y+d.dy;}
+  p.face.x=p.counter.x=p.platform.x;p.face.y=p.platform.y+8;p.counter.y=p.platform.y+52;
+  const count=flowerCount(p.config.stage),key=count+':'+p.started;
+  if(p.uiKey!==key){p.uiKey=key;p.counter.setText(p.config.flower+' '+count+' / 3');p.sign.setText(count===3?'ดอกไม้ครบแล้ว!\nสวนเพื่อนบานแล้ว 🌷':p.started?'กระโดดเก็บดอกไม้\nตกลงมาก็ลองใหม่ได้':'☁ กระโดดขึ้นเมฆ\nแล้วไปเก็บดอกไม้');p.bloom.setText(count===3?p.config.flower+'🌷'+p.config.flower:'🌱');}
+}
+function collectPlaygroundFlower(owner,flower){
+  const p=owner?.playground;
+  if(!p||!p.flowers.includes(flower)||flower.collected||!flower.orb.body.enable||p.paused||owner.modal||document.hidden||!canCollect(owner,p.config.stage)||performance.now()<p.retryAt)return;
+  const id=flowerId(p.config.stage,flower.index);if(hasReward(id))return;
+  const previous=state.adventure.rewards;state.adventure.rewards=[...previous,id];
+  if(!save()){state.adventure.rewards=previous;p.retryAt=performance.now()+1500;return;}
+  flower.collected=true;flower.orb.body.enable=false;flower.orb.setVisible(false);flower.pic.setVisible(false);
+  updatePlayground(owner);renderGarden();
+  showRewardToast(flowerCount(p.config.stage)===3?p.config.flower+' สวนด่านนี้บานแล้ว!':p.config.flower+' ได้ดอกไม้ '+flowerCount(p.config.stage)+' / 3');
+}
 
 function showSaveStatus(result){
   const messages={
@@ -504,6 +565,7 @@ function finishReviewSession(){
   $("#reviewHear").hidden=true;$("#reviewInstruction").hidden=true;
 }
 function renderParents(){
+  $("#pFlowers").textContent="ดอกไม้ในสวนรอบนี้ "+gardenFlowerCount()+" / 12 • ของตกแต่งไม่รวมใน Accuracy หรือ Mastery";
   $("#pFriends").textContent="เพื่อนกลับสวนรอบนี้ "+friendCount()+" / 4 • ภารกิจเสริมไม่รวมใน Accuracy หรือ Mastery";
   $("#pDiscoveries").textContent="ตราทางลับรอบนี้ "+discoveryCount()+" / 4 • ภารกิจเสริมไม่รวมใน Accuracy หรือ Mastery";
   const unlocked=WORDS.filter(w=>state.unlocked.includes(w.word));
@@ -704,10 +766,10 @@ class World extends Phaser.Scene{
   if(this.chestOpened)this.chest.setTint(0xfff2a8);
   this.gate=this.physics.add.staticImage(2850,380,"gate").setScale(.5);this.physics.add.overlap(this.hero,this.gate,()=>this.openGate());
   this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-  this.keys={left:false,right:false};renderCoinGoal(1);addDiscovery(this,1);addFriend(this,1);
+  this.keys={left:false,right:false};renderCoinGoal(1);addDiscovery(this,1);addFriend(this,1);addPlayground(this,1);
  }
  update(){if(!this.hero||!this.keys)return;
-  updateDiscovery(this);updateFriend(this);if(this.modal)return;
+  updateDiscovery(this);updateFriend(this);updatePlayground(this);if(this.modal)return;
   jumpAssistStep(this,1);
   const speed=260;
   if(this.keys.left){this.hero.setVelocityX(-speed);this.hero.setFlipX(true);this.hero.anims.play("walk",true)}
@@ -792,11 +854,11 @@ class Stage2 extends Phaser.Scene{
 
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();addDiscovery(this,2);addFriend(this,2);
+    updateStage2Hud();addDiscovery(this,2);addFriend(this,2);addPlayground(this,2);
   }
 
   update(){if(!this.hero||!this.keys)return;
-    updateDiscovery(this);updateFriend(this);if(this.modal)return;
+    updateDiscovery(this);updateFriend(this);updatePlayground(this);if(this.modal)return;
     jumpAssistStep(this,2);
     const speed=270;
     if(this.keys.left){
@@ -878,10 +940,10 @@ class Stage3 extends Phaser.Scene{
     this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();addDiscovery(this,3);addFriend(this,3);
+    updateStage2Hud();addDiscovery(this,3);addFriend(this,3);addPlayground(this,3);
   }
   update(){if(!this.hero||!this.keys)return;
-    updateDiscovery(this);updateFriend(this);if(this.modal)return;
+    updateDiscovery(this);updateFriend(this);updatePlayground(this);if(this.modal)return;
     jumpAssistStep(this,3);
     const s=270;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk3",true)}
@@ -951,10 +1013,10 @@ class Stage4 extends Phaser.Scene{
     this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();addDiscovery(this,4);addFriend(this,4);
+    updateStage2Hud();addDiscovery(this,4);addFriend(this,4);addPlayground(this,4);
   }
   update(){if(!this.hero||!this.keys)return;
-    updateDiscovery(this);updateFriend(this);if(this.modal)return;
+    updateDiscovery(this);updateFriend(this);updatePlayground(this);if(this.modal)return;
     jumpAssistStep(this,4);
     const s=275;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk4",true)}
@@ -1104,11 +1166,13 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  [scene,stage2Scene].forEach(pausePlayground);
   [scene,stage2Scene].forEach(stopFriendHunt);
   releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
   pauseMonsterEscape();
   stopSpeech();[scene,stage2Scene].forEach(s=>{if(s?.keys){s.keys.left=false;s.keys.right=false}});
 }
+document.addEventListener("pointerdown",resumePlayground,true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)leaveBackground()});
 window.addEventListener("pagehide",leaveBackground);window.addEventListener("blur",leaveBackground);
 $("#resetBtn").onclick=resetSavedGame;$("#restoreSaveBtn").onclick=restoreSavedGame;

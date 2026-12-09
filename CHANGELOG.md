@@ -1,5 +1,19 @@
 # CHANGELOG — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ 14 — 9 ธันวาคม 2026
+
+เจ้าของอนุมัติ push/deploy รอบ14 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ14ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ14 SHA-256 af29685a827587e4c989929927ef23f9031090abe2d20adb0664273cee3ee7bf; BUILD1153-r14/release1153-r14-c3912b659ed30d3b/runtime64ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
+
+ฐาน mainก่อนเผยแพร่=93cee661ed46bd3ac95da3eb8aa20571c049fae9; เก็บสาขา archive/arcade-before-round14-20261209 และZIPเดิมทั้งหมด. คงURL https://tawan-junjao.github.io/English-advanture-arcade/ และkey englishAdventureV11/schemaVersion1/save-store.jsเดิม. ไม่ resetเซฟ/cache หรือforceactivateworker ไม่เปลี่ยนorigin/path ไม่แตะV8. Flagsดอกไม้ในledgerเดิมรักษาunknownfields/mastery/audioSettings/cursor.
+
+ผลlocalhost380/380 เมฆ/ดอกไม้/ภารกิจเดิม4ด่าน hash64/เสียง41 และcoldofflineผ่าน ต้องแยกจากผลเว็บจริงหลังเผยแพร่. Safari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestartและเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่แยก.
+
+## สถานะล่าสุด — รอบ14 สำหรับตรวจ 9 ธันวาคม 2026
+
+เพิ่มกิจกรรมเสริมขี่เมฆเก็บดอกไม้ทั้ง4ด่าน, สวนสะสมและตัวนับDashboard. ตรวจสัมผัสบนเมฆสำหรับกระโดด, ยืนยันบันทึกก่อนรับดอกไม้, ป้องกันซ้ำและพักbackground. อัปเดตBUILD/cacheรอบ14. ไม่เผยแพร่ในรอบนี้.
+
+BUILD1153-r14/release1153-r14-c3912b659ed30d3b; ฐานproduction13 main93cee661ed46bd3ac95da3eb8aa20571c049fae9. **รอบ14ยังไม่push/deploy**. ข้อความรอบก่อนด้านล่างเป็นประวัติ.
+
 ## อนุมัติเผยแพร่รอบ 13 รวมรอบ 11–12 — 9 ธันวาคม 2026
 
 เจ้าของอนุมัติ push/deploy รอบ 13 รวมรอบ 11–12 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ 11–13 ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ 13 SHA-256 98566da9bb1bf0656578602b27b7bbbaa180f66653bd79d5e5c1baf43f9cfaef; BUILD 1153-r13 / release 1153-r13-4136923af72a6fbb / 64 ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.

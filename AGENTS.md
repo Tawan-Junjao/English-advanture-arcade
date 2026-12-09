@@ -1,5 +1,36 @@
 # AGENTS — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ 14 — 9 ธันวาคม 2026
+
+เจ้าของอนุมัติ push/deploy รอบ14 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ14ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ14 SHA-256 af29685a827587e4c989929927ef23f9031090abe2d20adb0664273cee3ee7bf; BUILD1153-r14/release1153-r14-c3912b659ed30d3b/runtime64ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
+
+ฐาน mainก่อนเผยแพร่=93cee661ed46bd3ac95da3eb8aa20571c049fae9; เก็บสาขา archive/arcade-before-round14-20261209 และZIPเดิมทั้งหมด. คงURL https://tawan-junjao.github.io/English-advanture-arcade/ และkey englishAdventureV11/schemaVersion1/save-store.jsเดิม. ไม่ resetเซฟ/cache หรือforceactivateworker ไม่เปลี่ยนorigin/path ไม่แตะV8. Flagsดอกไม้ในledgerเดิมรักษาunknownfields/mastery/audioSettings/cursor.
+
+ผลlocalhost380/380 เมฆ/ดอกไม้/ภารกิจเดิม4ด่าน hash64/เสียง41 และcoldofflineผ่าน ต้องแยกจากผลเว็บจริงหลังเผยแพร่. Safari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestartและเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่แยก.
+
+## รอบที่ 14 — ขี่เมฆและสวนดอกไม้ (9 ธันวาคม 2026)
+
+พัฒนาตามคำสั่งให้เกมน่าเล่นและสนุกขึ้น บนสำเนา production R13 main93cee661ed46bd3ac95da3eb8aa20571c049fae9 ที่ตรวจ remote ก่อนเริ่ม. งานอยู่ work/arcade-r14; BUILD1153-r14/release1153-r14-c3912b659ed30d3b/runtime64ไฟล์8,962,852bytes. **รอบ14ยังไม่ push/deploy**; การอนุมัติรอบ13ไม่ครอบคลุมงานใหม่. เก็บชุดเผยแพร่/ZIPเก่าทั้งหมด ไม่แก้V8.
+
+- เพิ่มกิจกรรมเสริมขี่เมฆเก็บดอกไม้3ดอกต่อด่านทั้ง4ด่าน โดยใช้ปุ่มเดิน/กระโดดเดิม ไม่มีปุ่มใหม่ เวลาเร่ง หรือเงื่อนไขบังคับผ่านด่าน. เมฆรอที่x220จนขึ้นสำเร็จ แล้ววิ่งไปกลับถึงx720ที่60px/s บนy365. ตัวรองรับ174×22 ชนเฉพาะบน ใช้ immovable/friction ของ Phaser3.90.0. รูปตกแต่งไม่มีbody. ดอกไม้อยู่[340,270],[490,220],[650,240]. ห้ามเพิ่มแรงกระโดดหรือย้ายแท่นเดิมเพื่อให้ขึ้นเมฆได้.
+- ตรวจพื้นสำหรับ jumpAssist รวมการสัมผัสบนเมฆจริง (touching ทั้งสองbody+ขอบบนและช่วงxทับกัน) คงimpulse-620/early140ms/coyote100ms/ห้ามกระโดดซ้ำกลางอากาศ. คงฟิสิกส์ แรงโน้มถ่วง ความเร็ว hitbox และgeometryเดิมทุกด่าน. เมื่อblur/pagehide/hiddenหยุดเมฆและต้องแตะใหม่; ขณะmodal/จบด่าน/ออกจากหน้าเมฆต้องไม่วิ่ง. ไม่เพิ่มloop/timerเพื่อขยับเมฆแยกจากPhaser.
+- บันทึก stageN.flower.0/1/2 ในadventure.rewardsเดิมเท่านั้น. saveสำเร็จก่อนซ่อนดอกไม้และนับสวน. quota/conflictคืนledger ปล่อยดอกไม้ให้เก็บซ้ำหลัง1.5s ไม่ทับข้อมูลอีกแท็บ. Reloadเก็บดอกเดิมไม่ได้ซ้ำและเมฆกลับรอขึ้นที่ท่า. Replayเริ่มดอกไม้ของรอบใหม่ตามledgerเดิม คงคะแนนสะสม/การเรียนรู้.
+- สวนหน้าแรกแสดงดอกไม้ของแต่ละด่านและยอด0–12; Dashboardแยกดอกไม้จากAccuracy/Mastery. ดอกไม้ไม่เพิ่มเหรียญ/ดาว/คำ/การปลดล็อก/สถิติทบทวน และไม่สั่งเสียงมาขัดคำศัพท์. Emojiอาจต่างตามOS. ไม่เพิ่มคำศัพท์หรือเสียงใหม่.
+- keyenglishAdventureV11/schemaVersion1/save-store.jsเดิม. protected61ไฟล์ตรงbyteproduction13: save/audio/loader/vendor/SWtemplate/PNG13/MP3ช้ารอบ11ทั้งหมด41. รักษาunknownfields/audioSettings/mastery/cursor/ledger. แคชสร้างด้วยtools/build-offline.cjs ไม่ล้างcache/เซฟ ไม่skipWaiting. Runtimeยัง64ไฟล์.
+- เพิ่มtests/cloud-garden.test.cjsร่วมregression. Harness tests/play-round14-manual.htmlและserve-round14.cjsเฉพาะ127.0.0.1:8781/arcade/และเซฟจำลอง ตรวจhashmainก่อนin-memoryinstrumentation; ห้ามใช้fixtureกับproduction. Phaserจริงfixed60Hz+PointerEventสังเคราะห์ผ่านเมฆ/ดอกไม้/บันทึก4ด่าน ภารกิจเพื่อน4 ทางลับ4 และปุ่ม4. Node380/380; จอจำลองHUD12+สวน/คู่มือ12; hashแคช64; เสียงcached41/41 network0. ปิดทุกแท็บเกมทดสอบ หยุดserverECONNREFUSED แล้วเปิดแท็บใหม่/ContinueCastlePath/reload/Dashboard/Settingsผ่าน. หลังcoldตรวจUI ไม่อ่านrawซ้ำ.
+- ยังไม่ได้ทดสอบSafari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestart productionupgrade/networkoff เด็กเล่นจริง หรือความสนุก/ผลการเรียนรู้. Fixed-stepผ่านไม่ได้พิสูจน์ความง่ายสำหรับเด็ก. ดูROUND14_REPORT.mdและSAFARI_DEVICE_CHECKLIST.md; ชุดส่งตรวจ outputs/round14 และ ZIPRound14-Review ห้ามแก้ย้อนหลังเมื่อส่งแล้ว.
+
+
+## สถานะ production รอบ 13 — เผยแพร่สำเร็จ 9 ธันวาคม 2026
+
+- ชุดส่งมอบ English-Adventure-Arcade-Round13-Published.zip ขนาด8,380,268bytes SHA-256 cbd9486932cc0bcfca52649b9bba2c61dd8f293e8346d07136df153f7aa622be; ZIP192/192entriesตรงsnapshot. ผลตรวจ outputs/ROUND13_PUBLISHED_PACKAGE_VERIFICATION.json. ห้ามเขียนทับ snapshot/ZIP ที่ส่งมอบแล้ว.
+- เจ้าของอนุมัติ push/deploy รอบ13รวม11–12แล้ว. PR#5 main93cee661ed46bd3ac95da3eb8aa20571c049fae9; Pages run48220106338 success. BUILD1153-r13/release1153-r13-4136923af72a6fbb/runtime64ไฟล์. ข้อความยังไม่เผยแพร่รอบ11–13ด้านล่างเป็นประวัติที่ถูกแทนแล้ว.
+- Sourceตรงmain164/164; Nodeจากgit archive354/354; liveHTTP/MIME/hash66/66รวมMP3ชุดคำเต็มช้า41ไฟล์. RuntimeตรงZIPreviewรอบ13เดิม; ชุดเผยแพร่ต่างเฉพาะเอกสารอนุมัติ9ไฟล์และDEPLOYMENT_ROUND13.mdใหม่. ห้ามเขียนทับZIPเดิม.
+- Edgeโปรไฟล์เดิมอัปเกรดR10→R13หลังปิดทุกแท็บรวมSleeping; ไม่ล้างcache/storageหรือforceactivate. เห็นสวนเพื่อน/ทางลับ, ContinueStage1/คู่มือเพื่อน/APPLE/A–Z UI smoke, Settingsเกม64/เสียง41, Dashboardหลังreloadตรงสถิติเดิม (ยกเว้นบรรทัดกิจกรรมใหม่). โปรไฟล์นี้มีสถิติเริ่มต้น0; ไม่อ่านrawเซฟผู้เล่นและไม่อ้างแทนเซฟจริงทุกเครื่อง.
+- คงorigin/path/keyenglishAdventureV11/schemaVersion1/save-store.jsเดิม; ไม่มีmigration/reset. Ledgerของทางลับและเพื่อนตามรอบ12/13. ไม่เปลี่ยนV8. เก็บarchive/arcade-before-round13-20261209=146a630820543093b2cb4af6295c57cc27f1d313 และrelease/arcade-round13=ec1e6b90e2e8cab5534e9cb453fe759f15b4ecdd. ZIPเก่าครบ.
+- ซอร์สเผยแพร่ตรงmainอยู่work/arcade-r13-publishและoutputs/round13-published/arcade; work/arcade-r13และoutputs/round13เป็นชุดreviewเดิม. รายงานoutputs/ROUND13_POST_DEPLOY_REPORT.md.
+- ยังไม่ทดสอบSafari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestart เว็บproductionขณะตัดnetwork เซฟจริงที่มีความคืบหน้าทุกเครื่อง rollback หรือเด็กเล่นจริง. ผลfixed-step/synthetic/cachedecodeของlocalhostแยกจากเว็บจริงเสมอ.
+
 ## อนุมัติเผยแพร่รอบ 13 รวมรอบ 11–12 — 9 ธันวาคม 2026
 
 เจ้าของอนุมัติ push/deploy รอบ 13 รวมรอบ 11–12 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ 11–13 ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ 13 SHA-256 98566da9bb1bf0656578602b27b7bbbaa180f66653bd79d5e5c1baf43f9cfaef; BUILD 1153-r13 / release 1153-r13-4136923af72a6fbb / 64 ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
@@ -9,6 +40,8 @@
 ชุดนี้รวมเสียงคำเต็มช้ารอบ 11 ทางลับ/ปริศนารอบ 12 และช่วยเพื่อน/สวนรอบ 13. ผล localhost 354/354 และผลตรวจเว็บจริงต้องแยกกัน. Safari/iPhone/iPad จริง นิ้วจริง Airplane Mode app/OS restart และเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่สำหรับผลจริงและวิธีย้อนรุ่น.
 
 ## รอบที่ 13 — ช่วยเพื่อนกลับสวน (9 ธันวาคม 2026)
+
+ชุดส่งตรวจเก็บแล้วที่ outputs/round13/arcade (source163ไฟล์) และ English-Adventure-Arcade-Round13-Review.zip ขนาด8,388,408bytes SHA-256 98566da9bb1bf0656578602b27b7bbbaa180f66653bd79d5e5c1baf43f9cfaef. ตรวจZIP182/182entriesตรงsnapshot; runtime64ไฟล์ตรงmanifest. ZIPรอบ11/12คงhashเดิม. รายงาน outputs/ROUND13_REPORT.md และ ROUND13_PACKAGE_VERIFICATION.json. ห้ามเขียนทับชุดส่งตรวจนี้; ยังไม่push/deploy.
 
 ผู้ใช้สั่งให้เกมน่าสนใจขึ้นอีก. ต่อจากชุดตรวจรอบ12ใน work/arcade-r13 โดยเพิ่มกิจกรรมผจญภัยในฉากเดิม; ไม่เปลี่ยนเกมหรือengine. Remote mainตรวจแบบอ่านอย่างเดียวก่อนเริ่มงานยังเป็น146a630820543093b2cb4af6295c57cc27f1d313 (productionรอบ10). **ยังไม่push/deployรอบ11–13**. เก็บsource/snapshot/ZIPเก่าทั้งหมด. ไม่แก้หรืออ่านซอร์สV8.
 
@@ -44,6 +77,8 @@
 
 ## รอบที่ 11 — เสียงอ่านคำเต็มช้าลง (9 ธันวาคม 2026)
 
+ผลชุดตรวจสุดท้าย: Node295/295; Windows Chromium158 decode/play/hash41/41ทั้งonlineและปิดfetchเสียง, cacheเกม64/64และrawfixtureตรงเดิม; ปิดแท็บ/หยุดserver8778/เปิดแท็บใหม่ ContinueCastlePath/reloadDashboardผ่าน. ข้อมูลหลังcoldตรวจUIไม่อ่านrawซ้ำ. รายงานoutputs/ROUND11_REPORT.md; ZIP English-Adventure-Arcade-Round11-Review.zip. ไม่มีpush/deployและยังไม่ทดสอบSafariหรือฟังโดยมนุษย์ครบทุกคำ.
+
 ผู้ใช้แจ้งว่าเสียงอ่านคำศัพท์เร็วเกินไป และยืนยันว่าหมายถึง **คำเต็ม ไม่ใช่การสะกดทีละตัว**. จัดทำชุดตรวจจาก production main146a630820543093b2cb4af6295c57cc27f1d313; ตรวจremoteตรงฐานวันที่9ธันวาคม2026. **ยังไม่push/deployรอบ11** และชุดนี้ยังรอเจ้าของฟังความชัดเจน. คำอนุมัติเผยแพร่รอบ10ไม่ใช่การเผยแพร่เสียงใหม่ครั้งนี้.
 
 - เปลี่ยนเฉพาะMP3คำเดิม10คำ cat/dog/fish/apple/bee/car/egg/hat/lion/milk ด้วยPiper en_US-ljspeech-high v1.0.0 โมเดลเดิม. เพิ่มlength_scaleจนช่วงออกเสียงยาวขึ้น30–40%เทียบรอบ10 โดยหักquiet tailที่วัดได้ออกก่อนเทียบ; ผลจริง30.6–38.6%. sentence_silenceยัง0.15s ไม่มีการแปลงplayback rateหรือเพิ่มแต่ความเงียบ.
@@ -52,6 +87,15 @@
 - main.js/save-store.js/audio-controller.js/style.css/loader/ภาพ/Phaser/SWtemplateไม่เปลี่ยน; รักษาenglishAdventureV11/schema1,รางวัล,Monster,Dashboard,Continue/Replay,masteryและunknown fields. ไม่แตะV8.
 - สร้างเสียงด้วยtools/generate-audio.cjs→build-word-pace.cjsเท่านั้น. ใช้model/encoderในworkspaceArcade; WAVใหม่อยู่work/audio-build/word-pace-r11. audio/word-pace-baseline.jsonเก็บmetadata/hashก่อนเปลี่ยน. build-slow-audio.cjsรอบ6ถูกกันไม่ให้ย้อนทับชุดใหม่โดยเงียบ. การสังเคราะห์ซ้ำอาจให้byteต่างจากเดิม ต้องrebuild/hash/testและฟังใหม่ทุกครั้ง.
 - ผลทดสอบ/ข้อจำกัดให้ดูROUND11_REPORT.mdและevidence; ห้ามอ้างว่าทดสอบSafari/iPhone/iPadหรือฟังโดยมนุษย์แล้วจากผลAPI. เก็บZIPรอบ10และproductionเดิม.
+
+## สถานะ production รอบ10 — เผยแพร่สำเร็จ 8 ธันวาคม 2026
+
+- เจ้าของอนุมัติpush/deployรอบ10รวมภาพรอบ9แล้ว: main146a630820543093b2cb4af6295c57cc27f1d313 ผ่านPR#4, Pages run47993317063 success; BUILD1153-r10/release1153-r10-ef96aaac94a9f53e. ข้อความยังไม่เผยแพร่รอบ9/10ด้านล่างเป็นประวัติที่ถูกแทนแล้ว.
+- sourceตรงremote144/144, Nodeจากgit archive294/294, liveHTTP/MIME/hash66/66. Edgeโปรไฟล์เดิมอัปเกรดR8→R10โดยรอปิดทุกแท็บและเปิดใหม่; Settingsเกม64/เสียง41,ContinueStage1/reload/Dashboardเดิมผ่าน. ไม่ล้างข้อมูล/ไม่forceactivate.
+- คงsave-store/keyenglishAdventureV11/schema1และเสียงช้า41ไฟล์เดิม. ProductionตรวจDashboardสถิติเริ่มต้น ไม่อ่านrawเซฟผู้เล่น; ไม่อ้างว่าพิสูจน์เซฟจริงทุกเครื่อง. Localfixture/cold-offlineแยกในรายงาน.
+- เก็บarchive/arcade-before-round10-20261208=0040b64a41a54f9083db38b0acb28d7d42ebd80d และZIPเก่าครบ. release/arcade-round10=38478ca6d826d41a58fd786a547e8ec0c83beaf5. ไม่มีงานV8.
+- ชุดเผยแพร่ตรงmainอยู่work/arcade-r10-publishและoutputs/round10-published/arcade; work/arcade-r10กับoutputs/round10เป็นชุดreviewเดิม อย่าเขียนZIPย้อนหลัง. สถานะล่าสุด outputs/ROUND10_POST_DEPLOY_REPORT.md.
+- ยังไม่ทดสอบSafari/iPhone/iPadจริง,นิ้วจริง,toolbar,AirplaneMode,OS/browserrestart,เว็บproductionขณะตัดnetwork,rollbackหรือเด็กเล่นจริง. เสียงผ่านUIเป็นsmokeไม่ใช่ฟังครบ41ไฟล์.
 
 ## อนุมัติเผยแพร่รอบ10 รวมภาพรอบ9 — 8 ธันวาคม 2026
 
@@ -82,6 +126,14 @@
 - 52ไฟล์สำคัญ (save/audio/vendor/SWtemplate/scene-loader) ตรงbyteรอบ8; main.jsนอกส่วนภาพ/สีตรงเดิม. key englishAdventureV11/schemaVersion1 ไม่เปลี่ยน. ไม่แตะV8.
 - ผลจริงNode263/263, Windows Chromium: ภาพตัวละคร2×4ด่าน, PointerEventจำลอง4ด่านพร้อมrawเซฟfixtureตรงเดิม, แคชhash64/64, เปิดใหม่/ContinueCastlePath/reloadหลังปิดทุกแท็บเกมทดสอบและหยุดlocalhost8775 ผ่าน. ไม่มีSafari/iPhone/iPadจริง,นิ้วจริง,toolbarจริง,Airplane Modeหรือapp/OSrestart. ดูROUND9_REPORT.md.
 
+
+## สถานะ production รอบ8 — 8 ธันวาคม 2026
+
+- ผู้ใช้อนุมัติpush/deployรอบ8แล้ว สำเร็จผ่านPR#3 main 0040b64a41a54f9083db38b0acb28d7d42ebd80d, Pages run47952475728 success; BUILD1153-r8p1/release1153-r8p1-b7d3dac3d8a87515. ข้อความห้ามเผยแพร่รอบ8ด้านล่างเป็นประวัติที่ถูกแทนแล้ว.
+- RuntimeตรงZIPreviewรอบ8; production129ไฟล์รวมเอกสารอนุมัติ ตรวจGit129/129, Nodeจากremote263/263, liveHTTP/MIME/hash63/63 และEdgeSettings61/61+เสียง41/41,Continue/reloadผ่าน. เก็บarchive/arcade-before-round8-20261208=e0ffca0766424dcbbc18bdc0ddca25568530ab83และZIPเดิมครบ.
+- ข้อจำกัดจริง: IABโปรไฟล์ที่เปิดรอบ7p1ยังรอworkerแม้ปิดแท็บที่เครื่องมือมองเห็น ยังไม่ยืนยันสาเหตุ/อัปเกรดโปรไฟล์นี้; Edgeโหลดรอบ8ได้. ห้ามอ้างว่าผ่านทุกโปรไฟล์หรือforceactivate/ล้างstorageเพื่อทดสอบ.
+- ไม่ทดสอบSafari/iPhone/iPadจริง,physicalmultitouch,toolbar,Airplane Mode,app/OSrestartหรือrollbackจริง. ผลเว็บจริงใช้UI/HTTPและเซฟสถิติเริ่มต้น ไม่ใช่rawเซฟผู้เล่นทุกbyte.
+- sourceเผยแพร่ตรงremoteอยู่work/arcade-r8-publishและoutputs/round8-published/arcade; งานwork/arcadeมีruntimeตรงแต่เอกสารสถานะอาจต่าง. รายงาน outputs/ROUND8_POST_DEPLOY_REPORT.md. รักษาURL/key/schemaเดิม ไม่แก้V8 ไม่เปลี่ยนZIPที่ส่งแล้ว.
 
 ## ชุดเผยแพร่รอบ8 — อนุมัติ 8 ธันวาคม 2026
 
@@ -275,3 +327,7 @@ Node263/263, Windowsเสียง41/แคช61/PointerEventจำลอง4�
 7. ก่อนส่งมอบตรวจ git diff/status และระบุไฟล์ที่เปลี่ยน การ push/merge/deploy ต้องอยู่ในขอบเขตที่ผู้ใช้อนุญาต
 
 เอกสารนี้ต้องอยู่ที่ root ของ checkout Arcade เพื่อให้ใช้กับงานครั้งถัดไป สำเนาปัจจุบันอยู่ที่ workspace root และ outputs; outputs/round1–round7 และ ZIP ที่ส่งแล้วเก็บภาพสถานะของแต่ละรอบ ไม่แก้ย้อนหลังเมื่อรับข้อกำหนดใหม่ หากย้าย checkout ให้นำเอกสารทั้งชุดไปด้วย ชุด ZIP รับช่วง V11.5.3 เดิมเป็นหลักฐานประวัติ ไม่ใช่สถานะการอนุมัติล่าสุด
+
+### ชุดส่งมอบรอบ12
+
+ZIP outputs/English-Adventure-Arcade-Round12-Review.zip: 8,557,432bytes, SHA256 2100125698c184951a47cb8a2bebb73e788a63ce1574207298cfa467cb7866a3; ตรวจ179/179entriesตรงsnapshot. Source158ไฟล์ที่work/arcade-r12และoutputs/round12/arcade; เทียบรอบ11มี29ไฟล์ต่างรวมเอกสารและtests. ห้ามเขียนsnapshot/ZIPย้อนหลัง. หลักฐานแพ็ก outputs/ROUND12_PACKAGE_VERIFICATION.json; ภาพoutputs/Round12-Secret-Path.jpg. ไม่มีpush/deploy. รอบ11ZIPเดิมhash74d1c7f96ed3d338588694c9ee34b7feb94dac5213dff6c6f30d596b653ec153คงเดิม. เซิร์ฟเวอร์ทดสอบ8779หยุดแล้ว; แท็บR12ปิดแล้ว คืนviewport. เสียงคำเต็มรอบ11และความเหมาะสมของทางลับยังรอเจ้าของ/เด็กลองจริง.
