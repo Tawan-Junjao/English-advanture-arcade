@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r10">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r13">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <p>ผจญภัย • เก็บคำศัพท์ • สร้างโลกของเรา</p>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <button id="playBtn" class="primary">▶ เลือกตัวละครแล้วไปเล่น</button>
-    <button id="continueBtn">↻ เล่นต่อจากเดิม</button>
+    <button id="continueBtn">↻ เล่นต่อจากเดิม</button><section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
@@ -54,8 +54,8 @@
 </section>
 
 <section id="gameScreen" class="screen">
-  <div class="hud"><button id="homeBtn">⌂</button><b>🪙 <span id="coins">0</span></b><b>⭐ <span id="stars">0</span></b><b>❤️❤️❤️</b></div>
-  <div class="stage-goal" id="adventureGoal" title="เป้าหมายเสริม ไม่ต้องเก็บครบก็ผ่านด่านได้"></div><div id="game"></div>
+  <div class="hud"><button id="homeBtn">⌂</button><b>🪙 <span id="coins">0</span></b><b>⭐ <span id="stars">0</span></b><b>❤️❤️❤️</b><button id="explore1" class="explore-entry">🔎 ทางลับ</button></div>
+  <div class="stage-goal" id="adventureGoal" title="เป้าหมายเสริม ไม่ต้องเก็บครบก็ผ่านด่านได้"></div><div id="game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendAction1">🐾 ตามหาเพื่อน</button><button id="friendHelp1" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div></div>
   <div class="controls" aria-label="ปุ่มควบคุมเกม"><button id="left" aria-label="เดินซ้าย">◀</button><button id="jump" aria-label="กระโดด">▲</button><button id="right" aria-label="เดินขวา">▶</button></div>
 </section>
 
@@ -96,14 +96,14 @@
     <button id="stage2HomeBtn">⌂</button>
     <b id="extraStageLabel">🌤️ Stage 2</b>
     <b>🪙 <span id="stage2Coins">0</span></b>
-    <b>⭐ <span id="stage2Stars">0</span></b>
+    <b>⭐ <span id="stage2Stars">0</span></b><button id="exploreExtra" class="explore-entry">🔎 ทางลับ</button>
   </div>
   <div class="stage2-wrap">
     <div class="stage2-title">
       <h2 id="extraStageTitle">🌉 Sky Bridge</h2>
       <p id="extraStageSubtitle">ผ่านประตูคำศัพท์แล้ว! ไปต่อฉากใหม่</p>
     </div>
-    <div id="stage2Game"></div>
+    <div id="stage2Game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendActionExtra">🐾 ตามหาเพื่อน</button><button id="friendHelpExtra" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div></div>
     <div class="controls stage2-controls">
       <button id="stage2Left">◀</button>
       <button id="stage2Jump">▲</button>
@@ -113,7 +113,7 @@
 </section>
 
 <section id="bookScreen" class="screen"><div class="panel"><button class="back">← กลับ</button><h2>📖 Adventure Book</h2><p>สะสมคำศัพท์ ฟังเสียง และทบทวนได้ทุกเวลา</p><div class="book-summary"><div><b id="bookUnlocked">0</b><span>ปลดล็อก</span></div><div><b id="bookTotal">0</b><span>ทั้งหมด</span></div><div><b id="bookPercent">0%</b><span>ความคืบหน้า</span></div></div><div class="book-tools"><button id="filterAll" class="active">ทั้งหมด</button><button id="filterUnlocked">ปลดล็อกแล้ว</button><button id="reviewBookBtn">🎯 ทบทวน</button></div><div id="bookGrid" class="book"></div></div></section><div id="wordDetailModal" class="modal hidden"><div class="word-detail"><button id="closeWordDetail" class="close">✕</button><div id="detailPic" class="detail-pic">🍎</div><h2 id="detailWord">APPLE</h2><p id="detailSentence"></p><button id="detailHearWord">🔊 ฟังคำ</button><button id="detailHearSpell">🔤 ฟังสะกด</button><p>ความชำนาญ <b id="masteryText">0%</b></p><div class="mastery"><span id="masteryFill"></span></div></div></div><div id="reviewModal" class="modal hidden"><div class="word-detail"><button id="closeReview" class="close">✕</button><h2>🎯 ทบทวนคำศัพท์</h2><p id="reviewProgress" class="review-round" role="status"></p><div id="reviewPic" class="detail-pic">🍎</div><p id="reviewInstruction">ฟังแล้วเลือกคำที่ถูกต้อง</p><button id="reviewHear">🔊 ฟังอีกครั้ง</button><div id="reviewChoices" class="review-choices"></div><button id="reviewAgain" hidden>🌱 เล่นทบทวนอีกชุด</button><button id="reviewRest" hidden>พักก่อน</button><p id="reviewMessage"></p></div></div>
-<section id="parentsScreen" class="screen"><div class="panel parent-panel"><button class="back">← กลับ</button><h2>📊 Parent Dashboard</h2><div class="parent-summary"><div><strong id="pCoins">0</strong><span>เหรียญ</span></div><div><strong id="pStars">0</strong><span>ดาว</span></div><div><strong id="pWords">0</strong><span>คำที่ผ่าน</span></div><div><strong id="pUnlocked">0</strong><span>คำที่ปลดล็อก</span></div><div><strong id="pAccuracy">—</strong><span>ความแม่นยำทบทวน</span></div><div><strong id="pAverageMastery">0%</strong><span>ความชำนาญเฉลี่ย</span></div></div><div class="dashboard-section"><h3>ผลแยกตามกิจกรรม</h3><p id="pReviewDetail"></p><p>ความแม่นยำทบทวน = ข้อที่ตอบถูก ÷ ข้อที่ตอบทั้งหมด</p><p>อัตราหนีสำเร็จ: <strong id="pMonsterRate">—</strong></p><p id="pMonsterDetail"></p><p id="pGateDetail"></p><p>สถิติมาจากคำตอบที่บันทึกไว้ • ไม่รวมการกดตัวอักษรผิดกับจำนวนคำเป็นเปอร์เซ็นต์เดียว</p></div><div class="dashboard-section"><h3>คำที่ควรทบทวน</h3><div id="weakWords"></div></div><div class="dashboard-section"><h3>ความชำนาญรายคำ</h3><div id="masteryRows"></div></div><div class="dashboard-section"><h3>กิจกรรมล่าสุด</h3><div id="activityInfo"></div></div><button id="restoreSaveBtn" disabled>กู้ข้อมูลก่อนล้างครั้งล่าสุด</button><button id="resetBtn" class="danger-btn">ล้างข้อมูลทั้งหมด</button></div></section>
+<section id="parentsScreen" class="screen"><div class="panel parent-panel"><button class="back">← กลับ</button><h2>📊 Parent Dashboard</h2><div class="parent-summary"><div><strong id="pCoins">0</strong><span>เหรียญ</span></div><div><strong id="pStars">0</strong><span>ดาว</span></div><div><strong id="pWords">0</strong><span>คำที่ผ่าน</span></div><div><strong id="pUnlocked">0</strong><span>คำที่ปลดล็อก</span></div><div><strong id="pAccuracy">—</strong><span>ความแม่นยำทบทวน</span></div><div><strong id="pAverageMastery">0%</strong><span>ความชำนาญเฉลี่ย</span></div></div><div class="dashboard-section"><h3>ผลแยกตามกิจกรรม</h3><p id="pDiscoveries"></p><p id="pFriends"></p><p id="pReviewDetail"></p><p>ความแม่นยำทบทวน = ข้อที่ตอบถูก ÷ ข้อที่ตอบทั้งหมด</p><p>อัตราหนีสำเร็จ: <strong id="pMonsterRate">—</strong></p><p id="pMonsterDetail"></p><p id="pGateDetail"></p><p>สถิติมาจากคำตอบที่บันทึกไว้ • ไม่รวมการกดตัวอักษรผิดกับจำนวนคำเป็นเปอร์เซ็นต์เดียว</p></div><div class="dashboard-section"><h3>คำที่ควรทบทวน</h3><div id="weakWords"></div></div><div class="dashboard-section"><h3>ความชำนาญรายคำ</h3><div id="masteryRows"></div></div><div class="dashboard-section"><h3>กิจกรรมล่าสุด</h3><div id="activityInfo"></div></div><button id="restoreSaveBtn" disabled>กู้ข้อมูลก่อนล้างครั้งล่าสุด</button><button id="resetBtn" class="danger-btn">ล้างข้อมูลทั้งหมด</button></div></section>
 <section id="settingsScreen" class="screen"><div class="panel"><button class="back">← กลับ</button><h2>ตั้งค่าเสียง</h2><p id="primaryVoiceInfo"><b>เสียงหลัก: LJSpeech ผู้หญิงอเมริกัน จังหวะช้าลง</b><br>ใช้เสียงเดียวกันทุกคำและ A–Z ทั้งออนไลน์และออฟไลน์</p>
 <label for="voiceSelect">เสียงสำรองของเครื่อง (เมื่อไฟล์เสียงเล่นไม่ได้)</label><select id="voiceSelect"></select>
 <label for="voiceRate">ความเร็วเสียง</label><input id="voiceRate" type="range" min=".6" max="1" step=".01" value=".78">
@@ -122,16 +122,18 @@
 <button id="prepareGame">เตรียมเกมออฟไลน์</button><p id="offlineGameStatus" role="status">กำลังตรวจไฟล์เกมออฟไลน์…</p>
 <p>เมื่อขึ้นว่าเกมพร้อมครบแล้ว สามารถปิดและเปิดลิงก์เกมเดิมได้โดยไม่ใช้อินเทอร์เน็ต หากเบราว์เซอร์ล้างไฟล์ ให้เชื่อมต่อแล้วเตรียมใหม่</p></div></section>
 
+<div id="friendModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="friendTitle"><div class="discovery-card friend-card"><h2 id="friendTitle"></h2><p id="friendGuide"></p><p id="friendGuideSteps"></p><button id="friendClose">ไปสำรวจกัน!</button></div></div>
+<div id="discoveryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="discoveryTitle"><div class="discovery-card"><h2 id="discoveryTitle"></h2><p id="discoveryProgress"></p><p id="discoveryInstruction"></p><div class="discovery-audio"><button id="discoveryHear">🔊 ฟังอีกครั้ง</button><button id="discoveryHint">💡 ช่วยหน่อย</button></div><div id="discoveryOptions"></div><p id="discoveryResult" role="status"></p><button id="discoveryNext" hidden>คำถัดไป</button><button id="discoveryClose">กลับไปสำรวจ</button></div></div>
 <div id="gateModal" class="modal hidden">
   <div class="gate-card"><div id="gatePic" class="gate-pic">🍎</div><h2>เปิดประตูคำศัพท์</h2><button id="hearWord">🔊 ฟังคำ</button><button id="hearSpell">🔤 ฟังสะกด</button><div id="slots"></div><div id="letters"></div><p id="message"></p></div>
 </div>
 </main>
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r10"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r10"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r10"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r10"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r10"></script>
-<script type="application/json" data-src="main.js?v=1153-r10"></script>
-<script src="boot-loader.js?v=1153-r10"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r13"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r13"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r13"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r13"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r13"></script>
+<script type="application/json" data-src="main.js?v=1153-r13"></script>
+<script src="boot-loader.js?v=1153-r13"></script>
 </body></html>

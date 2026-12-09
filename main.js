@@ -6,7 +6,7 @@ const preventIOSMenu=(event)=>event.preventDefault();
   document.addEventListener(type,preventIOSMenu,{passive:false});
 });
 document.addEventListener("touchmove",(event)=>{
-  if(document.body.classList.contains("game-active"))event.preventDefault();
+  if(document.body.classList.contains("game-active")&&!event.target?.closest?.("#discoveryModal,#friendModal"))event.preventDefault();
 },{passive:false});
 document.addEventListener("gesturestart",preventIOSMenu,{passive:false});
 document.addEventListener("gesturechange",preventIOSMenu,{passive:false});
@@ -100,9 +100,10 @@ const TRAIL=[
 ];
 function stageCoinCount(stage){return state.adventure.rewards.filter(id=>new RegExp("^stage"+stage+"\\.coin\\.\\d+$").test(id)).length;}
 function renderTrail(){
+  renderGarden();
   const cards=TRAIL.map((place,i)=>{
     const done=hasReward("stage"+(i+1)+".finish"),current=state.stage===i+1;
-    return '<div class="trail-stop '+(done?'earned':current?'current':'coming')+'"'+(current?' aria-current="step"':'')+'><img src="'+place.image+'" alt=""><span class="trail-stamp" aria-hidden="true">'+(done?'⭐':place.icon)+'</span><b>'+place.name+'</b><small>'+(done?'ได้ตราแล้ว':current?'กำลังผจญภัย':'รอไปสำรวจ')+'</small></div>';
+    return '<div class="trail-stop '+(done?'earned':current?'current':'coming')+'"'+(current?' aria-current="step"':'')+'><img src="'+place.image+'" alt=""><span class="trail-stamp" aria-hidden="true">'+(done?'⭐':place.icon)+'</span><b>'+place.name+'</b><small>'+(done?'ได้ตราแล้ว':current?'กำลังผจญภัย':'รอไปสำรวจ')+'</small><small class="secret-stamp '+(hasReward(discoveryId(i+1,'stamp'))?'found':'')+'">'+(hasReward(discoveryId(i+1,'stamp'))?discoveryConfig(i+1).icon+' พบทางลับแล้ว':'◇ ทางลับรอค้นหา')+'</small></div>';
   }).join('');
   $("#adventureTrail").innerHTML=cards;$("#completedTrail").innerHTML=cards;
   $("#trailCaption").textContent=state.stage===5?'ผจญภัยจบแล้ว เลือกพักหรือออกผจญภัยรอบใหม่ได้':'รอบที่ '+state.adventure.run+' · ต่อไปสำรวจ'+TRAIL[state.stage-1].name;
@@ -147,6 +148,208 @@ function collectCoin(owner,stage,coin){
   if(claimReward(coin.getData("rewardId"),()=>state.coins++)){save();pickupFeedback(stage);}
   if(stage>1)updateStage2Hud();
 }
+
+// Optional discoveries: listen, open a high path, then collect its stamp once per run.
+const DISCOVERIES=[
+  {stage:1,name:'สวนดาวซ่อน',icon:'🌼',color:0xffda82,padX:1920,words:['cat'],steps:[[2060,365],[2220,275],[2380,185]],star:[2380,135]},
+  {stage:2,name:'เกาะสายรุ้ง',icon:'🌈',color:0x9ce8ed,padX:1585,words:['bee','car'],steps:[[1640,375],[1810,285],[1980,195]],star:[1980,145]},
+  {stage:3,name:'ห้องคริสตัล',icon:'💎',color:0xcbb6ff,padX:2580,words:['fish','lion'],steps:[[2690,375],[2850,285],[3010,195]],star:[3010,145]},
+  {stage:4,name:'สวนบนปราสาท',icon:'🏰',color:0xffbdcd,padX:2340,words:['apple','egg','milk'],steps:[[2450,380],[2610,300],[2770,220],[2930,140]],star:[2930,90]}
+];
+let discoverySession=null;
+const discoveryId=(stage,part)=>'stage'+stage+'.discovery.'+part;
+const discoveryConfig=stage=>DISCOVERIES[stage-1];
+function discoveryCount(){return DISCOVERIES.filter(d=>hasReward(discoveryId(d.stage,'stamp'))).length;}
+function persistDiscovery(stage,part){
+  const id=discoveryId(stage,part);if(hasReward(id))return true;
+  const previous=state.adventure.rewards;state.adventure.rewards=[...previous,id];
+  if(save())return true;
+  state.adventure.rewards=previous;return false;
+}
+function discoveryOwner(){return currentScreen==='gameScreen'?scene:currentScreen==='stage2Screen'?stage2Scene:null;}
+function nearDiscovery(owner){return !!owner?.discovery&&Math.abs(owner.hero.x-owner.discovery.config.padX)<=130&&owner.hero.y>=315;}
+function addDiscovery(owner,stage){
+  const config=discoveryConfig(stage),open=hasReward(discoveryId(stage,'open')),claimed=hasReward(discoveryId(stage,'stamp'));
+  const label=(x,y,text,size,color='#45486a')=>owner.add.text(x,y,text,{fontFamily:'Arial, sans-serif',fontSize:size+'px',fontStyle:'bold',color,align:'center',stroke:'#ffffff',strokeThickness:3}).setOrigin(.5);
+  const d=owner.discovery={config,open,claimed,steps:[],retryAt:0,uiKey:''};
+  owner.add.rectangle(config.padX,435,108,20,config.color).setStrokeStyle(4,0xffffff);
+  owner.add.rectangle(config.padX,403,74,58,0xfff9e7).setStrokeStyle(4,config.color);
+  d.sign=label(config.padX,400,open?'✓':'?',38);
+  label(config.padX,354,'ฟัง • เปิดทาง',17);
+  label(Math.max(230,config.padX-220),415,'★ →',25);
+  const platforms=owner.physics.add.staticGroup();
+  for(const [x,y] of config.steps){
+    const platform=owner.add.rectangle(x,y,150,20,config.color).setStrokeStyle(4,0xffffff);owner.physics.add.existing(platform,true);
+    // One-way stepping stones: a child can jump up through their underside.
+    platform.body.checkCollision.down=false;platform.body.checkCollision.left=false;platform.body.checkCollision.right=false;
+    platform.body.enable=open;platform.setVisible(open);platforms.add(platform);d.steps.push(platform);
+  }
+  owner.physics.add.collider(owner.hero,platforms);
+  d.star=owner.add.circle(...config.star,27,0xffd365).setStrokeStyle(5,0xffffff);owner.physics.add.existing(d.star,true);
+  d.face=label(config.star[0],config.star[1]-1,'★',36,'#9064bd');
+  d.star.body.enable=open&&!claimed;d.star.setVisible(open&&!claimed);d.face.setVisible(open&&!claimed);
+  d.destination=label(config.star[0],config.star[1]-48,claimed?'พบแล้ว!':'ตราทางลับ',17);d.destination.setVisible(open);
+  owner.physics.add.overlap(owner.hero,d.star,()=>collectDiscovery(owner));
+  updateDiscovery(owner);
+}
+function revealDiscovery(owner){
+  const d=owner.discovery;if(!d)return;d.open=true;d.sign.setText('✓');
+  d.steps.forEach(p=>{p.body.enable=true;p.setVisible(true)});
+  d.star.body.enable=!d.claimed;d.star.setVisible(!d.claimed);d.face.setVisible(!d.claimed);d.destination.setVisible(true);d.uiKey='';updateDiscovery(owner);
+}
+function updateDiscovery(owner){
+  const d=owner?.discovery;if(!d||!canCollect(owner,d.config.stage))return;
+  const near=nearDiscovery(owner),key=[near,d.open,d.claimed].join(':');if(key===d.uiKey)return;d.uiKey=key;
+  const button=$(d.config.stage===1?'#explore1':'#exploreExtra');
+  button.textContent=d.claimed?'🔎 พบแล้ว!':d.open?'★ ขึ้นไปเก็บ':near?'🔊 เปิดทาง':'🔎 ทางลับ';
+  button.classList.toggle('nearby',near&&!d.open);button.setAttribute('aria-label',d.claimed?'พบตราทางลับแล้ว':d.open?'ดูเส้นทางไปเก็บตราทางลับ':near?'ฟังคำศัพท์เพื่อเปิดทางลับ':'ดูคำใบ้ทางลับ');
+}
+function collectDiscovery(owner){
+  const d=owner.discovery;
+  if(!d||!d.open||d.claimed||owner.modal||document.hidden||!canCollect(owner,d.config.stage)||performance.now()<d.retryAt)return;
+  if(!persistDiscovery(d.config.stage,'stamp')){d.retryAt=performance.now()+1500;return;}
+  d.claimed=true;d.star.body.enable=false;d.star.setVisible(false);d.face.setVisible(false);d.destination.setText('พบแล้ว!');
+  showRewardToast('พบ'+d.config.name+'แล้ว! '+d.config.icon);d.uiKey='';updateDiscovery(owner);renderTrail();
+}
+function closeDiscovery(resume=true){
+  const session=discoverySession;discoverySession=null;$('#discoveryModal').classList.add('hidden');stopSpeech();releaseControls();
+  if(session){session.owner.modal=false;clearJumpRequest(session.owner);if(resume&&!session.owner.finished&&canCollect(session.owner,session.stage))session.owner.physics.resume();}
+}
+function openDiscovery(){
+  const owner=discoveryOwner(),d=owner?.discovery;if(!d||owner.modal||!canCollect(owner,d.config.stage)||document.hidden)return;
+  releaseControls();clearJumpRequest(owner);owner.hero.setVelocityX(0);owner.modal=true;owner.physics.pause();stopSpeech();
+  discoverySession={owner,stage:d.config.stage,index:0,phase:'info',round:0};
+  $('#discoveryModal').classList.remove('hidden');$('#discoveryTitle').textContent=d.config.icon+' '+d.config.name;
+  $('#discoveryOptions').innerHTML='';$('#discoveryHear').hidden=true;$('#discoveryHint').hidden=true;$('#discoveryNext').hidden=true;$('#discoveryResult').textContent='';
+  if(d.claimed){$('#discoveryProgress').textContent='ได้ตราทางลับด่านนี้แล้ว';$('#discoveryInstruction').textContent='เก่งมาก! ไปต่อทางหลักเพื่อจบด่านได้เลย';return;}
+  if(d.open){$('#discoveryProgress').textContent='เปิดทางแล้ว • ไปเก็บตรา';$('#discoveryInstruction').textContent='กระโดดตามบันไดสีสดขึ้นไปหา ★ ถ้าพลาด เดินกลับมาลองใหม่ได้';return;}
+  if(!nearDiscovery(owner)){
+    $('#discoveryProgress').textContent='ภารกิจเสริม • เลือกสำรวจได้';$('#discoveryInstruction').textContent='เดิน'+(owner.hero.x<d.config.padX?'ไปทางขวา →':'กลับไปทางซ้าย ←')+' หาป้าย ? แล้วแตะ “เปิดทาง” ฟังคำศัพท์เพื่อเปิดบันไดลับ';return;
+  }
+  renderDiscoveryQuestion();
+}
+function renderDiscoveryQuestion(){
+  const s=discoverySession;if(!s)return;const config=discoveryConfig(s.stage),word=WORDS.find(w=>w.word===config.words[s.index]);
+  s.phase='question';s.word=word;s.round++;const round=s.round;
+  const distractors=shuffle(WORDS.filter(w=>w.word!==word.word)).slice(0,2),options=shuffle([word,...distractors]);s.options=options;
+  $('#discoveryProgress').textContent='เปิดทาง '+(s.index+1)+' / '+config.words.length;
+  $('#discoveryInstruction').textContent='ฟังเสียง แล้วแตะภาพที่ตรงกัน';$('#discoveryResult').textContent='';
+  $('#discoveryHear').hidden=false;$('#discoveryHint').hidden=false;$('#discoveryNext').hidden=true;
+  $('#discoveryOptions').innerHTML=options.map((w,i)=>'<button class="discovery-choice" data-choice="'+i+'" aria-label="ภาพ '+w.pic+'">'+w.pic+'</button>').join('');
+  $$('#discoveryOptions button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();answerDiscovery(i,s,round)},{passive:false}));
+  speak(word.word);
+}
+function answerDiscovery(index,session=discoverySession,round=session?.round){
+  const s=discoverySession;if(!s||session!==s||round!==s.round||s.phase!=='question'||document.hidden||!canCollect(s.owner,s.stage))return;
+  const chosen=s.options[index];if(!chosen)return;
+  if(chosen.word!==s.word.word){$('#discoveryResult').textContent='ลองฟังอีกครั้งนะ ไม่มีเสียหัวใจ';speak(s.word.word);return;}
+  s.phase='correct';stopSpeech();$$('#discoveryOptions button').forEach(b=>b.disabled=true);
+  $('#discoveryResult').textContent='ใช่เลย! '+s.word.word.toUpperCase()+' '+s.word.pic;
+  $('#discoveryHear').hidden=true;$('#discoveryHint').hidden=true;$('#discoveryNext').hidden=false;
+  const last=s.index===discoveryConfig(s.stage).words.length-1;
+  $('#discoveryNext').textContent=last?'✨ เปิดบันไดลับ':'ฟังคำถัดไป →';
+}
+function advanceDiscovery(){
+  const s=discoverySession;if(!s||s.phase!=='correct'||document.hidden||!canCollect(s.owner,s.stage))return;
+  if(s.index<discoveryConfig(s.stage).words.length-1){s.index++;renderDiscoveryQuestion();return;}
+  if(!persistDiscovery(s.stage,'open')){$('#discoveryResult').textContent='ยังบันทึกไม่ได้ ลองแตะเปิดบันไดอีกครั้ง';return;}
+  const owner=s.owner;revealDiscovery(owner);closeDiscovery();showRewardToast('บันไดลับปรากฏแล้ว! กระโดดขึ้นไปหา ★');
+}
+function hintDiscovery(){
+  const s=discoverySession;if(!s||s.phase!=='question'||document.hidden)return;
+  $$('#discoveryOptions button').forEach((b,i)=>b.classList.toggle('hinted',s.options[i].word===s.word.word));
+  $('#discoveryResult').textContent='ภาพที่มีแสงคือคำนี้ ลองฟังแล้วแตะดูนะ';speak(s.word.word);
+}
+
+// Optional picture hunts use the same vocabulary and the current run's reward ledger.
+const FRIENDS=[
+  {stage:1,name:'น้องแมว',voice:'cat',pic:'🐱',color:0xffd89a,x:900,spots:[[900,340],[1080,265],[1260,340]],pool:['milk','hat','apple']},
+  {stage:2,name:'น้องหมา',voice:'dog',pic:'🐶',color:0xb5e8fa,x:900,spots:[[900,340],[1060,225],[1220,340]],pool:['car','egg','dog']},
+  {stage:3,name:'น้องสิงโต',voice:'lion',pic:'🦁',color:0xd9c3ff,x:860,spots:[[860,340],[1010,220],[1190,340]],pool:['fish','lion','hat']},
+  {stage:4,name:'น้องผึ้ง',voice:'bee',pic:'🐝',color:0xffc9de,x:950,spots:[[950,340],[1130,300],[1310,340]],pool:['apple','bee','cat']}
+];
+let friendDialog=null;
+const friendId=(stage,part)=>'stage'+stage+'.friend.'+part;
+const friendProgress=stage=>hasReward(friendId(stage,'rescued'))?2:hasReward(friendId(stage,'first'))?1:0;
+const friendCount=()=>FRIENDS.filter(f=>friendProgress(f.stage)===2).length;
+function friendWords(stage,run=state.adventure.run){const pool=FRIENDS[stage-1].pool,start=(run-1)%pool.length;return [pool[start],pool[(start+1)%pool.length]];}
+function renderGarden(){
+  $('#gardenCount').textContent='เพื่อนรอบนี้ '+friendCount()+' / 4';
+  $('#friendGarden').innerHTML=FRIENDS.map(f=>'<button class="garden-friend '+(friendProgress(f.stage)===2?'home':'waiting')+'" data-friend="'+f.stage+'" '+(friendProgress(f.stage)<2?'disabled':'')+'><span class="garden-pet">'+f.pic+'</span><b>'+f.name+'</b><small>'+(friendProgress(f.stage)===2?'🔊 แตะฟังชื่อ':'รออยู่ด่าน '+f.stage)+'</small></button>').join('');
+  $$('#friendGarden button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const f=FRIENDS[Number(b.dataset.friend)-1];if(f&&friendProgress(f.stage)===2&&currentScreen==='menuScreen'&&!document.hidden)speak(f.voice)},{passive:false}));
+  $('#gardenMessage').textContent=friendCount()===4?'เพื่อนกลับสวนครบแล้ว! พักด้วยกันก่อนออกผจญภัยรอบใหม่ 🌼':'ฟัง • กระโดดหาภาพ • พาเพื่อนกลับสวน';
+}
+function persistFriend(stage,part){
+  const id=friendId(stage,part);if(hasReward(id))return true;const previous=state.adventure.rewards;
+  state.adventure.rewards=[...previous,id];if(save())return true;state.adventure.rewards=previous;return false;
+}
+function addFriend(owner,stage){
+  const config=FRIENDS[stage-1],label=(x,y,t,size)=>owner.add.text(x,y,t,{fontFamily:'Arial, sans-serif',fontSize:size+'px',fontStyle:'bold',color:'#4d4067',stroke:'#ffffff',strokeThickness:3,align:'center'}).setOrigin(.5);
+  const f=owner.friend={config,active:false,progress:friendProgress(stage),tokens:[],retryAt:0,uiKey:'',reducedMotion:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+  f.ring=owner.add.circle(config.x,420,31,config.color).setStrokeStyle(4,0xffffff);
+  f.pet=label(config.x,417,config.pic,44);f.bubble=label(config.x,360,'ช่วยหาภาพ 2 ใบ',18);
+  if(f.progress===2){f.pet.x=f.ring.x=f.bubble.x=Math.max(50,owner.hero.x-64);}
+  for(const [x,y]of config.spots){
+    const orb=owner.add.circle(x,y,29,0xfff5cb).setStrokeStyle(4,0xffffff);owner.physics.add.existing(orb,true);
+    const token={orb,pic:label(x,y-2,'',36),word:null,used:false};f.tokens.push(token);
+    orb.body.enable=false;orb.setVisible(false);token.pic.setVisible(false);
+    owner.physics.add.overlap(owner.hero,orb,()=>collectFriendPicture(owner,token));
+  }
+  updateFriend(owner);
+}
+function stopFriendHunt(owner){
+  const f=owner?.friend;if(!f)return;f.active=false;f.uiKey='';
+  f.tokens.forEach(t=>{t.orb.body.enable=false;t.orb.setVisible(false);t.pic.setVisible(false)});updateFriend(owner);
+}
+function updateFriend(owner){
+  const f=owner?.friend;if(!f||!canCollect(owner,f.config.stage))return;
+  const near=Math.abs(owner.hero.x-f.config.x)<190,key=[f.progress,f.active,near].join(':');
+  if(f.uiKey!==key){f.uiKey=key;const suffix=f.config.stage===1?'1':'Extra';
+    $('#friendAction'+suffix).textContent=f.progress===2?f.config.pic+' เป็นเพื่อนกันแล้ว':f.active?'🔊 ฟังอีกครั้ง '+f.progress+'/2':f.progress?'🐾 ฟังต่อ 1/2':near?f.config.pic+' ช่วยเพื่อน':'🐾 ตามหาเพื่อน';
+    $('#friendHelp'+suffix).hidden=!f.active;$('#friendAction'+suffix).classList.toggle('nearby',near&&f.progress===0);
+    f.bubble.setText(f.progress===2?'ไปด้วยกัน!':f.active?'ฟังแล้วกระโดดแตะภาพ':f.progress?'อีกใบเดียว!':'ช่วยหาภาพ 2 ใบ');
+  }
+  if(f.progress===2&&!owner.modal&&!document.hidden){
+    const x=Math.max(50,owner.hero.x+(owner.hero.flipX?64:-64)),y=owner.hero.y-8;
+    const next=f.reducedMotion?x:f.pet.x+(x-f.pet.x)*.14,bob=f.reducedMotion?0:Math.sin(performance.now()/260)*3;
+    f.pet.x=next;f.pet.y=y+bob;f.ring.x=next;f.ring.y=y+3+bob;f.bubble.x=next;f.bubble.y=y-49+bob;
+  }
+}
+function startFriendHunt(owner){
+  const f=owner?.friend;if(!f||f.progress===2||owner.modal||document.hidden||!canCollect(owner,f.config.stage))return;
+  if(f.progress===0&&Math.abs(owner.hero.x-f.config.x)>=190)return;
+  if(!f.active){
+    f.target=WORDS.find(w=>w.word===friendWords(f.config.stage)[f.progress]);
+    const others=WORDS.filter(w=>w.word!==f.target.word),offset=(state.adventure.run+f.config.stage+f.progress)%others.length;
+    const correctIndex=(state.adventure.run+f.config.stage+f.progress)%2?2:0;
+    const options=[others[offset],others[(offset+3)%others.length]];options.splice(correctIndex,0,f.target);
+    f.tokens.forEach((t,i)=>{t.word=options[i];t.used=false;t.orb.body.enable=true;t.orb.setVisible(true).setAlpha(1).setStrokeStyle(4,0xffffff);t.pic.setText(t.word.pic).setVisible(true).setAlpha(1)});
+    f.active=true;f.uiKey='';updateFriend(owner);
+    showRewardToast('ฟัง แล้วกระโดดแตะภาพที่ตรงกัน 🐾');
+  }
+  speak(f.target.word);
+}
+function collectFriendPicture(owner,token){
+  const f=owner.friend;if(!f?.active||f.progress===2||token.used||!f.tokens.includes(token)||!token.orb.body.enable||owner.modal||document.hidden||!canCollect(owner,f.config.stage)||performance.now()<f.retryAt)return;
+  if(token.word.word!==f.target.word){
+    token.used=true;token.orb.body.enable=false;token.orb.setAlpha(.35);token.pic.setAlpha(.35);
+    showRewardToast('ลองภาพอื่นได้เลย ไม่เสียหัวใจ 💛');speak(f.target.word);return;
+  }
+  if(!persistFriend(f.config.stage,f.progress===0?'first':'rescued')){f.retryAt=performance.now()+1500;return;}
+  const word=f.target;f.progress=friendProgress(f.config.stage);stopFriendHunt(owner);stopSpeech();
+  showRewardToast(f.progress===2?f.config.pic+' '+f.config.name+' กลับสวนแล้ว!':word.pic+' '+word.word.toUpperCase()+' ถูกแล้ว! แตะ “ฟังต่อ” หาอีกใบ');
+  renderGarden();updateFriend(owner);
+}
+function hintFriend(){const owner=discoveryOwner(),f=owner?.friend;if(!f?.active||owner.modal||document.hidden||!canCollect(owner,f.config.stage))return;f.tokens.forEach(t=>t.orb.setStrokeStyle(t.word.word===f.target.word?8:4,t.word.word===f.target.word?0xffbb22:0xffffff));showRewardToast('มองหาภาพขอบสีทอง แล้วกระโดดแตะ ✨');speak(f.target.word);}
+function openFriendGuide(){
+  const owner=discoveryOwner(),f=owner?.friend;if(!f||owner.modal||!canCollect(owner,f.config.stage)||document.hidden)return;
+  if(f.progress<2&&(f.progress>0||Math.abs(owner.hero.x-f.config.x)<190)){startFriendHunt(owner);return;}
+  friendDialog={owner,stage:f.config.stage};releaseControls();clearJumpRequest(owner);owner.hero.setVelocityX(0);owner.modal=true;owner.physics.pause();stopSpeech();
+  $('#friendModal').classList.remove('hidden');$('#friendTitle').textContent=f.config.pic+' '+f.config.name;
+  $('#friendGuide').textContent=f.progress===2?'ช่วยเพื่อนสำเร็จแล้ว! เพื่อนจะเดินตาม และรออยู่ในสวนหน้าแรกด้วย':('เดิน'+(owner.hero.x<f.config.x?'ไปทางขวา →':'กลับทางซ้าย ←')+' หา'+f.config.pic+' แล้วแตะ “ช่วยเพื่อน”');
+  $('#friendGuideSteps').textContent=f.progress===2?'เก็บเหรียญ สำรวจทางลับ หรือไปต่อด่านได้เลย':'🔊 ฟังคำ → 🕹️ กระโดดแตะภาพ → 🐾 ครบ 2 ใบ พาเพื่อนกลับสวน';
+}
+function closeFriendGuide(resume=true){const session=friendDialog;friendDialog=null;$('#friendModal').classList.add('hidden');if(session){session.owner.modal=false;releaseControls();clearJumpRequest(session.owner);stopSpeech();if(resume&&canCollect(session.owner,session.stage))session.owner.physics.resume();}}
 
 function showSaveStatus(result){
   const messages={
@@ -197,6 +400,8 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  closeFriendGuide(false);[scene,stage2Scene].forEach(stopFriendHunt);
+  closeDiscovery(false);
   releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
   if(id!=="characterScreen")replayPending=false;
   closeBookReview(false);
@@ -299,6 +504,8 @@ function finishReviewSession(){
   $("#reviewHear").hidden=true;$("#reviewInstruction").hidden=true;
 }
 function renderParents(){
+  $("#pFriends").textContent="เพื่อนกลับสวนรอบนี้ "+friendCount()+" / 4 • ภารกิจเสริมไม่รวมใน Accuracy หรือ Mastery";
+  $("#pDiscoveries").textContent="ตราทางลับรอบนี้ "+discoveryCount()+" / 4 • ภารกิจเสริมไม่รวมใน Accuracy หรือ Mastery";
   const unlocked=WORDS.filter(w=>state.unlocked.includes(w.word));
   const reviewTotal=state.reviewTotal||0,reviewCorrect=state.reviewCorrect||0;
   const wins=state.monsterWins||0,losses=state.monsterLosses||0;
@@ -497,10 +704,10 @@ class World extends Phaser.Scene{
   if(this.chestOpened)this.chest.setTint(0xfff2a8);
   this.gate=this.physics.add.staticImage(2850,380,"gate").setScale(.5);this.physics.add.overlap(this.hero,this.gate,()=>this.openGate());
   this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-  this.keys={left:false,right:false};renderCoinGoal(1);
+  this.keys={left:false,right:false};renderCoinGoal(1);addDiscovery(this,1);addFriend(this,1);
  }
  update(){if(!this.hero||!this.keys)return;
-  if(this.modal)return;
+  updateDiscovery(this);updateFriend(this);if(this.modal)return;
   jumpAssistStep(this,1);
   const speed=260;
   if(this.keys.left){this.hero.setVelocityX(-speed);this.hero.setFlipX(true);this.hero.anims.play("walk",true)}
@@ -585,10 +792,11 @@ class Stage2 extends Phaser.Scene{
 
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();
+    updateStage2Hud();addDiscovery(this,2);addFriend(this,2);
   }
 
   update(){if(!this.hero||!this.keys)return;
+    updateDiscovery(this);updateFriend(this);if(this.modal)return;
     jumpAssistStep(this,2);
     const speed=270;
     if(this.keys.left){
@@ -670,9 +878,10 @@ class Stage3 extends Phaser.Scene{
     this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();
+    updateStage2Hud();addDiscovery(this,3);addFriend(this,3);
   }
   update(){if(!this.hero||!this.keys)return;
+    updateDiscovery(this);updateFriend(this);if(this.modal)return;
     jumpAssistStep(this,3);
     const s=270;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk3",true)}
@@ -742,9 +951,10 @@ class Stage4 extends Phaser.Scene{
     this.physics.add.overlap(this.hero,this.finish,()=>this.finishStage());
     this.keys={left:false,right:false};
     this.cameras.main.startFollow(this.hero,true,.08,.08,220,0);
-    updateStage2Hud();
+    updateStage2Hud();addDiscovery(this,4);addFriend(this,4);
   }
   update(){if(!this.hero||!this.keys)return;
+    updateDiscovery(this);updateFriend(this);if(this.modal)return;
     jumpAssistStep(this,4);
     const s=275;
     if(this.keys.left){this.hero.setVelocityX(-s);this.hero.setFlipX(true);this.hero.anims.play("walk4",true)}
@@ -884,6 +1094,8 @@ bindHoldButton($("#stage2Right"),()=>{if(stage2Scene)stage2Scene.keys.right=true
 bindHoldButton($("#stage2Jump"),()=>{
   jumpAssistStep(stage2Scene,state.stage,true);
 },()=>{});
+['1','Extra'].forEach(s=>{$('#friendAction'+s).addEventListener('pointerdown',e=>{e.preventDefault();openFriendGuide()},{passive:false});$('#friendHelp'+s).addEventListener('pointerdown',e=>{e.preventDefault();hintFriend()},{passive:false})});$('#friendClose').onclick=()=>closeFriendGuide();
+$('#explore1').onclick=openDiscovery;$('#exploreExtra').onclick=openDiscovery;$('#discoveryClose').onclick=()=>closeDiscovery();$('#discoveryNext').onclick=advanceDiscovery;$('#discoveryHint').onclick=hintDiscovery;$('#discoveryHear').onclick=()=>{const s=discoverySession;if(s?.phase==='question'&&!document.hidden)speak(s.word.word)};
 $("#hearWord").onclick=()=>gateWord&&speak(gateWord.word);$("#hearSpell").onclick=()=>gateWord&&spell(gateWord.word);
 $("#voiceSelect").onchange=e=>{stopSpeech();voiceName=e.target.value;saveAudioSettings();};
 $("#voiceRate").oninput=e=>{stopSpeech();voiceRate=Number(e.target.value);};
@@ -892,6 +1104,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  [scene,stage2Scene].forEach(stopFriendHunt);
   releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
   pauseMonsterEscape();
   stopSpeech();[scene,stage2Scene].forEach(s=>{if(s?.keys){s.keys.left=false;s.keys.right=false}});
