@@ -10,12 +10,12 @@ function fixture(stage,character="girl"){if(localStorage.getItem(key+'-round10-t
 $('seed4').onclick=()=>{fixture(4);out({fixture:4});};
 async function until(predicate){const end=performance.now()+12000;while(!predicate()){if(performance.now()>end)throw Error('wait timeout');await pause(50);}}
 async function load(stage,character="girl",waitForGround=true){
-  const raw=fixture(stage,character),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r14',base))).text();
+  const raw=fixture(stage,character),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r15',base))).text();
   const instrumented=main.replace(/\}\)\(\);\s*$/,'window.round10Test={get scene(){return scene||stage2Scene},get state(){return state},get reviewWord(){return reviewWord},get reviewSession(){return reviewSession},show,stageCoinCount};})();');
   const blob=URL.createObjectURL(new Blob([instrumented],{type:'text/javascript'}));
   await new Promise(resolve=>{
     $('game').onload=()=>{$('game').onload=null;resolve();};
-    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r14"','data-src="'+blob+'"');
+    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r15"','data-src="'+blob+'"');
   });
   await until(()=>$('game').contentWindow?.ArcadeGameReady);URL.revokeObjectURL(blob);
   $('game').scrollIntoView({block:'start'});

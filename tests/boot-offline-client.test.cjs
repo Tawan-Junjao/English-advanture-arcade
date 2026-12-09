@@ -17,7 +17,7 @@ test('missing picture blocks main and preserves a useful retry message',async()=
 test('script loaded but main did not initialize is reported as a startup error',async()=>{const h=await boot({mainFailure:true});assert(h.main.hidden);assert.match(h.els.loadMessage.textContent,/เริ่มเกมไม่สำเร็จ/);assert.equal(h.started,0);});
 
 async function client(options={}){
- const els={offlineGameStatus:{textContent:''},prepareGame:{disabled:false}},requests=[],full={build:'1153-r14',ready:true,count:64,total:64};
+ const els={offlineGameStatus:{textContent:''},prepareGame:{disabled:false}},requests=[],full={build:'1153-r15',ready:true,count:64,total:64};
  const active={state:'activated',postMessage:(message,ports)=>{requests.push(message.type);ports[0].postMessage(message.type==='PREPARE'?(options.partial?{...full,ready:false,count:63}:full):(options.wrongBuild?{...full,build:'old'}:full));}};
  const reg={active,...(options.waiting?{waiting:active}:{})},root={isSecureContext:!options.insecure,caches:{},document:{getElementById:id=>els[id]},setTimeout,clearTimeout,navigator:{serviceWorker:{controller:active,register:async(url,settings)=>{assert.equal(url,'./service-worker.js');assert.equal(settings.scope,'./');if(options.reject)throw Error('registration failed');return reg;},addEventListener(){}}},MessageChannel:class{constructor(){this.port1={close(){}};this.port2={postMessage:data=>queueMicrotask(()=>this.port1.onmessage({data}))};}}};
  Object.defineProperty(root,'localStorage',{get(){throw Error('Offline setup must never access save');}});

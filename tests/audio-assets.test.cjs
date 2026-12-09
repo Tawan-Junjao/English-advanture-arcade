@@ -32,5 +32,5 @@ test('slow cache and every HTTP URL are versioned and indexed to the exact shipp
  const vm=require('node:vm'),ctx={};vm.runInNewContext(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'),ctx);const index=ctx.ArcadeAudioManifest;
  assert.equal(index.version,'piper-ljspeech-word-pace-r11');assert.equal(index.version,manifest.version);assert.equal(Object.keys(index.clips).length,41);
  for(const c of manifest.clips){assert.equal(index.clips[c.id].file,c.file+'?v='+manifest.version);assert.equal(index.clips[c.id].sha256,c.sha256);assert.equal(index.clips[c.id].seconds,c.seconds);}
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('audio-manifest.js?v=1153-r14'));assert.ok(!html.includes('1153-r5'));
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('audio-manifest.js?v=1153-r15'));assert.ok(!html.includes('1153-r5'));
 });
