@@ -1,60 +1,60 @@
 {
-  "build": "1153-r10",
-  "release": "1153-r10-ef96aaac94a9f53e",
+  "build": "1153-r13",
+  "release": "1153-r13-4136923af72a6fbb",
   "files": [
     {
       "url": "index.html",
       "type": "text/html",
-      "bytes": 13576,
-      "sha256": "3573f27976f4f40b41389e063096238b3e45ead936b09482ff353f3b20a5f97b"
+      "bytes": 15510,
+      "sha256": "5f03233e2669108678d96a9c6594a0d9b182be447081645e20c5ea7d88bbdaaa"
     },
     {
-      "url": "style.css?v=1153-r10",
+      "url": "style.css?v=1153-r13",
       "type": "text/css",
-      "bytes": 24729,
-      "sha256": "e22acfb0a2483deb49cc2e580e8a50908b0b2577b7d6851dd2ad97adf0706792"
+      "bytes": 29231,
+      "sha256": "7a9a7113c82eb914abbadefc093e67872f7fce3711169b6289f7b02a727b2b06"
     },
     {
-      "url": "boot-loader.js?v=1153-r10",
+      "url": "boot-loader.js?v=1153-r13",
       "type": "javascript",
       "bytes": 3677,
       "sha256": "47e6ace4fcf384e27cd8ed7a50e1e6d8bad774049429326e6cd327b77836dc0f"
     },
     {
-      "url": "save-store.js?v=1153-r10",
+      "url": "save-store.js?v=1153-r13",
       "type": "javascript",
       "bytes": 6477,
       "sha256": "57d8cfec46595c097a0fd6e17b9ded964572d3eb9d3c779cef7dc7c014d3308e"
     },
     {
-      "url": "audio-manifest.js?v=1153-r10",
+      "url": "audio-manifest.js?v=1153-r13",
       "type": "javascript",
-      "bytes": 7311,
-      "sha256": "7f615f5c9b1446a706ff81d4a9b27614eb8124bd4ced0c2264adac1f6b4a8328"
+      "bytes": 7564,
+      "sha256": "4fb9f984e03135db943cfa69f870a44ef45618ec7150c775c65eefc4ec2f581f"
     },
     {
-      "url": "audio-controller.js?v=1153-r10",
+      "url": "audio-controller.js?v=1153-r13",
       "type": "javascript",
       "bytes": 12720,
       "sha256": "850b0dd6fb0c774d30d620b97249b118b414442d84a0796293f35c778a27b82b"
     },
     {
-      "url": "scene-loader.js?v=1153-r10",
+      "url": "scene-loader.js?v=1153-r13",
       "type": "javascript",
       "bytes": 1546,
       "sha256": "69e0fbd4ee72560abeb3ed505aae56523d870ae1bca33a7bfd47b65d1dbce619"
     },
     {
-      "url": "offline-client.js?v=1153-r10",
+      "url": "offline-client.js?v=1153-r13",
       "type": "javascript",
       "bytes": 4299,
-      "sha256": "87951dab33271106de1c7ffea419a54baef62c0ced3868cd7190c93ed8c43b17"
+      "sha256": "eda41a853726d725a084bdbdd06d82741984f6b3934a61261488181cd5fef1b8"
     },
     {
-      "url": "main.js?v=1153-r10",
+      "url": "main.js?v=1153-r13",
       "type": "javascript",
-      "bytes": 58246,
-      "sha256": "128440d2126b7ee2fffeb5510519f94cacc771d0701e2021b0bb9c48b7c1a33e"
+      "bytes": 79684,
+      "sha256": "3236900de65230cf36cc3ff475bd5304d002288fbc5100126ed045ae3cec5dcf"
     },
     {
       "url": "vendor/phaser-3.90.0.min.js",
@@ -141,247 +141,247 @@
       "sha256": "4c3605cbeb28c795f3f5585fe7f4b6e8171abba283d47ba59af20f407922f79f"
     },
     {
-      "url": "audio/letter-a.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-a.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 5956,
       "sha256": "23307ccbd9e52c9e990598217aedcac8e4720943bcb2c1c0e74f21a280c616ca"
     },
     {
-      "url": "audio/letter-b.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-b.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 5956,
       "sha256": "dcf5f8dc3e4e91b615487a2cfd843c1550af5aad5d6bdcb033233b3e78b0a65b"
     },
     {
-      "url": "audio/letter-c.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-c.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "e80edf93631a88d0138bf755762f5e139c9119fbf367c39a9c86dceed6eb1291"
     },
     {
-      "url": "audio/letter-d.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-d.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 7523,
       "sha256": "4216f6b1fbeb34f6c9a90c96834ce9a655aff6d5952ebdc7fd6c62f03059a135"
     },
     {
-      "url": "audio/letter-e.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-e.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6583,
       "sha256": "1a4e9607149187754d0b2f0af0309e7e0e0ea0c4902ab8861b20de636274bd96"
     },
     {
-      "url": "audio/letter-f.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-f.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "4e68ce609e6c889a09e67b8a7402068b8959c9481205b2779f4c40bfb6945ac2"
     },
     {
-      "url": "audio/letter-g.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-g.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 8464,
       "sha256": "fa2bfe8dd75c2e88dff3077b74272b3ca22521e125779b6100ff99ad60ea41cb"
     },
     {
-      "url": "audio/letter-h.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-h.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 10345,
       "sha256": "1f062d298be22ef444e85984f7bf87eca1cc43cfa9865556153d7a3b3e6879d9"
     },
     {
-      "url": "audio/letter-i.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-i.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "78b68194c187d47b3cfd1c65c6e734c6c9ae68c3bad5b9104e63b8ac896c5e38"
     },
     {
-      "url": "audio/letter-j.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-j.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 7523,
       "sha256": "bea8c8f1b7798fbf745f866d1e5b65d41c3c686756703c1902a5607d046eacc8"
     },
     {
-      "url": "audio/letter-k.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-k.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 7837,
       "sha256": "bb0dd950f1573dd1d2253a400b4e48838f4f9fe20f5236e86b1d19ce8fce8044"
     },
     {
-      "url": "audio/letter-l.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-l.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 9091,
       "sha256": "ac32029f5a3e9d6c45c3e72e682cf655ef2dcaeca266e43f4fdced845135d82a"
     },
     {
-      "url": "audio/letter-m.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-m.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 5956,
       "sha256": "82dd04aad0f4587a57874160f4952a0b114df7f56d0f3b089548f015c82c2fc1"
     },
     {
-      "url": "audio/letter-n.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-n.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6269,
       "sha256": "6fb9e4ba268c7862612c6eb2be4fe86acb222414b4e50548378f5cbefe3ef4b7"
     },
     {
-      "url": "audio/letter-o.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-o.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6269,
       "sha256": "2e3b7feaa0a5c1fd4868f61608446c5299ebb66cf22df806796547197ceaa345"
     },
     {
-      "url": "audio/letter-p.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-p.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6269,
       "sha256": "87e16dd9ee39443137f5a2c805205b28452a791b5776059baedd91875f463b4c"
     },
     {
-      "url": "audio/letter-q.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-q.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 8777,
       "sha256": "ab48acd5f8bfd5dbbcd147608d7a505b29ced81ada7c1475e21cb0dae5972849"
     },
     {
-      "url": "audio/letter-r.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-r.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "6d3e67a44c0c8ffb74e8c3d9f64c2c98a84729a889310a62a12067e0dc34b977"
     },
     {
-      "url": "audio/letter-s.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-s.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 10658,
       "sha256": "5790da5b07d860d80cef1ff09cb77902f5957d2563f7513ad72f3bda1f0bbfe7"
     },
     {
-      "url": "audio/letter-t.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-t.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "81f0c31ac0487b221d08f037ade8cab79a32dd98ac484c220826bfca216addcf"
     },
     {
-      "url": "audio/letter-u.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-u.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "08b5427b1e47278c4bcd2f6962333710a21fa38decb714308ed919ab6f3ccb2a"
     },
     {
-      "url": "audio/letter-v.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-v.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
       "sha256": "a5e81d74b5f0107a11bd5b273f8672ce6069094547916040bd72d30289c01603"
     },
     {
-      "url": "audio/letter-w.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-w.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 13793,
       "sha256": "d2ee49e4443bbcfa7f67199ead88d6e1fa9b4e8b2e8773756d81ddbf4f793da6"
     },
     {
-      "url": "audio/letter-x.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-x.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 10658,
       "sha256": "ac82e0d1d706c2ac7e04f0f33d605e12efb7f8c74eca90f2e8e79dae2bac59c4"
     },
     {
-      "url": "audio/letter-y.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-y.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 8777,
       "sha256": "8de5778458bb7eb8ec53d55651d5302613ec90f6a2e6d6026c0c2049d511d855"
     },
     {
-      "url": "audio/letter-z.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/letter-z.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 8464,
       "sha256": "c5b361c653458303fd63ebbbd64ad4e49456833565b7b9bdd8573af212937f7a"
     },
     {
-      "url": "audio/word-cat.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/word-cat.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 8150,
+      "sha256": "d2211ec3306175d4392dbab1bea454efb65280b4c0357fbd8bede62c77ef6f8d"
+    },
+    {
+      "url": "audio/word-dog.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 11912,
+      "sha256": "f2a087c4de63aa5f29a38a4c5912cf27ce23fc82db3c8bf4118c31e74f18af2e"
+    },
+    {
+      "url": "audio/word-fish.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 6896,
-      "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a"
+      "sha256": "794e26653415baddb48b9a1b44a350bde82e899b696e8a54f418f352dc05bdf8"
     },
     {
-      "url": "audio/word-dog.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 9091,
-      "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716"
-    },
-    {
-      "url": "audio/word-fish.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 5956,
-      "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927"
-    },
-    {
-      "url": "audio/word-apple.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 9091,
-      "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0"
-    },
-    {
-      "url": "audio/word-bee.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 5956,
-      "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd"
-    },
-    {
-      "url": "audio/word-car.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 8150,
-      "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751"
-    },
-    {
-      "url": "audio/word-egg.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 8150,
-      "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785"
-    },
-    {
-      "url": "audio/word-hat.mp3?v=piper-ljspeech-slow-r6",
-      "type": "audio/mpeg",
-      "bytes": 8777,
-      "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e"
-    },
-    {
-      "url": "audio/word-lion.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/word-apple.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 10971,
-      "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456"
+      "sha256": "8c27554022f9967c59d71f3fd207dfe88c5b080f7c279e3205c2de17540df959"
     },
     {
-      "url": "audio/word-milk.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/word-bee.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
-      "bytes": 9091,
-      "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683"
+      "bytes": 7210,
+      "sha256": "ff07d5c236b8753d05a3b1b93161ed03cd7c138b5ebfb7ef71f5430ef38d8b3f"
     },
     {
-      "url": "audio/phrase-great-job.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/word-car.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 10345,
+      "sha256": "5b0eb5ef748111cff1e9c1b0de9d995b7ed6043c3f9b7866032e80eb91a86df5"
+    },
+    {
+      "url": "audio/word-egg.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 10031,
+      "sha256": "d57c719dd6b77b64b5bc4e7eb4e54766a4e0ed0a26d3700a7dec7da1e2bb2d60"
+    },
+    {
+      "url": "audio/word-hat.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 10971,
+      "sha256": "df93abbda4491296297f5695ad6c0b4c2fc1c6ec9ea4563fe6451fc554ce1e90"
+    },
+    {
+      "url": "audio/word-lion.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 14106,
+      "sha256": "f22c18bcbf592225726ce065cda391ee6e5dfe10f5e27193eea1e23f00367a74"
+    },
+    {
+      "url": "audio/word-milk.mp3?v=piper-ljspeech-word-pace-r11",
+      "type": "audio/mpeg",
+      "bytes": 10971,
+      "sha256": "c62c4aa490d51c5c1f536f8dfc976e3c4ae3bdc6587023eb83f86864fef36e9d"
+    },
+    {
+      "url": "audio/phrase-great-job.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 16300,
       "sha256": "e6f3d6ee409814a5495456c790fcfdc61b4ef93efb5bc27add99ed6569cbe3ab"
     },
     {
-      "url": "audio/phrase-try-again.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/phrase-try-again.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 15360,
       "sha256": "fb5b9327fecf99da004d5c2a6a86a90e6fccecef7bc1aec7dabf78b385ae2a08"
     },
     {
-      "url": "audio/phrase-checkpoint.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/phrase-checkpoint.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 13793,
       "sha256": "6c127912bb8165ebfa9d694e32e652bea3562207437920637d2ae8e477caec0a"
     },
     {
-      "url": "audio/phrase-treasure.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/phrase-treasure.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 8464,
       "sha256": "84e573131096777328882416aab71abbaddc02278f7f914036b735d8989eeb0e"
     },
     {
-      "url": "audio/phrase-excellent.mp3?v=piper-ljspeech-slow-r6",
+      "url": "audio/phrase-excellent.mp3?v=piper-ljspeech-word-pace-r11",
       "type": "audio/mpeg",
       "bytes": 13793,
       "sha256": "807a48b1bdb3cd94455e69fec010cecea98e365c74d5e16791f07e9646edcc9c"

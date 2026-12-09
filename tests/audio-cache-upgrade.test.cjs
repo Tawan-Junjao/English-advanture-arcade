@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const {create,GAP_MS}=require('../audio-controller.js'),root=path.join(__dirname,'..'),ctx={};vm.runInNewContext(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'),ctx);
-const manifest=ctx.ArcadeAudioManifest,clips=Object.values(manifest.clips),oldName='englishAdventureV11-audio-piper-ljspeech-r2',newName='englishAdventureV11-audio-'+manifest.version;
+const manifest=ctx.ArcadeAudioManifest,clips=Object.values(manifest.clips),oldName='englishAdventureV11-audio-piper-ljspeech-slow-r6',newName='englishAdventureV11-audio-'+manifest.version;
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 function fixture(){
  const stores=new Map([[oldName,new Map(clips.map(c=>[c.file.split('?')[0],new Response('old-'+c.file,{headers:{'content-type':'audio/mpeg'}})]))]]),opened=[],requests=[],decoded=[],spoken=[],sources=[];let offline=false;
@@ -11,7 +11,7 @@ function fixture(){
  }
  return {stores,opened,requests,decoded,spoken,sources,player,setOffline:v=>offline=v};
 }
-test('R5 full cache is ignored; prepare fills only the new namespace using versioned URLs',async()=>{
+test('R10 full cache is ignored; prepare fills only the new namespace using versioned URLs',async()=>{
  const h=fixture(),old=h.stores.get(oldName),before=await Promise.all([...old.values()].map(r=>r.clone().text())),p=h.player();
  assert.deepEqual(await p.prepareOffline(),{ready:true,count:41,total:41});assert.equal(h.requests.length,41);assert.ok(h.opened.every(n=>n===newName));
  assert.deepEqual(await Promise.all([...old.values()].map(r=>r.clone().text())),before);

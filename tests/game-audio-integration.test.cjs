@@ -14,7 +14,7 @@ for(const mode of [undefined,'auto','piper','piper-first'])test('old save mode '
  class Audio {setAttribute(){}pause(){}play(){media.push(this);return Promise.resolve();}}
  const seed={coins:137,stars:42,stage:3,words:14,unlocked:['cat','apple'],mastery:{cat:70,apple:54},reviewTotal:10,reviewCorrect:8,monsterNextWord:'egg',adventure:{version:1,run:2,rewards:['stage1.coin.350']},audioSettings:{mode,voiceName:'Test English',rate:.72,extension:{keep:true}}};
  const raw=JSON.stringify(seed),h=sandbox(raw,{Audio,fetch:async file=>{requests.push(file);return new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'audio/mpeg'}});}});
- const p=h.a.speak('apple');await flush();assert.deepEqual(requests,['audio/word-apple.mp3?v=piper-ljspeech-slow-r6']);assert.equal(media.length,1);assert.equal(h.spoken.length,0);assert.equal(media[0].playbackRate,.72/.78);media[0].onended();assert.equal(await p,true);
+ const p=h.a.speak('apple');await flush();assert.deepEqual(requests,['audio/word-apple.mp3?v=piper-ljspeech-word-pace-r11']);assert.equal(media.length,1);assert.equal(h.spoken.length,0);assert.equal(media[0].playbackRate,.72/.78);media[0].onended();assert.equal(await p,true);
  assert.equal(h.storage.get('englishAdventureV11'),raw);assert.equal(h.a.state.monsterNextWord,'egg');assert.equal(h.a.state.mastery.apple,54);
 });
 test('saving sound speed upgrades only audio policy and preserves nested extensions and progress',()=>{

@@ -1,5 +1,32 @@
 # CHANGELOG — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ 13 รวมรอบ 11–12 — 9 ธันวาคม 2026
+
+เจ้าของอนุมัติ push/deploy รอบ 13 รวมรอบ 11–12 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ 11–13 ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ 13 SHA-256 98566da9bb1bf0656578602b27b7bbbaa180f66653bd79d5e5c1baf43f9cfaef; BUILD 1153-r13 / release 1153-r13-4136923af72a6fbb / 64 ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
+
+ฐาน main ก่อนเผยแพร่=146a630820543093b2cb4af6295c57cc27f1d313; เก็บสาขา archive/arcade-before-round13-20261209 และ ZIP เดิมทั้งหมด. คง URL https://tawan-junjao.github.io/English-advanture-arcade/ และ key englishAdventureV11/schemaVersion1. save-store.js เดิม, unknown fields, mastery, audioSettings, cursor และ reward ledger คงอยู่. ไม่ reset เซฟ/cache, force activate worker หรือเปลี่ยน origin/path; ไม่แตะ V8.
+
+ชุดนี้รวมเสียงคำเต็มช้ารอบ 11 ทางลับ/ปริศนารอบ 12 และช่วยเพื่อน/สวนรอบ 13. ผล localhost 354/354 และผลตรวจเว็บจริงต้องแยกกัน. Safari/iPhone/iPad จริง นิ้วจริง Airplane Mode app/OS restart และเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่สำหรับผลจริงและวิธีย้อนรุ่น.
+
+## รอบ13 — ช่วยเพื่อนกลับสวน (9 ธันวาคม 2026)
+
+เพิ่มภารกิจฟังแล้วกระโดดเก็บภาพ2ใบใน4ด่าน เพื่อนเดินตาม และสวนหน้าแรก. คำ/ด้านเป้าหมายเปลี่ยนตามรอบ; มีตัวช่วยและไม่มีการเริ่มข้อต่อไปเอง. คงเซฟ/สถิติ/ฟิสิกส์และเสียงรอบ11เดิม. ชุดตรวจยังไม่push/deploy ดูROUND13_REPORT.md.
+
+## รอบ12 — ชุดตรวจ ยังไม่เผยแพร่ (9 ธันวาคม 2026)
+
+เพิ่มทางลับ4แห่งพร้อมปริศนาฟังแล้วเลือกรูป1/2/2/3คำ บันไดขึ้นด้านบน และตราประจำรอบ. ใช้ledgerเดิมและsave-storeเดิม ไม่เพิ่มเงินหรือสถิติเรียนรู้จากปริศนา. HUD/แผนที่/Dashboardแสดงตราแยกจากคะแนน. คงภาพรอบ9/10และเสียงคำเต็มช้ารอบ11. BUILD1153-r12; ดูROUND12_REPORT.mdสำหรับผลตรวจและข้อจำกัด.
+
+## รอบที่ 11 — เสียงอ่านคำเต็มช้าลง (9 ธันวาคม 2026)
+
+ผู้ใช้แจ้งว่าเสียงอ่านคำศัพท์เร็วเกินไป และยืนยันว่าหมายถึง **คำเต็ม ไม่ใช่การสะกดทีละตัว**. จัดทำชุดตรวจจาก production main146a630820543093b2cb4af6295c57cc27f1d313; ตรวจremoteตรงฐานวันที่9ธันวาคม2026. **ยังไม่push/deployรอบ11** และชุดนี้ยังรอเจ้าของฟังความชัดเจน. คำอนุมัติเผยแพร่รอบ10ไม่ใช่การเผยแพร่เสียงใหม่ครั้งนี้.
+
+- เปลี่ยนเฉพาะMP3คำเดิม10คำ cat/dog/fish/apple/bee/car/egg/hat/lion/milk ด้วยPiper en_US-ljspeech-high v1.0.0 โมเดลเดิม. เพิ่มlength_scaleจนช่วงออกเสียงยาวขึ้น30–40%เทียบรอบ10 โดยหักquiet tailที่วัดได้ออกก่อนเทียบ; ผลจริง30.6–38.6%. sentence_silenceยัง0.15s ไม่มีการแปลงplayback rateหรือเพิ่มแต่ความเงียบ.
+- A–Z26ไฟล์และวลีกิจกรรม5ไฟล์คงbyteเดิม; A=ay/I=eye/L=ell/Z=zee ไม่มีcapital. audio-controllerเดิมและช่องว่างสะกด350msไม่เปลี่ยน. ค่าrate/voiceName/unknown fieldsในเซฟยังคงเดิม ไม่บังคับรีเซ็ตความเร็ว. ค่าเริ่มต้นrate.78เล่นไฟล์ที่1×; หากผู้เล่นปรับความเร็วเอง ผลการเล่นยังเป็นไปตามค่าที่บันทึก.
+- audio version=piper-ljspeech-word-pace-r11; เปลี่ยนqueryทุกMP3และcache namespaceใหม่ทั้ง41ไฟล์ เพื่อไม่รายงานพร้อมจากชุดก่อน. เก็บcacheเก่า ไม่ล้างlocalStorage. BUILD=1153-r11/release=1153-r11-f768867e69bb9f48, runtime64ไฟล์. service-workerสร้างด้วยtools/build-offline.cjs.
+- main.js/save-store.js/audio-controller.js/style.css/loader/ภาพ/Phaser/SWtemplateไม่เปลี่ยน; รักษาenglishAdventureV11/schema1,รางวัล,Monster,Dashboard,Continue/Replay,masteryและunknown fields. ไม่แตะV8.
+- สร้างเสียงด้วยtools/generate-audio.cjs→build-word-pace.cjsเท่านั้น. ใช้model/encoderในworkspaceArcade; WAVใหม่อยู่work/audio-build/word-pace-r11. audio/word-pace-baseline.jsonเก็บmetadata/hashก่อนเปลี่ยน. build-slow-audio.cjsรอบ6ถูกกันไม่ให้ย้อนทับชุดใหม่โดยเงียบ. การสังเคราะห์ซ้ำอาจให้byteต่างจากเดิม ต้องrebuild/hash/testและฟังใหม่ทุกครั้ง.
+- ผลทดสอบ/ข้อจำกัดให้ดูROUND11_REPORT.mdและevidence; ห้ามอ้างว่าทดสอบSafari/iPhone/iPadหรือฟังโดยมนุษย์แล้วจากผลAPI. เก็บZIPรอบ10และproductionเดิม.
+
 ## อนุมัติเผยแพร่รอบ10 รวมภาพรอบ9 — 8 ธันวาคม 2026
 
 เจ้าของอนุมัติpush/deployรอบ10รวมภาพรอบ9โดยเก็บรุ่นเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความห้ามเผยแพร่รอบ9/10ในประวัติด้านล่าง. ใช้runtimeตรงZIPรอบ10 SHA-256 8b352334181b60078db8f6b9d56edfaa421cfeda49a60ebbfc2acc665b74a7a2; BUILD1153-r10/release1153-r10-ef96aaac94a9f53e/64ไฟล์. ไม่มีการแก้runtimeเพิ่มเติมเพื่อเผยแพร่.

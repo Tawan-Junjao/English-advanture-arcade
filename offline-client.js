@@ -1,7 +1,7 @@
 /* Offline readiness belongs to this game's service worker, never to player storage. */
 (function(root){
   'use strict';
-  const BUILD='1153-r10';let busy=null,registration=null;
+  const BUILD='1153-r13';let busy=null,registration=null;
   const status=()=>root.document.getElementById('offlineGameStatus');
   function show(text){status().textContent=text;}
   function message(worker,type){return new Promise((resolve,reject)=>{

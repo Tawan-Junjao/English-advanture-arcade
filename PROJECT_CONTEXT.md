@@ -1,5 +1,56 @@
 # PROJECT_CONTEXT — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ 13 รวมรอบ 11–12 — 9 ธันวาคม 2026
+
+เจ้าของอนุมัติ push/deploy รอบ 13 รวมรอบ 11–12 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ 11–13 ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ 13 SHA-256 98566da9bb1bf0656578602b27b7bbbaa180f66653bd79d5e5c1baf43f9cfaef; BUILD 1153-r13 / release 1153-r13-4136923af72a6fbb / 64 ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
+
+ฐาน main ก่อนเผยแพร่=146a630820543093b2cb4af6295c57cc27f1d313; เก็บสาขา archive/arcade-before-round13-20261209 และ ZIP เดิมทั้งหมด. คง URL https://tawan-junjao.github.io/English-advanture-arcade/ และ key englishAdventureV11/schemaVersion1. save-store.js เดิม, unknown fields, mastery, audioSettings, cursor และ reward ledger คงอยู่. ไม่ reset เซฟ/cache, force activate worker หรือเปลี่ยน origin/path; ไม่แตะ V8.
+
+ชุดนี้รวมเสียงคำเต็มช้ารอบ 11 ทางลับ/ปริศนารอบ 12 และช่วยเพื่อน/สวนรอบ 13. ผล localhost 354/354 และผลตรวจเว็บจริงต้องแยกกัน. Safari/iPhone/iPad จริง นิ้วจริง Airplane Mode app/OS restart และเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่สำหรับผลจริงและวิธีย้อนรุ่น.
+
+## รอบที่ 13 — ช่วยเพื่อนกลับสวน (9 ธันวาคม 2026)
+
+ผู้ใช้สั่งให้เกมน่าสนใจขึ้นอีก. ต่อจากชุดตรวจรอบ12ใน work/arcade-r13 โดยเพิ่มกิจกรรมผจญภัยในฉากเดิม; ไม่เปลี่ยนเกมหรือengine. Remote mainตรวจแบบอ่านอย่างเดียวก่อนเริ่มงานยังเป็น146a630820543093b2cb4af6295c57cc27f1d313 (productionรอบ10). **ยังไม่push/deployรอบ11–13**. เก็บsource/snapshot/ZIPเก่าทั้งหมด. ไม่แก้หรืออ่านซอร์สV8.
+
+- ภารกิจเสริม4ด่าน: น้องแมว/หมา/สิงโต/ผึ้ง. เดินหาเพื่อน แตะช่วย ฟังคำ แล้วกระโดดเก็บภาพที่ตรงกัน2ใบ. ตัวเลือก3ภาพในโลกจริง มีใบ้ขอบทอง ไม่แสดงคำเขียนก่อนถูก. ผิดไม่เสียหัวใจ/เงิน/สถิติ; ภาพผิดจางและปิดการชนเฉพาะข้อนั้น. ไม่ต้องทำกิจกรรมนี้เพื่อผ่านด่าน.
+- คำเป้าหมายใช้WORDSเดิมเท่านั้น: แต่ละด่านเลือก2คำติดกันจากpool3คำ หมุนตามadventure.run; ตำแหน่งคำตอบฝั่งซ้าย/ขวาสลับตามrun/stage/ข้อ. ไม่มีการสุ่มรางวัลหรือdaily streak. คำตอบใบแรกไม่เริ่มใบถัดไปเอง ต้องแตะฟังต่อ. Reloadต้องไม่เปิดเสียงหรือเปิดhitboxภารกิจเอง.
+- บันทึก stageN.friend.first และ stageN.friend.rescued ในadventure.rewardsเดิม โดยsaveสำเร็จก่อนเปลี่ยนสถานะภาพ/เพื่อน. Quota/conflictคืนledgerในหน่วยความจำและให้ลองใหม่หลัง1.5s. key englishAdventureV11/schemaVersion1และsave-store.jsเดิม. ไม่เพิ่มcoins/stars/words/unlocked/mastery/review stats; Dashboardแยกเพื่อนจากAccuracy.
+- เพื่อนที่ช่วยแล้วเป็นภาพเดินตามในด่านของตน ไม่มีphysics body/พลังพิเศษ/ผลต่อการชน. ลดการลอยเมื่อprefers-reduced-motionเปิดก่อนสร้างฉาก; ไม่ขยับตามขณะmodalหรือhidden. สวนหน้าแรกแสดงเพื่อนของรอบปัจจุบันและแตะฟังชื่อที่ช่วยแล้วได้. Replayล้างเพื่อนเฉพาะรอบตามledgerเดิม คงความก้าวหน้าเรียนรู้และunknown fields.
+- เปลี่ยนหน้า/blur/pagehide/hiddenปิดactivehuntและbodyภาพ ต้องแตะใหม่; บันทึกใบแรกไว้. คู่มือเพื่อนและปริศนาทางลับห้ามซ้อนกัน. ปุ่มภารกิจใช้pointerdown ขนาดอย่างน้อย44pxและวางในมุมcanvas ไม่ลดขนาดปุ่มเดิน/กระโดดหรือย้ายแท่นหลัก.
+- ตรวจจริงพบรูปแรกด่าน3ที่x830ติดขอบแท่นเดิม จึงย้ายเพื่อนและรูปใหม่เป็นx860เท่านั้น. เป้าหมายสองฝั่งอยู่y340; จุดกลางเป็นตัวลวงเหนือแท่น. ห้ามอ้างว่าเด็กเล่นได้ง่ายจากfixed-step test; ต้องตรวจผู้เล่นจริงเพิ่มเติม.
+- คงไฟล์สำคัญ61ไฟล์ตรงbyteรอบ12: save/audio/loader/vendor/SWtemplate/PNG13/MP3ช้ารอบ11ทั้ง41. คำ10คำ,A–Z,gap350ms,MP3-firstและfallbackเดิม. เสียงคำเต็มรอบ11ยังรอเจ้าของฟังความชัดเจน.
+- BUILD1153-r13/release1153-r13-4136923af72a6fbb; runtime64ไฟล์8,956,106bytes. Rebuildด้วยtools/build-offline.cjsทุกครั้งที่เปลี่ยนruntime. ไม่ล้างcache/localStorageหรือskipWaiting.
+- regressionเพิ่มtests/friend-adventure.test.cjsร่วมชุดเดิม. Harness tests/play-round13-manual.html/serve-round13.cjs เฉพาะ127.0.0.1:8780และเซฟจำลอง; ตรวจhashmainก่อนโหลด. Browserฟิสิกส์ใช้PhaserจริงเดินGame.step60HzและPointerEventสังเคราะห์ ไม่ใช่ผลนิ้วจริง/real-timeSafari. ผล354/354,ภารกิจ4ด่าน+partial/complete reload,controls4,ทางลับเดิม4,จอใหม่12+HUD12,hash64,เสียงcached41ผ่าน. เปิดแท็บใหม่หลังปิดเกม/หยุดserverECONNREFUSED ContinueStage1/เพื่อน1/4/Dashboardเดิม/Settingsผ่าน; หลังcoldอ่านUIไม่อ่านrawซ้ำ.
+- ข้อจำกัด: ยังไม่ทดสอบSafari/iPhone/iPadจริง,นิ้วจริง,toolbar,AirplaneMode,app/OSrestart,production upgrade,เด็กเล่นจริงหรือฟังทุกคำโดยมนุษย์. Emojiอาจต่างตามOS. ดูROUND13_REPORT.md. ห้ามประกาศความสนุก/ผลการเรียนรู้ได้รับการพิสูจน์.
+
+
+## รอบที่ 12 — ทางเลือก ทางลับ และปริศนาฟังคำ (9 ธันวาคม 2026)
+
+เจ้าของเลือกแนวผจญภัยแบบ Mario/Kirby: ทางเลือก ความลับ ปริศนาง่าย ๆ. พัฒนาบนสำเนา work/arcade-r12 จากชุดตรวจรอบ11; production ยังคง main146a630820543093b2cb4af6295c57cc27f1d313 ตรวจ remote แบบอ่านอย่างเดียววันที่9ธันวาคม2026. **รอบ11/12ยังไม่push/deploy**. เก็บZIPเก่าทั้งหมด ไม่เขียนทับ snapshot. ไม่มีงานในV8.
+
+- เพิ่มทางลับเสริมหนึ่งแห่งต่อด่านเดิมทั้ง4ด่าน. เดินใกล้ป้าย ? แล้วแตะเปิดทาง ฟังคำเลือกภาพ3ตัวเลือก เปิดบันไดด้านบน และกระโดดเก็บตราทางลับ. ทางหลักและเงื่อนไขจบด่านเดิมคงอยู่ ไม่บังคับเก็บตรา ไม่เพิ่มศัตรู/เวลาจำกัด/บทลงโทษ.
+- ปริศนาเพิ่มทีละน้อย1/2/2/3คำ; ไม่แสดงคำเขียนก่อนตอบถูก. ฟังซ้ำ/ช่วยใบ้ภาพ/พักกลับเกมได้. ตอบผิดไม่เสียหัวใจ ไม่มีauto advance; ต้องกดไปคำถัดไปเอง. คำทั้งหมดใช้ WORDS เดิม10คำ ไม่มีคำใหม่หรือซ้ำในชุด.
+- บันไดใหม่ชนเฉพาะด้านบน กระโดดลอดด้านล่างได้; ขณะยังไม่เปิดต้องซ่อนและปิดbodyจริง. รักษาแท่นหลัก จุดรางวัล ความเร็ว แรงกระโดด-620 ขนาดตัวละคร และฟิสิกส์เดิม. ห้ามแก้โลกเดิมเพื่อทำให้ชุดทดสอบผ่าน.
+- บันทึกเฉพาะ stageN.discovery.open และ stageN.discovery.stamp ใน adventure.rewards เดิม. ไม่เพิ่มฟิลด์หรือschema/keyใหม่ ไม่สร้างตราจากยอดเหรียญ/ดาวเก่า ไม่เพิ่มเงิน/ดาว/สถิติทบทวน/mastery. DashboardแสดงตราแยกจากAccuracy. Reload/Continueรักษาตรา เล่นรอบใหม่ใช้กติกาล้างledgerของรอบเดิม.
+- ต้องบันทึกสำเร็จก่อนเปิดทางหรือให้ตรา ถ้าquota/conflict/write failureให้คืนledgerในหน่วยความจำ ไม่ซ่อนตราหรือรายงานว่าได้แล้ว; retryการเก็บมีช่วงพัก1.5s. รักษาunknown fields/audioSettings/cursor/masteryด้วยsave-storeเดิม.
+- Modalหยุดฟิสิกส์ ปล่อยทุกนิ้วและล้างpending jump; เปลี่ยนหน้าปิดsessionและยกเลิกเสียง ปุ่มเก่า/คำตอบเก่าต้องไม่แก้sessionใหม่. backgroundไม่อ่านคำถัดไปหรือเริ่มกิจกรรมเอง. ปุ่มคำตอบใช้pointerdown.
+- ใช้ภาพเดิมรอบ9/10และเสียงอ่านคำเต็มช้ารอบ11ทั้ง41ไฟล์ตรงbyte; เสียงรอบ11ยังรอเจ้าของฟังความชัดเจน. A–Z/เสียงวลี/gap350ms/MP3-first/fallbackไม่เปลี่ยน. คงenglishAdventureV11/schemaVersion1และsave-store.jsเดิม.
+- BUILD1153-r12; runtime64ไฟล์เหมือนจำนวนรอบ11. หลังแก้runtimeต้องrebuildด้วยtools/build-offline.cjsและตรวจhash. ห้ามล้างcache/localStorageหรือskipWaitingเพื่ออัปเดต.
+- เพิ่มtests/discovery-adventure.test.cjsในregressionเมื่อแก้กิจกรรมนี้. ใช้tests/play-round12-manual.htmlกับtests/serve-round12.cjsบน127.0.0.1:8779เท่านั้น เซฟจำลองแยกจากproduction. ทดสอบฟิสิกส์ด้วยPointerEventสังเคราะห์ ไม่เรียกว่าเป็นนิ้วจริง. ห้ามนำtest hooksไปใส่runtimeที่ส่งผู้เล่น.
+- รายละเอียดผลตรวจดูROUND12_REPORT.md. การตรวจWindows/viewportจำลองไม่ใช่Safari/iPhone/iPadจริง และไม่ยืนยันว่าเด็กเล่นแล้วสนุกหรือได้ผลการเรียนรู้ ต้องทดสอบเครื่องจริงและผู้เล่นจริงต่อ.
+
+
+## รอบที่ 11 — เสียงอ่านคำเต็มช้าลง (9 ธันวาคม 2026)
+
+ผู้ใช้แจ้งว่าเสียงอ่านคำศัพท์เร็วเกินไป และยืนยันว่าหมายถึง **คำเต็ม ไม่ใช่การสะกดทีละตัว**. จัดทำชุดตรวจจาก production main146a630820543093b2cb4af6295c57cc27f1d313; ตรวจremoteตรงฐานวันที่9ธันวาคม2026. **ยังไม่push/deployรอบ11** และชุดนี้ยังรอเจ้าของฟังความชัดเจน. คำอนุมัติเผยแพร่รอบ10ไม่ใช่การเผยแพร่เสียงใหม่ครั้งนี้.
+
+- เปลี่ยนเฉพาะMP3คำเดิม10คำ cat/dog/fish/apple/bee/car/egg/hat/lion/milk ด้วยPiper en_US-ljspeech-high v1.0.0 โมเดลเดิม. เพิ่มlength_scaleจนช่วงออกเสียงยาวขึ้น30–40%เทียบรอบ10 โดยหักquiet tailที่วัดได้ออกก่อนเทียบ; ผลจริง30.6–38.6%. sentence_silenceยัง0.15s ไม่มีการแปลงplayback rateหรือเพิ่มแต่ความเงียบ.
+- A–Z26ไฟล์และวลีกิจกรรม5ไฟล์คงbyteเดิม; A=ay/I=eye/L=ell/Z=zee ไม่มีcapital. audio-controllerเดิมและช่องว่างสะกด350msไม่เปลี่ยน. ค่าrate/voiceName/unknown fieldsในเซฟยังคงเดิม ไม่บังคับรีเซ็ตความเร็ว. ค่าเริ่มต้นrate.78เล่นไฟล์ที่1×; หากผู้เล่นปรับความเร็วเอง ผลการเล่นยังเป็นไปตามค่าที่บันทึก.
+- audio version=piper-ljspeech-word-pace-r11; เปลี่ยนqueryทุกMP3และcache namespaceใหม่ทั้ง41ไฟล์ เพื่อไม่รายงานพร้อมจากชุดก่อน. เก็บcacheเก่า ไม่ล้างlocalStorage. BUILD=1153-r11/release=1153-r11-f768867e69bb9f48, runtime64ไฟล์. service-workerสร้างด้วยtools/build-offline.cjs.
+- main.js/save-store.js/audio-controller.js/style.css/loader/ภาพ/Phaser/SWtemplateไม่เปลี่ยน; รักษาenglishAdventureV11/schema1,รางวัล,Monster,Dashboard,Continue/Replay,masteryและunknown fields. ไม่แตะV8.
+- สร้างเสียงด้วยtools/generate-audio.cjs→build-word-pace.cjsเท่านั้น. ใช้model/encoderในworkspaceArcade; WAVใหม่อยู่work/audio-build/word-pace-r11. audio/word-pace-baseline.jsonเก็บmetadata/hashก่อนเปลี่ยน. build-slow-audio.cjsรอบ6ถูกกันไม่ให้ย้อนทับชุดใหม่โดยเงียบ. การสังเคราะห์ซ้ำอาจให้byteต่างจากเดิม ต้องrebuild/hash/testและฟังใหม่ทุกครั้ง.
+- ผลทดสอบ/ข้อจำกัดให้ดูROUND11_REPORT.mdและevidence; ห้ามอ้างว่าทดสอบSafari/iPhone/iPadหรือฟังโดยมนุษย์แล้วจากผลAPI. เก็บZIPรอบ10และproductionเดิม.
+
 ## อนุมัติเผยแพร่รอบ10 รวมภาพรอบ9 — 8 ธันวาคม 2026
 
 เจ้าของอนุมัติpush/deployรอบ10รวมภาพรอบ9โดยเก็บรุ่นเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความห้ามเผยแพร่รอบ9/10ในประวัติด้านล่าง. ใช้runtimeตรงZIPรอบ10 SHA-256 8b352334181b60078db8f6b9d56edfaa421cfeda49a60ebbfc2acc665b74a7a2; BUILD1153-r10/release1153-r10-ef96aaac94a9f53e/64ไฟล์. ไม่มีการแก้runtimeเพิ่มเติมเพื่อเผยแพร่.

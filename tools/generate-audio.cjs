@@ -1,2 +1,2 @@
-/* Current audio build entry point; exact approved clips are required. */
-require("./build-slow-audio.cjs");
+/* Current entry point: update whole words only; keep approved letter/phrase bytes. */
+require("./build-word-pace.cjs");
