@@ -1,5 +1,5 @@
 {
-  "version": "piper-ljspeech-slow-r6",
+  "version": "piper-ljspeech-word-pace-r11",
   "voice": "Piper en_US-ljspeech-high",
   "modelVersion": "v1.0.0",
   "modelSha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
@@ -8,7 +8,7 @@
   "bitrateKbps": 96,
   "noiseScale": 0.5,
   "sentenceSilenceSeconds": 0.15,
-  "pace": "user-approved slower LJSpeech; no playback-rate or silence-only conversion",
+  "pace": "Whole words synthesized 30–40% longer in spoken duration than Round 10; letters and phrases unchanged; no playback-rate conversion",
   "sourceManifestSha256": "ca7dd35d0febcb0db14ddc45972782993a8b427e511baff1549164ae53ea1a32",
   "clips": [
     {
@@ -693,24 +693,32 @@
       "kind": "word",
       "word": "cat",
       "file": "audio/word-cat.mp3",
-      "seconds": 0.5098866213151927,
-      "rms": 0.13852280038255313,
+      "seconds": 0.6259863945578231,
+      "rms": 0.14286720417319299,
       "peak": 32767,
-      "quietTailSeconds": 0.15034013605442176,
-      "lengthScale": 1.4,
+      "quietTailSeconds": 0.15006802721088436,
+      "lengthScale": 1.89,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_cat.mp3",
-        "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
-        "reusedApprovedSample": true,
-        "approximateSpeechDurationRatio": 1.1923221395838028,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3236629667003028,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 1
       },
-      "bytes": 6896,
-      "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
+      "bytes": 8150,
+      "sha256": "d2211ec3306175d4392dbab1bea454efb65280b4c0357fbd8bede62c77ef6f8d",
       "previousArcade": {
         "sha256": "413e11cf0130b7901acfd530e6b24a90294a65c20dcd0e36b4d0f0f546874769",
         "seconds": 0.4286167800453515
+      },
+      "previousRound10": {
+        "sha256": "a27b6df1ca23e712b1fd1b1ab58ccc9a65f94cdd66bc834fa39adfcad437392a",
+        "seconds": 0.5098866213151927,
+        "quietTailSeconds": 0.15034013605442176,
+        "lengthScale": 1.4
       }
     },
     {
@@ -719,24 +727,32 @@
       "kind": "word",
       "word": "dog",
       "file": "audio/word-dog.mp3",
-      "seconds": 0.6840362811791383,
-      "rms": 0.1908011574417213,
+      "seconds": 0.9394557823129251,
+      "rms": 0.18908647939871903,
       "peak": 32767,
-      "quietTailSeconds": 0.15219954648526077,
-      "lengthScale": 1.35,
+      "quietTailSeconds": 0.21156462585034014,
+      "lengthScale": 1.823,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_dog.mp3",
-        "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.1219570292029917,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3686364799181376,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 1
       },
-      "bytes": 9091,
-      "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
+      "bytes": 11912,
+      "sha256": "f2a087c4de63aa5f29a38a4c5912cf27ce23fc82db3c8bf4118c31e74f18af2e",
       "previousArcade": {
         "sha256": "37a6e0a6f0a415022be185ab4a63cb3f5f02fee17567edd55668d60e5a3d82f3",
         "seconds": 0.6259863945578231
+      },
+      "previousRound10": {
+        "sha256": "d83b04c889b97fb9bff3aff6396e1f8e3a9fea50e79af54ede73834dfdc8b716",
+        "seconds": 0.6840362811791383,
+        "quietTailSeconds": 0.15219954648526077,
+        "lengthScale": 1.35
       }
     },
     {
@@ -745,24 +761,32 @@
       "kind": "word",
       "word": "fish",
       "file": "audio/word-fish.mp3",
-      "seconds": 0.4286167800453515,
-      "rms": 0.13797193705546804,
-      "peak": 32766,
-      "quietTailSeconds": 0.15011337868480726,
-      "lengthScale": 1.35,
+      "seconds": 0.5214965986394557,
+      "rms": 0.1506899756708637,
+      "peak": 32767,
+      "quietTailSeconds": 0.1523809523809524,
+      "lengthScale": 1.516,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_fish.mp3",
-        "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.1428704306576134,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3253541768441621,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 2
       },
-      "bytes": 5956,
-      "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
+      "bytes": 6896,
+      "sha256": "794e26653415baddb48b9a1b44a350bde82e899b696e8a54f418f352dc05bdf8",
       "previousArcade": {
         "sha256": "599555cff8ddd9ad0ff1a0b8ce6043cc9ac28a11a06053c672e4bf1b7a96b838",
         "seconds": 0.4982766439909297
+      },
+      "previousRound10": {
+        "sha256": "97893ee2fa2c07d3fac92ee2f760c63e9e53bd3d02dc6b3e31b3f8c02c47f927",
+        "seconds": 0.4286167800453515,
+        "quietTailSeconds": 0.15011337868480726,
+        "lengthScale": 1.35
       }
     },
     {
@@ -771,24 +795,32 @@
       "kind": "word",
       "word": "apple",
       "file": "audio/word-apple.mp3",
-      "seconds": 0.6840362811791383,
-      "rms": 0.10629909540985176,
+      "seconds": 0.8465759637188208,
+      "rms": 0.10743975075583986,
       "peak": 32767,
-      "quietTailSeconds": 0.151156462585034,
-      "lengthScale": 1.4,
+      "quietTailSeconds": 0.15043083900226759,
+      "lengthScale": 1.792,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_apple.mp3",
-        "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
-        "reusedApprovedSample": true,
-        "approximateSpeechDurationRatio": 1.2105371369827809,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3063829787234043,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 4
       },
-      "bytes": 9091,
-      "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
+      "bytes": 10971,
+      "sha256": "8c27554022f9967c59d71f3fd207dfe88c5b080f7c279e3205c2de17540df959",
       "previousArcade": {
         "sha256": "9e6f5e63b149fe831d69bec79b3f0e6c6b720a2078b307782c1856b5fcbfdb37",
         "seconds": 0.602766439909297
+      },
+      "previousRound10": {
+        "sha256": "73a63d8f9f4021e62e33ae5c649babdb4d4e32d54cecefe369a81c9890d3b4f0",
+        "seconds": 0.6840362811791383,
+        "quietTailSeconds": 0.151156462585034,
+        "lengthScale": 1.4
       }
     },
     {
@@ -797,24 +829,32 @@
       "kind": "word",
       "word": "bee",
       "file": "audio/word-bee.mp3",
-      "seconds": 0.4286167800453515,
-      "rms": 0.1235432492910942,
+      "seconds": 0.5331065759637188,
+      "rms": 0.14136117876728438,
       "peak": 32767,
-      "quietTailSeconds": 0.14997732426303856,
-      "lengthScale": 1.3,
+      "quietTailSeconds": 0.15043083900226759,
+      "lengthScale": 1.842,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_bee.mp3",
-        "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.2000195331575352,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3733723958333333,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 9
       },
-      "bytes": 5956,
-      "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
+      "bytes": 7210,
+      "sha256": "ff07d5c236b8753d05a3b1b93161ed03cd7c138b5ebfb7ef71f5430ef38d8b3f",
       "previousArcade": {
         "sha256": "c3327f6cc6c28fc75572cc4439c3d69f7a7d5bb2e5a3bfecc4b43d115c287611",
         "seconds": 0.37056689342403626
+      },
+      "previousRound10": {
+        "sha256": "4458d2fdfb76d1ba7c1a5c9fe9be45293e3c5239a077d3def4fbec52c4fbc1bd",
+        "seconds": 0.4286167800453515,
+        "quietTailSeconds": 0.14997732426303856,
+        "lengthScale": 1.3
       }
     },
     {
@@ -823,24 +863,32 @@
       "kind": "word",
       "word": "car",
       "file": "audio/word-car.mp3",
-      "seconds": 0.6259863945578231,
-      "rms": 0.13128959252850642,
-      "peak": 32767,
-      "quietTailSeconds": 0.15170068027210884,
-      "lengthScale": 1.55,
+      "seconds": 0.7885260770975057,
+      "rms": 0.13245555204448578,
+      "peak": 32766,
+      "quietTailSeconds": 0.15936507936507938,
+      "lengthScale": 2.093,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_car.mp3",
-        "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.171438138288967,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3265442723274048,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 1
       },
-      "bytes": 8150,
-      "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
+      "bytes": 10345,
+      "sha256": "5b0eb5ef748111cff1e9c1b0de9d995b7ed6043c3f9b7866032e80eb91a86df5",
       "previousArcade": {
         "sha256": "ffd2432feac706ca18e9bc77aeaf0daefff8b16032864c2ea637f65088530f44",
         "seconds": 0.4866666666666667
+      },
+      "previousRound10": {
+        "sha256": "99a8f14c3f843565e2fb07ae4817806000803c6da591c87b006dbde908151751",
+        "seconds": 0.6259863945578231,
+        "quietTailSeconds": 0.15170068027210884,
+        "lengthScale": 1.55
       }
     },
     {
@@ -849,24 +897,32 @@
       "kind": "word",
       "word": "egg",
       "file": "audio/word-egg.mp3",
-      "seconds": 0.602766439909297,
-      "rms": 0.17259591827893137,
+      "seconds": 0.7653061224489796,
+      "rms": 0.1521262220785466,
       "peak": 32767,
-      "quietTailSeconds": 0.1509750566893424,
-      "lengthScale": 1.35,
+      "quietTailSeconds": 0.15537414965986396,
+      "lengthScale": 2.281,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_egg.mp3",
-        "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.147067271787212,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3500301144348525,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 7
       },
-      "bytes": 8150,
-      "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
+      "bytes": 10031,
+      "sha256": "d57c719dd6b77b64b5bc4e7eb4e54766a4e0ed0a26d3700a7dec7da1e2bb2d60",
       "previousArcade": {
         "sha256": "377bd2555db6a4597752e60766d4a758b3ab1de5375f8dd6128d5cf104d3f4b2",
         "seconds": 0.4866666666666667
+      },
+      "previousRound10": {
+        "sha256": "4dee649cfd05e4146881c5e9d089b3f32fdf42f400d1cf697b4d745793e68785",
+        "seconds": 0.602766439909297,
+        "quietTailSeconds": 0.1509750566893424,
+        "lengthScale": 1.35
       }
     },
     {
@@ -875,24 +931,32 @@
       "kind": "word",
       "word": "hat",
       "file": "audio/word-hat.mp3",
-      "seconds": 0.6608163265306123,
-      "rms": 0.11627424501915701,
+      "seconds": 0.8581859410430839,
+      "rms": 0.10228276709008857,
       "peak": 32767,
-      "quietTailSeconds": 0.14997732426303856,
-      "lengthScale": 1.35,
+      "quietTailSeconds": 0.15011337868480726,
+      "lengthScale": 1.823,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_hat.mp3",
-        "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.1891991764767988,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3860973011363635,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 1
       },
-      "bytes": 8777,
-      "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
+      "bytes": 10971,
+      "sha256": "df93abbda4491296297f5695ad6c0b4c2fc1c6ec9ea4563fe6451fc554ce1e90",
       "previousArcade": {
         "sha256": "4183edc243cb3fcf2e8c2b41d1b3dba2639144cec11d332d701c8772b5723320",
         "seconds": 0.591156462585034
+      },
+      "previousRound10": {
+        "sha256": "4caa33a20fb08f5ca5462a4d3185849854fed6654e9f8337b1a2348ae74f8a1e",
+        "seconds": 0.6608163265306123,
+        "quietTailSeconds": 0.14997732426303856,
+        "lengthScale": 1.35
       }
     },
     {
@@ -901,24 +965,32 @@
       "kind": "word",
       "word": "lion",
       "file": "audio/word-lion.mp3",
-      "seconds": 0.8465759637188208,
-      "rms": 0.15212835709914985,
+      "seconds": 1.1019954648526078,
+      "rms": 0.1329931736936287,
       "peak": 32767,
-      "quietTailSeconds": 0.15628117913832199,
-      "lengthScale": 1.35,
+      "quietTailSeconds": 0.18607709750566895,
+      "lengthScale": 1.976,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_lion.mp3",
-        "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.2500101729399795,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.3268510610340978,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 2
       },
-      "bytes": 10971,
-      "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
+      "bytes": 14106,
+      "sha256": "f22c18bcbf592225726ce065cda391ee6e5dfe10f5e27193eea1e23f00367a74",
       "previousArcade": {
         "sha256": "967a87f1e54a1777106eb486fc2d639b7d2dd11ed8b0bfca44571aed712c578f",
         "seconds": 0.6956462585034013
+      },
+      "previousRound10": {
+        "sha256": "8074aee74829358d5d1abdd83a524c466a4bae782b6f63de790579c607c5c456",
+        "seconds": 0.8465759637188208,
+        "quietTailSeconds": 0.15628117913832199,
+        "lengthScale": 1.35
       }
     },
     {
@@ -927,24 +999,32 @@
       "kind": "word",
       "word": "milk",
       "file": "audio/word-milk.mp3",
-      "seconds": 0.6840362811791383,
-      "rms": 0.1781778470190828,
+      "seconds": 0.8581859410430839,
+      "rms": 0.1592172458730693,
       "peak": 32767,
-      "quietTailSeconds": 0.15160997732426304,
-      "lengthScale": 1.35,
+      "quietTailSeconds": 0.15002267573696146,
+      "lengthScale": 1.83,
       "source": {
-        "kind": "approved-v825-audio",
-        "name": "words_milk.mp3",
-        "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
-        "reusedApprovedSample": false,
-        "approximateSpeechDurationRatio": 1.1219570292029917,
-        "comparison": "V8.2.4 WAV duration minus 0.15s fixed tail"
+        "kind": "arcade-word-pace-r11",
+        "baselineBuild": "1153-r10",
+        "baselineSha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
+        "sentenceSilenceSeconds": 0.15,
+        "noiseScale": 0.5,
+        "speechDurationRatio": 1.330068143100511,
+        "measurement": "WAV duration minus measured quiet tail (>100 PCM magnitude), versus Round 10 manifest",
+        "attempts": 3
       },
-      "bytes": 9091,
-      "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
+      "bytes": 10971,
+      "sha256": "c62c4aa490d51c5c1f536f8dfc976e3c4ae3bdc6587023eb83f86864fef36e9d",
       "previousArcade": {
         "sha256": "3ca57adb39487dafe0862537f2d69e80b0e7eed103e00a3d5324cbcfee36a977",
         "seconds": 0.5563265306122449
+      },
+      "previousRound10": {
+        "sha256": "1e25b9ab532220d6f444f8ddeb55490f1e9738853b6d79861e82ea27c4a91683",
+        "seconds": 0.6840362811791383,
+        "quietTailSeconds": 0.15160997732426304,
+        "lengthScale": 1.35
       }
     },
     {
@@ -1077,5 +1157,6 @@
         "seconds": 0.88140589569161
       }
     }
-  ]
+  ],
+  "wordPaceBaselineBuild": "1153-r10"
 }
