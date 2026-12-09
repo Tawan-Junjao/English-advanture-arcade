@@ -12,11 +12,17 @@ test('all MP3s match the build hashes and contain complete MPEG2 Layer3 frames',
 });
 test('HTML loads audio manifest and controller before game and only uses bundled clips',()=>{const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.indexOf('src="audio-manifest.js')<html.indexOf('src="audio-controller.js'));assert.ok(html.indexOf('src="audio-controller.js')<html.indexOf('src="main.js'));for(const clip of manifest.clips)assert.match(clip.file,/^audio\/[a-z-]+\.mp3$/);});
 
-test('all 38 imported slow clips retain the approved source hashes including A/I/L/CAT/APPLE',()=>{
+test('all 28 retained imported clips preserve approved letter/phrase bytes including A/I/L',()=>{
  const source=require('../audio/approved-slow-source.json');assert.equal(source.version,'8.2.5');assert.equal(source.files.length,38);assert.equal(source.sourceManifestSha256,manifest.sourceManifestSha256);
- const imported=manifest.clips.filter(c=>c.source.kind==='approved-v825-audio');assert.equal(imported.length,38);
+ const imported=manifest.clips.filter(c=>c.source.kind==='approved-v825-audio');assert.equal(imported.length,28);
  for(const clip of imported){const ref=source.files.find(x=>x.arcadeId===clip.id);assert.ok(ref);assert.equal(clip.sha256,ref.sha256);assert.equal(clip.source.sha256,ref.sha256);assert.equal(clip.text.toLowerCase(),ref.text.toLowerCase());assert.equal(clip.seconds,ref.seconds);assert.notEqual(clip.sha256,clip.previousArcade.sha256);assert.ok(ref.approximateSpeechDurationRatio>=1.12&&ref.approximateSpeechDurationRatio<=1.30);}
- assert.deepEqual(imported.filter(c=>c.source.reusedApprovedSample).map(c=>c.id),['letter-a','letter-i','letter-l','word-cat','word-apple']);
+ assert.deepEqual(imported.filter(c=>c.source.reusedApprovedSample).map(c=>c.id),['letter-a','letter-i','letter-l']);
+});
+
+test('ten whole words have longer speech with fixed short tails and traceable Round 10 baseline',()=>{
+ const baseline=require('../audio/word-pace-baseline.json'),words=manifest.clips.filter(c=>c.kind==='word');
+ assert.equal(words.length,10);assert.equal(baseline.commit,'146a630820543093b2cb4af6295c57cc27f1d313');
+ for(const c of words){const old=baseline.clips.find(b=>b.id===c.id);assert.equal(c.text,old.text);assert.equal(c.source.kind,'arcade-word-pace-r11');assert.equal(c.source.baselineSha256,old.sha256);assert.notEqual(c.sha256,old.sha256);assert.equal(c.source.sentenceSilenceSeconds,.15);assert(c.quietTailSeconds>=.14&&c.quietTailSeconds<.3);const ratio=(c.seconds-c.quietTailSeconds)/(old.seconds-old.quietTailSeconds);assert(ratio>=1.30&&ratio<=1.40,c.id);assert.equal(ratio,c.source.speechDurationRatio);assert(c.lengthScale>old.lengthScale,c.id);}
 });
 test('three Arcade-only phrases were synthesized slower without a playback-rate conversion',()=>{
  const generated=manifest.clips.filter(c=>c.source.kind==='arcade-generated');assert.deepEqual(generated.map(c=>c.id),['phrase-checkpoint','phrase-treasure','phrase-excellent']);
@@ -24,7 +30,7 @@ test('three Arcade-only phrases were synthesized slower without a playback-rate 
 });
 test('slow cache and every HTTP URL are versioned and indexed to the exact shipped bytes',()=>{
  const vm=require('node:vm'),ctx={};vm.runInNewContext(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'),ctx);const index=ctx.ArcadeAudioManifest;
- assert.equal(index.version,'piper-ljspeech-slow-r6');assert.equal(index.version,manifest.version);assert.equal(Object.keys(index.clips).length,41);
+ assert.equal(index.version,'piper-ljspeech-word-pace-r11');assert.equal(index.version,manifest.version);assert.equal(Object.keys(index.clips).length,41);
  for(const c of manifest.clips){assert.equal(index.clips[c.id].file,c.file+'?v='+manifest.version);assert.equal(index.clips[c.id].sha256,c.sha256);assert.equal(index.clips[c.id].seconds,c.seconds);}
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('audio-manifest.js?v=1153-r10'));assert.ok(!html.includes('1153-r5'));
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('audio-manifest.js?v=1153-r13'));assert.ok(!html.includes('1153-r5'));
 });

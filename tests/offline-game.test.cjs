@@ -25,7 +25,7 @@ test('bundled Phaser is pinned to 3.90.0 with verified artifact hash and MIT lic
  const p=require('../vendor/phaser-provenance.json');assert.equal(p.version,'3.90.0');assert.equal(hash(fs.readFileSync(path.join(repo,'vendor/phaser-3.90.0.min.js'))),p.sha256);assert.match(fs.readFileSync(path.join(repo,'vendor/PHASER-LICENSE.md'),'utf8'),/MIT License/);assert(p.integrity.startsWith('sha512-'));
 });
 test('install caches every exact byte before activation and keeps unrelated/legacy caches',async()=>{
- const stores=new Map([['englishAdventureV11-audio-piper-ljspeech-slow-r6',new Map([['legacy','preserve']])],['v8-own-cache',new Map([['x','keep']])]]),w=worker({stores});await w.event('install');assert.equal(w.requests.length,64);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).ready,true);await w.event('activate');assert.equal(w.claims,1);assert.equal(stores.get('v8-own-cache').get('x'),'keep');assert.equal(stores.get('englishAdventureV11-audio-piper-ljspeech-slow-r6').get('legacy'),'preserve');
+ const stores=new Map([['englishAdventureV11-audio-piper-ljspeech-word-pace-r11',new Map([['legacy','preserve']])],['v8-own-cache',new Map([['x','keep']])]]),w=worker({stores});await w.event('install');assert.equal(w.requests.length,64);assert.equal(w.claims,0);assert.equal((await w.message('STATUS')).ready,true);await w.event('activate');assert.equal(w.claims,1);assert.equal(stores.get('v8-own-cache').get('x'),'keep');assert.equal(stores.get('englishAdventureV11-audio-piper-ljspeech-word-pace-r11').get('legacy'),'preserve');
 });
 test('all 64 resources load from a new worker instance with network unavailable',async()=>{
  const first=worker();await first.event('install');const fresh=worker({stores:first.stores});fresh.setOffline(true);

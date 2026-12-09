@@ -1,0 +1,39 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{sandbox}=require('./helpers/game-harness.cjs'),Store=require('../save-store.js');
+const KEY='englishAdventureV11',plain=v=>JSON.parse(JSON.stringify(v));
+function start(stage=1,seed={},opts={}){const h=sandbox({...Store.defaults(),stage,coins:137,stars:42,mastery:{cat:70},audioSettings:{rate:.72,extra:true},future:{keep:true},...seed},opts);h.els.get('continueBtn').onclick();return {h,s:stage===1?h.a.scene:h.a.stage2Scene};}
+function begin(h,s){s.hero.x=s.friend.config.x;h.a.startFriendHunt(s);}
+function target(s){return s.friend.tokens.find(t=>t.word.word===s.friend.target.word);}
+for(const stage of [1,2,3,4]){
+ test('Friend Stage '+stage+': loading an old save adds no flags or active hitboxes',()=>{const {h,s}=start(stage),raw=h.storage.get(KEY);assert.equal(h.a.friendProgress(stage),0);assert(s.friend.tokens.every(t=>!t.orb.body.enable&&!t.orb.visible));s.update();assert.equal(h.storage.get(KEY),raw);});
+ test('Friend Stage '+stage+': first picture persists; explicit gesture starts second; rescue adds no currency or learning stats',()=>{
+  const {h,s}=start(stage),before=plain(h.a.state);begin(h,s);assert(s.friend.active);const first=s.friend.target.word;
+  h.a.collectFriendPicture(s,target(s));assert.equal(h.a.friendProgress(stage),1);assert(!s.friend.active);assert(s.friend.tokens.every(t=>!t.orb.body.enable));
+  const mid=h.storage.get(KEY);h.a.collectFriendPicture(s,s.friend.tokens[2]);assert.equal(h.storage.get(KEY),mid);
+  h.a.startFriendHunt(s);assert.notEqual(s.friend.target.word,first);h.a.collectFriendPicture(s,target(s));assert.equal(h.a.friendProgress(stage),2);assert.equal(h.a.friendCount(),1);
+  const saved=JSON.parse(h.storage.get(KEY));for(const k of Object.keys(before).filter(k=>!['adventure','lastPlayed'].includes(k)))assert.deepEqual(saved[k],before[k],k);
+  const raw=h.storage.get(KEY);h.a.collectFriendPicture(s,target(s));h.a.startFriendHunt(s);assert.equal(h.storage.get(KEY),raw);
+  assert.equal(saved.adventure.rewards.filter(id=>id===h.a.friendId(stage,'rescued')).length,1);
+ });
+ test('Friend Stage '+stage+': partial and complete progress survive reload without automatic speech or pickups',()=>{
+  const {h,s}=start(stage);begin(h,s);h.a.collectFriendPicture(s,target(s));const partial=start(stage,JSON.parse(h.storage.get(KEY)));
+  assert.equal(partial.s.friend.progress,1);assert(!partial.s.friend.active);assert.equal(partial.h.spoken.length,0);partial.h.a.startFriendHunt(partial.s);partial.h.a.collectFriendPicture(partial.s,target(partial.s));
+  const loaded=start(stage,JSON.parse(partial.h.storage.get(KEY)));assert.equal(loaded.s.friend.progress,2);assert(!loaded.s.friend.active);assert(loaded.h.els.get('friendGarden').innerHTML.includes('home'));
+ });
+ test('Friend Stage '+stage+': wrong picture/hint never writes progress; correct picture remains available',()=>{
+  const {h,s}=start(stage);begin(h,s);const raw=h.storage.get(KEY),wrong=s.friend.tokens.find(t=>t.word.word!==s.friend.target.word);h.a.collectFriendPicture(s,wrong);
+  assert(wrong.used);assert(!wrong.orb.body.enable);assert(target(s).orb.body.enable);h.a.hintFriend();assert.equal(h.storage.get(KEY),raw);assert(!h.els.get('friendAction'+(stage===1?'1':'Extra')).textContent.toLowerCase().includes(s.friend.target.word));
+ });
+ test('Friend Stage '+stage+': old gates/finish still work without doing the hunt',()=>{const {h,s}=start(stage);if(stage===1){s.openGate();assert(s.modal);}else{s.finishStage();assert.equal(h.a.state.stage,stage+1);}assert.equal(h.a.friendCount(),0);});
+}
+test('mission order changes with run, remains deterministic and uses distinct existing words',()=>{const {h}=start();for(const f of h.a.FRIENDS){const a=plain(h.a.friendWords(f.stage,1)),b=plain(h.a.friendWords(f.stage,2));assert.notDeepEqual(a,b);assert.equal(new Set(a).size,2);assert(a.every(w=>h.a.WORDS.some(x=>x.word===w)));assert.deepEqual(a,plain(h.a.friendWords(f.stage,1)));}});
+test('target side alternates with run and all picture choices are distinct',()=>{for(const stage of [1,2,3,4]){const indexes=[];for(const run of [1,2]){const {h,s}=start(stage,{adventure:{version:1,run,rewards:[]}});begin(h,s);indexes.push(s.friend.tokens.indexOf(target(s)));assert.equal(new Set(s.friend.tokens.map(t=>t.word.word)).size,3);}assert.notEqual(indexes[0],indexes[1]);}});
+test('far guide pauses game, releases controls and cannot start remote hunt',()=>{const {h,s}=start();h.els.get('right').emit('pointerdown',5);h.a.openFriendGuide();assert(s.modal);assert(s.paused);assert(!s.keys.right);assert(h.a.friendDialog);h.a.startFriendHunt(s);assert(!s.friend.active);h.a.closeFriendGuide();assert(!s.modal&&!s.paused);});
+test('discovery and friend guide cannot open on top of one another',()=>{const {h,s}=start();h.a.openDiscovery();h.a.openFriendGuide();assert.equal(h.a.friendDialog,null);h.a.closeDiscovery();h.a.openFriendGuide();h.a.openDiscovery();assert.equal(h.a.discoverySession,null);});
+for(const type of ['blur','pagehide','visibilitychange'])test(type+' deactivates hunt without losing partial saved progress',()=>{const {h,s}=start();begin(h,s);h.a.collectFriendPicture(s,target(s));h.a.startFriendHunt(s);const raw=h.storage.get(KEY);if(type==='visibilitychange')h.document.hidden=true;for(const fn of (type==='visibilitychange'?h.documentEvents:h.windowEvents)[type]||[])fn();assert(!s.friend.active);assert(s.friend.tokens.every(t=>!t.orb.body.enable));assert.equal(raw,h.storage.get(KEY));assert.equal(s.friend.progress,1);});
+for(const phase of [0,1])test('quota failure at step '+phase+' leaves token and saved state retryable',()=>{const opts={},seed=phase?{adventure:{version:1,run:1,rewards:['stage1.friend.first']}}:{};const {h,s}=start(1,seed,opts);begin(h,s);const before=plain(h.a.state.adventure),raw=h.storage.get(KEY);opts.storageError=true;h.a.collectFriendPicture(s,target(s));assert.deepEqual(plain(h.a.state.adventure),before);assert.equal(h.storage.get(KEY),raw);assert(s.friend.active&&target(s).orb.body.enable);assert.equal(s.friend.progress,phase);opts.storageError=false;h.advance(1600);h.a.collectFriendPicture(s,target(s));assert.equal(s.friend.progress,phase+1);});
+test('other-tab conflict cannot award a friend or overwrite the external save',()=>{const {h,s}=start();begin(h,s);const external=JSON.stringify({...Store.defaults(),coins:999});h.storage.set(KEY,external);h.a.collectFriendPicture(s,target(s));assert.equal(h.storage.get(KEY),external);assert.equal(s.friend.progress,0);assert(!h.a.state.adventure.rewards.includes('stage1.friend.first'));});
+test('menu/background/stale callbacks cannot collect a picture after leaving the scene',()=>{const {h,s}=start();begin(h,s);const token=target(s),raw=h.storage.get(KEY);h.a.show('menuScreen');h.a.collectFriendPicture(s,token);assert.equal(h.storage.get(KEY),raw);assert(!s.friend.active);});
+test('companion is cosmetic; reduced motion removes bob and updates only while playing',()=>{const {h,s}=start(2,{adventure:{version:1,run:1,rewards:['stage2.friend.rescued']}});s.friend.reducedMotion=true;s.hero.x=900;s.hero.y=400;h.a.updateFriend(s);assert.equal(s.friend.pet.x,836);assert.equal(s.friend.pet.y,392);
+ const x=s.friend.pet.x;s.modal=true;s.hero.x=1000;h.a.updateFriend(s);assert.equal(s.friend.pet.x,x);
+});
+test('replay clears only per-run friends/discoveries while preserving learning and unknown fields',()=>{const {h}=start(5,{adventure:{version:1,run:3,rewards:['stage1.friend.first','stage1.friend.rescued','stage4.discovery.stamp']}});h.els.get('replayBtn').onclick();h.boy.onclick();assert.equal(h.a.state.adventure.run,4);assert.equal(h.a.friendCount(),0);assert.equal(h.a.discoveryCount(),0);assert.equal(h.a.state.coins,137);assert.deepEqual(plain(h.a.state.future),{keep:true});assert.deepEqual(plain(h.a.state.mastery),{cat:70});});

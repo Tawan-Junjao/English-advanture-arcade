@@ -10,12 +10,12 @@ function fixture(stage){if(localStorage.getItem(key+'-round8-test-backup')===nul
 $('seed4').onclick=()=>{fixture(4);out({fixture:4});};
 async function until(predicate){const end=performance.now()+12000;while(!predicate()){if(performance.now()>end)throw Error('wait timeout');await pause(50);}}
 async function load(stage){
-  const raw=fixture(stage),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r10',base))).text();
+  const raw=fixture(stage),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r13',base))).text();
   const instrumented=main.replace(/\}\)\(\);\s*$/,'window.round8Test={get scene(){return scene||stage2Scene},show};})();');
   const blob=URL.createObjectURL(new Blob([instrumented],{type:'text/javascript'}));
   await new Promise(resolve=>{
     $('game').onload=()=>{$('game').onload=null;resolve();};
-    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r10"','data-src="'+blob+'"');
+    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r13"','data-src="'+blob+'"');
   });
   await until(()=>$('game').contentWindow?.ArcadeGameReady);URL.revokeObjectURL(blob);
   const win=$('game').contentWindow;win.document.getElementById('continueBtn').click();await until(()=>win.round8Test.scene?.hero?.body?.blocked.down);
