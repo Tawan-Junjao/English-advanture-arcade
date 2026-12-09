@@ -1,4 +1,5 @@
 /* Build-time only. Import approved audio bytes; generate only Arcade-specific phrases. */
+throw new Error('Historical Round 6 importer is disabled: use generate-audio.cjs to preserve the Round 11 whole-word pace.');
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const repo=path.resolve(__dirname,'..'),out=path.join(repo,'audio');
 const toolDir=path.resolve(process.env.ARCADE_AUDIO_TOOLS||path.join(repo,'../audio-tools'));
