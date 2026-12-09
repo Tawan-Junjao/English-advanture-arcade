@@ -10,7 +10,7 @@ function fixture(stage,character="girl"){if(localStorage.getItem(key+'-round12-t
 $('seed4').onclick=()=>{fixture(4);out({fixture:4});};
 async function until(predicate){const end=performance.now()+30000;while(!predicate()){if(performance.now()>end)throw Error('wait timeout');await pause(50);}}
 async function load(stage,character="girl",waitForGround=true,keep=false){
-  const raw=keep?localStorage.getItem(key):fixture(stage,character),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r13',base))).text();
+  const raw=keep?localStorage.getItem(key):fixture(stage,character),html=await(await fetch(new URL('index.html',base))).text(),main=await(await fetch(new URL('main.js?v=1153-r14',base))).text();
   const manifest=await(await fetch(new URL('offline-manifest.json',base))).json();
   const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(main)))].map(b=>b.toString(16).padStart(2,'0')).join('');
   check(digest===manifest.files.find(f=>f.url.startsWith('main.js?')).sha256,'Old worker: close all test tabs and reopen before testing current build');
@@ -18,7 +18,7 @@ async function load(stage,character="girl",waitForGround=true,keep=false){
   const blob=URL.createObjectURL(new Blob([instrumented],{type:'text/javascript'}));
   await new Promise(resolve=>{
     $('game').onload=()=>{$('game').onload=null;resolve();};
-    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r13"','data-src="'+blob+'"');
+    $('game').srcdoc=html.replace('<head>','<head><base href="'+base.href+'">').replace('data-src="main.js?v=1153-r14"','data-src="'+blob+'"');
   });
   await until(()=>$('game').contentWindow?.ArcadeGameReady);URL.revokeObjectURL(blob);
   $('game').scrollIntoView({block:'start'});
