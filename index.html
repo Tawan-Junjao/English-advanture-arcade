@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r14">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r15">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -22,13 +22,24 @@
     <p>ผจญภัย • เก็บคำศัพท์ • สร้างโลกของเรา</p>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <button id="playBtn" class="primary">▶ เลือกตัวละครแล้วไปเล่น</button>
-    <button id="continueBtn">↻ เล่นต่อจากเดิม</button><section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p></section>
+    <button id="continueBtn">↻ เล่นต่อจากเดิม</button><section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
   </div>
 </section>
+
+<section id="trainScreen" class="screen"><div class="panel train-panel">
+<button id="trainHome" class="train-home">← กลับสวน</button><h2>🚂 รถไฟคำศัพท์ในสวน</h2>
+<p id="trainProgress" class="train-progress"></p>
+<div class="train-landscape"><div class="train-scenery" aria-hidden="true">🌳 🌷 🌈 🌼 🌳</div><div id="wordTrain" class="word-train"><span class="train-engine" aria-hidden="true">🚂</span><div id="trainCargo" class="train-cargo"></div></div><div class="train-track" aria-hidden="true"></div></div>
+<p id="trainPassengers"></p><p id="trainInstruction"></p>
+<div class="train-tools"><button id="trainHear">🔊 ฟังอีกครั้ง</button><button id="trainHint">💡 ช่วยหน่อย</button></div>
+<div id="trainChoices" class="train-choices"></div><p id="trainFeedback" role="status"></p>
+<button id="trainResume" hidden>▶ เล่นต่อ</button><button id="trainNext" hidden>เติมตู้ถัดไป</button><button id="trainAgain" hidden>🌱 เล่นอีก 3 คำ</button>
+<p class="train-note">เล่นสนุกในสวน • ไม่มีเวลาเร่ง • พักได้ทุกเมื่อ</p>
+</div></section>
 
 <section id="characterScreen" class="screen">
   <div class="panel">
@@ -129,11 +140,11 @@
 </div>
 </main>
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r14"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r14"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r14"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r14"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r14"></script>
-<script type="application/json" data-src="main.js?v=1153-r14"></script>
-<script src="boot-loader.js?v=1153-r14"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r15"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r15"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r15"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r15"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r15"></script>
+<script type="application/json" data-src="main.js?v=1153-r15"></script>
+<script src="boot-loader.js?v=1153-r15"></script>
 </body></html>

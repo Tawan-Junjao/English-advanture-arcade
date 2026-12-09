@@ -376,3 +376,37 @@ body.game-active:not(.monster-active) .controls{position:static;left:auto;bottom
 /* Round 14: earned flowers decorate the existing friend cards. No extra gameplay buttons. */
 .garden-bloom-count{display:inline-block;background:#fff8db;border:2px solid #f5d99a;border-radius:18px;padding:5px 14px;font-weight:800;color:#795c35}.garden-blooms{display:flex;gap:4px;justify-content:center;min-height:28px;font-size:1.25rem;line-height:1.4}.garden-blooms .bud{opacity:.5}.garden-blooms .bloomed{filter:drop-shadow(0 2px 2px #eab84e55)}
 @media(max-width:430px){.garden-blooms{font-size:1.15rem;gap:3px}.garden-bloom-count{font-size:.8rem!important}}
+
+/* Round 15: garden train. One short trip; no loop or mandatory timer. */
+.train-start{width:100%;min-height:60px;border:3px solid #fff;border-radius:20px;padding:12px;background:#ffe49a;color:#293653;font-weight:900;box-shadow:0 4px 0 #dfbb68}
+.train-panel{max-width:740px;margin:auto;padding:18px 18px max(18px,env(safe-area-inset-bottom));border-color:#fff}
+.train-panel h2{margin:8px 0;font-size:clamp(20px,5vw,30px)}
+.train-panel button{touch-action:manipulation;min-height:52px;font-weight:800;cursor:pointer}
+.train-panel>.train-home{width:auto;padding:10px 18px;margin:0;box-shadow:none;background:#fff}
+.train-progress{font-weight:900;margin:10px 0;color:#325769}
+.train-landscape{position:relative;overflow:hidden;border:3px solid #fff;border-radius:22px;background:linear-gradient(#b5eaff 62%,#c9efab 62%);height:174px}
+.train-scenery{position:absolute;top:8px;width:100%;font-size:28px;letter-spacing:10px;white-space:nowrap}
+.word-train{position:absolute;left:3%;right:3%;bottom:30px;display:flex;align-items:flex-end;gap:6px;transform:translateX(0)}
+.train-engine{font-size:clamp(35px,9vw,60px);flex:0 0 20%;line-height:1}
+.train-cargo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}
+.train-wagon{position:relative;display:grid;place-items:center;min-width:0;height:76px;background:#fff7db;border:3px solid #deaa55;border-radius:14px 14px 6px 6px}
+.train-wagon>span{font-size:clamp(24px,7vw,38px);line-height:1}
+.train-wagon small{font-size:clamp(10px,2.7vw,14px);font-weight:900;line-height:1.1}
+.train-wagon:after{content:"";position:absolute;left:10%;right:10%;height:12px;bottom:-13px;border-left:12px solid #35566f;border-right:12px solid #35566f}
+.train-wagon.loaded{background:#fff1a8;border-color:#d09226}
+.train-track{position:absolute;bottom:14px;left:0;right:0;height:8px;border-block:2px solid #6f8b8a;background:repeating-linear-gradient(90deg,transparent 0 15px,#6f8b8a 15px 20px)}
+.train-tools{display:flex;gap:8px;justify-content:center}
+.train-tools button{border:0;border-radius:15px;background:#e1f3ff;padding:10px 14px;flex:1}
+.train-choices{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.train-choice{flex:1;max-width:150px;min-width:0;min-height:92px!important;font-size:clamp(42px,10vw,62px);border:4px solid #d0e8ec;border-radius:22px;background:#fff}
+.train-choice.hinted{border-color:#d89705;background:#fff3b1}
+.train-choice.tried{opacity:.35}
+#trainInstruction{font-weight:800;min-height:28px;margin:12px 0}
+#trainFeedback{min-height:24px;margin:8px 0;color:#355e57;font-weight:700}
+#trainNext,#trainAgain,#trainResume{background:#ffe29a;color:#263954}
+.train-note{font-size:14px;color:#48615a;margin-bottom:0}
+.word-train.departing{animation:train-outing 2.6s ease-in-out 1}
+@keyframes train-outing{0%,100%{transform:translateX(0)}40%{transform:translateX(105%)}41%{transform:translateX(-105%)}}
+@media(max-width:420px){.train-panel{padding:12px}.train-choices{gap:8px}.train-landscape{height:154px}.train-wagon{height:68px}}
+@media(max-height:450px) and (orientation:landscape){.train-landscape{height:130px}.train-scenery{font-size:22px}.train-panel h2{margin:4px 0}.train-choices{margin:8px 0}}
+@media(prefers-reduced-motion:reduce){.word-train.departing{animation:none}}

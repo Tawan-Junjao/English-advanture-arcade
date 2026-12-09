@@ -412,6 +412,81 @@ function collectPlaygroundFlower(owner,flower){
   showRewardToast(flowerCount(p.config.stage)===3?p.config.flower+' สวนด่านนี้บานแล้ว!':p.config.flower+' ได้ดอกไม้ '+flowerCount(p.config.stage)+' / 3');
 }
 
+// Round 15: a short, optional garden game. All trip state is memory-only.
+let trainSession=null,trainTrip=0;
+function trainWords(trip){
+  const start=((state.adventure.run-1)%WORDS.length+trip*3)%WORDS.length;
+  return [0,1,2].map(i=>WORDS[(start+i)%WORDS.length]);
+}
+function trainOptions(word,index,trip){
+  const at=WORDS.indexOf(word),count=index===0?2:3;
+  const choices=[word,...[4,7].slice(0,count-1).map(offset=>WORDS[(at+offset)%WORDS.length])];
+  const shift=(trip+index)%count;return choices.slice(shift).concat(choices.slice(0,shift));
+}
+function trainCanAct(s=trainSession){return !!s&&s===trainSession&&currentScreen==='trainScreen'&&!s.paused&&!document.hidden;}
+function closeTrain(){
+  trainSession=null;
+  $('#wordTrain').classList.remove('departing');
+}
+function startTrain(){
+  if(document.hidden||!(currentScreen==='menuScreen'||currentScreen==='trainScreen'&&trainSession?.phase==='done'))return;
+  show('trainScreen');
+  const trip=trainTrip++;trainSession={trip,words:trainWords(trip),index:0,answers:[],phase:'question',paused:false,tried:new Set()};
+  $('#trainFeedback').textContent='';
+  renderTrain();speak(trainSession.words[0].word);
+}
+function renderTrain(){
+  const s=trainSession;if(!s)return;
+  const question=s.phase==='question',word=s.words[s.index];
+  $('#trainProgress').textContent=s.phase==='done'?'เที่ยวสวนสำเร็จแล้ว!':'ตู้ที่ '+(s.index+1)+' / 3';
+  $('#trainPassengers').textContent='เพื่อนร่วมทาง '+(FRIENDS.filter(f=>friendProgress(f.stage)===2).map(f=>f.pic).join(' ')||'🌟');
+  $('#trainCargo').innerHTML=[0,1,2].map(i=>'<span class="train-wagon '+(s.answers[i]?'loaded':'')+'"><span>'+ (s.answers[i]?.pic||'?')+'</span><small>'+(s.answers[i]?.word.toUpperCase()||'ตู้ '+(i+1))+'</small></span>').join('');
+  $('#trainInstruction').textContent=s.paused?'พักรถไฟไว้แล้ว แตะเล่นต่อเมื่อพร้อม':question?'ฟังคำ แล้วแตะภาพให้ขึ้นรถไฟ':s.phase==='correct'?'ถูกแล้ว! '+word.word.toUpperCase()+' '+word.pic:s.phase==='ready'?'ครบ 3 ตู้แล้ว พร้อมออกเที่ยวสวน!':'พาเพื่อนเที่ยวแล้ว เก่งมาก! เล่นอีกชุดหรือพักก่อนได้';
+  $('#trainHear').hidden=!question||s.paused;$('#trainHint').hidden=!question||s.paused;
+  $('#trainResume').hidden=!s.paused;
+  $('#trainNext').hidden=s.paused||!['correct','ready'].includes(s.phase);
+  $('#trainNext').textContent=s.phase==='ready'?'🚂 ออกเที่ยวสวน':s.index===2?'🎟️ เตรียมออกเดินทาง':'🔊 เติมตู้ถัดไป';
+  $('#trainAgain').hidden=s.phase!=='done';
+  $('#trainChoices').hidden=!question||s.paused;
+  if(question){
+    const index=s.index;s.options=trainOptions(word,index,s.trip);
+    $('#trainChoices').innerHTML=s.options.map((w,i)=>'<button class="train-choice '+(s.tried.has(i)?'tried':'')+'" aria-label="ภาพ '+w.pic+'" '+(s.tried.has(i)?'disabled':'')+'>'+w.pic+'</button>').join('');
+    $$('#trainChoices button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();answerTrain(i,s,index)},{passive:false}));
+  }else $('#trainChoices').innerHTML='';
+}
+function answerTrain(index,s=trainSession,question=s?.index){
+  if(!trainCanAct(s)||s.phase!=='question'||question!==s.index||!Number.isInteger(index)||!s.options[index]||s.tried.has(index))return;
+  const word=s.words[s.index];
+  if(s.options[index]!==word){s.tried.add(index);renderTrain();$('#trainFeedback').textContent='ลองฟังอีกครั้งได้นะ 💛';speak(word.word);return;}
+  s.answers.push(word);s.phase='correct';stopSpeech();$('#trainFeedback').textContent='ขึ้นรถไฟได้แล้ว!';renderTrain();
+}
+function hearTrain(){const s=trainSession;if(trainCanAct(s)&&s.phase==='question')speak(s.words[s.index].word);}
+function hintTrain(){
+  const s=trainSession;if(!trainCanAct(s)||s.phase!=='question')return;
+  $$('#trainChoices button').forEach((b,i)=>b.classList.toggle('hinted',s.options[i]===s.words[s.index]));
+  $('#trainFeedback').textContent='มองหาภาพขอบสีทอง แล้วลองแตะดูนะ';speak(s.words[s.index].word);
+}
+function nextTrain(){
+  const s=trainSession;if(!trainCanAct(s))return;
+  if(s.phase==='correct'){
+    if(s.index===2){s.phase='ready';stopSpeech();}
+    else{s.index++;s.tried=new Set();s.phase='question';}
+    $('#trainFeedback').textContent='';renderTrain();if(s.phase==='question')speak(s.words[s.index].word);
+  }else if(s.phase==='ready'){
+    s.phase='done';stopSpeech();renderTrain();$('#wordTrain').classList.add('departing');
+  }
+}
+function pauseTrain(){
+  const s=trainSession;if(!s)return;
+  $('#wordTrain').classList.remove('departing');
+  if(s.phase!=='done'){s.paused=true;renderTrain();}
+}
+function resumeTrain(){
+  const s=trainSession;if(!s||!s.paused||document.hidden||currentScreen!=='trainScreen')return;
+  s.paused=false;renderTrain();if(s.phase==='question')speak(s.words[s.index].word);
+}
+
+
 function showSaveStatus(result){
   const messages={
     "read-failed":"อ่านข้อมูลที่บันทึกไว้ไม่ได้ ตอนนี้เล่นได้แต่ยังบันทึกไม่ได้ โปรดเปิดเกมใหม่เมื่อพื้นที่จัดเก็บพร้อม",
@@ -461,6 +536,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  closeTrain();
   closeFriendGuide(false);[scene,stage2Scene].forEach(stopFriendHunt);
   closeDiscovery(false);
   releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
@@ -1140,6 +1216,7 @@ $$("[data-character]").forEach(b=>b.onclick=()=>{
   }else{state.character=b.dataset.character;save();}
   continueAdventure();
 });
+for(const [id,action] of [['trainStart',startTrain],['trainHear',hearTrain],['trainHint',hintTrain],['trainNext',nextTrain],['trainResume',resumeTrain],['trainAgain',startTrain],['trainHome',()=>show('menuScreen')]])$('#'+id).addEventListener('pointerdown',e=>{e.preventDefault();action()},{passive:false});
 $("#monsterBtn").onclick=startMonsterEscape;$("#bookBtn").onclick=()=>{renderBook();show("bookScreen")};$("#parentsBtn").onclick=()=>show("parentsScreen");$("#settingsBtn").onclick=()=>show("settingsScreen");
 $("#homeBtn").onclick=()=>{if(game){game.destroy(true);game=null}show("menuScreen")};$$(".back").forEach(b=>b.onclick=()=>show("menuScreen"));
 bindHoldButton($("#left"),()=>{if(scene)scene.keys.left=true},()=>{if(scene)scene.keys.left=false});
@@ -1166,6 +1243,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  pauseTrain();
   [scene,stage2Scene].forEach(pausePlayground);
   [scene,stage2Scene].forEach(stopFriendHunt);
   releaseControls();[scene,stage2Scene].forEach(clearJumpRequest);clearPlayFeedback();
