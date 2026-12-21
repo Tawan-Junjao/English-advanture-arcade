@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r15">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r16">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -22,11 +22,54 @@
     <p>ผจญภัย • เก็บคำศัพท์ • สร้างโลกของเรา</p>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <button id="playBtn" class="primary">▶ เลือกตัวละครแล้วไปเล่น</button>
-    <button id="continueBtn">↻ เล่นต่อจากเดิม</button><section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
+    <button id="continueBtn">↻ เล่นต่อจากเดิม</button>
+    <button id="wingsStart"><span id="wingsMark" aria-hidden="true"></span><span>สวนผีเสื้อจับคู่<small>แตะรูปคู่กัน เติมสีให้ปีก</small></span></button>
+    <section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
+  </div>
+</section>
+
+<section id="wingsScreen" class="screen" aria-labelledby="wingsTitle">
+  <div class="wing-panel">
+    <header class="wing-head">
+      <button id="wingsHome" aria-label="กลับสวนเพื่อน">‹ กลับ</button>
+      <h2 id="wingsTitle">สวนผีเสื้อจับคู่</h2>
+      <span id="wingsCount" aria-live="polite"></span>
+    </header>
+    <div class="wing-meadow" id="wingsMeadow">
+      <svg class="wing-hills" viewBox="0 0 620 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wing-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90dafa"/><stop offset="1" stop-color="#e6fbef"/></linearGradient>
+          
+          
+        </defs>
+        <rect width="620" height="210" fill="url(#wing-sky)"/>
+        <circle cx="537" cy="46" r="33" fill="#fff1ad"/><circle cx="537" cy="46" r="26" fill="#ffda72"/>
+        <g transform="translate(22 21)"><g fill="#fff" opacity=".88"><path d="M3 30Q-5 10 18 13Q26-10 46 8Q72 0 72 22Q95 23 87 34Q40 39 3 30Z"/></g></g><g transform="translate(465 53) scale(.84)"><g fill="#fff" opacity=".88"><path d="M3 30Q-5 10 18 13Q26-10 46 8Q72 0 72 22Q95 23 87 34Q40 39 3 30Z"/></g></g>
+        <path d="M0 141Q120 56 304 156Q456 68 620 130V210H0" fill="#89d9b2"/>
+        <path d="M0 155Q162 111 335 169Q480 112 620 153V210H0" fill="#cde989"/>
+        <path d="M0 185Q140 138 330 187T620 161V210H0" fill="#8ed57d"/>
+        <g color="#fff"><g transform="translate(29 160)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g><g transform="translate(103 182) scale(.75)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g><g transform="translate(573 170)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g></g>
+        <g color="#ff9cb2"><g transform="translate(70 179) scale(1.25)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g><g transform="translate(594 148) scale(.75)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g><g transform="translate(512 181) scale(.7)"><g><path d="M0 2v24M0 17q-14-11-15-4 3 8 15 8m0-6q11-14 16-9 0 8-16 13" stroke="#418d70" stroke-width="3" fill="#6dc890" stroke-linejoin="round"/><path d="M-5-7Q0-23 6-7Q24-8 9 5Q16 20 0 11Q-16 20-9 5Q-24-8-5-7" fill="currentColor"/><circle r="5" fill="#ffbf44"/></g></g></g>
+      </svg>
+      <div id="wingsFlyer" aria-hidden="true"></div>
+      <div id="wingsFlowers" hidden></div>
+    </div>
+    <div class="wing-play">
+      <p id="wingsPrompt" role="status"></p>
+      <div id="wingsCards"></div>
+      <div class="wing-actions">
+        <button id="wingsMode">ซ่อนภาพ</button>
+        <button id="wingsHint">ช่วยใบ้</button>
+        <button id="wingsPause" hidden>▶ เล่นต่อ</button>
+        <button id="wingsRelease" hidden>พาผีเสื้อไปหาดอกไม้</button>
+        <button id="wingsAgain" hidden>เล่นอีก 2 คู่</button>
+        <button id="wingsMore" hidden>ลอง 3 คู่</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -140,11 +183,11 @@
 </div>
 </main>
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r15"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r15"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r15"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r15"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r15"></script>
-<script type="application/json" data-src="main.js?v=1153-r15"></script>
-<script src="boot-loader.js?v=1153-r15"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r16"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r16"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r16"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r16"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r16"></script>
+<script type="application/json" data-src="main.js?v=1153-r16"></script>
+<script src="boot-loader.js?v=1153-r16"></script>
 </body></html>

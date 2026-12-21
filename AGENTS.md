@@ -1,5 +1,39 @@
 # AGENTS — English Adventure Arcade
 
+## อนุมัติเผยแพร่รอบ 16 · 22 ธันวาคม 2026
+
+เจ้าของอนุมัติ push และ deploy สวนผีเสื้อจับคู่รอบ 16 แล้ว ข้อความที่ระบุว่ายังไม่เผยแพร่ในบันทึกชุดตรวจด้านล่างเป็นประวัติก่อนอนุมัติ ใช้เกมตรงกับชุดที่ตรวจ รุ่น 1153-r16-2cd909a0a28ce190 เก็บรอบ 15 ที่สาขา archive/arcade-before-round16-20261222 คง URL เดิมและเซฟ englishAdventureV11 แบบ schemaVersion 1
+
+[เปิดเกมที่ลิงก์เดิม](https://tawan-junjao.github.io/English-advanture-arcade/) · [รายละเอียดรุ่นและการย้อนกลับ](DEPLOYMENT_ROUND16.md) · [ผลทดสอบในเครื่อง](ROUND16_REPORT.md)
+
+ยังไม่ได้ทดสอบบน Safari ใน iPhone หรือ iPad จริง ผลทดสอบในเครื่องแยกจากผลตรวจหลังเผยแพร่
+
+---
+
+## รอบที่ 16 · สวนผีเสื้อจับคู่ · 22 ธันวาคม 2026
+
+เป็นชุดให้เจ้าของตรวจในเครื่องเท่านั้น **ยังไม่ push หรือ deploy** คำอนุมัติรอบ 15 ใช้กับรอบ 15 เท่านั้น ฐานของงานนี้คือ main รอบ 15 ที่ 2ba3a4d598685cd7a3d367937ccce97a688097c5 เก็บรุ่นเดิมและ ZIP เก่าทั้งหมด ห้ามแก้ V8 หรือผสมโค้ดข้ามสาย
+
+- เพิ่มกิจกรรมเสริมจากเมนูใต้ปุ่มเล่นต่อ เริ่ม 2 คู่แบบเปิดภาพ เลือกซ่อนภาพ ขอใบ้ ฟังซ้ำ และเปลี่ยนเป็น 3 คู่ได้หลังเติมสีปีกครบ กดไปหาดอกไม้และเลือกชุดใหม่เอง ไม่มีเวลาเร่ง หักคะแนน หรือบังคับเล่นเพื่อผ่านด่าน
+- ใช้ WORDS เดิม 10 คำ ภาพ SVG ภายในเกม และเสียงคำเต็ม LJSpeech ช้าชุดเดิมผ่าน speak() คำเขียนปรากฏเฉพาะคู่ที่ถูกแล้ว เสียงหลักยังเป็น MP3 ทั้งออนไลน์และออฟไลน์ คงระบบสำรองเดิม
+- wingSession กับ wingCursor อยู่ในหน่วยความจำ ออกจากหน้าจบกระดาน โหลดใหม่เริ่มลำดับคำใหม่ ห้ามนับเป็น Accuracy, Mastery หรือสถิติทบทวน ห้ามเขียนรางวัล เหรียญ ดาว ปลดล็อก หรือความคืบหน้าด่าน คง englishAdventureV11, schemaVersion 1 และ save-store.js เดิม ห้ามล้างเซฟหรือแคชและห้ามบังคับ activate worker
+- รับ pointerdown เฉพาะตัวชี้หลัก ป้องกันปุ่มเก่าข้ามรอบด้วย session และ turn เมื่อ blur, pagehide หรือซ่อนหน้าต้องหยุดเสียง พัก และรอแตะเล่นต่อ รองรับ prefers-reduced-motion
+- BUILD 1153-r16 รุ่นแคช 1153-r16-2cd909a0a28ce190 รวม 64 ไฟล์ เมื่อแก้ runtime ให้รัน node tools/build-offline.cjs ใหม่ ห้ามแก้เฉพาะไฟล์ที่สร้างอัตโนมัติ
+- ทดสอบ Node รวม tests/butterfly-garden.test.cjs และทดสอบเบราว์เซอร์ด้วย tests/serve-round16.cjs ที่ 127.0.0.1:8783 เท่านั้น ห้ามรันชุดจำลองเซฟบนเว็บจริง ดูผลและข้อจำกัดใน ROUND16_REPORT.md ยังไม่มีผลทดสอบจาก Safari บนเครื่องจริงหรือเด็กเล่นจริง
+
+---
+
+## สถานะ production รอบ 15 — เผยแพร่สำเร็จ 10 ธันวาคม 2026
+
+- ZIPเผยแพร่ English-Adventure-Arcade-Round15-Published.zip ขนาด8,369,419bytes SHA-256 1b9154917a7075f50060e55358c04c5601880b5969099c53f71670d5aba47cda; ตรวจ203/203entriesตรงsnapshot. ผล outputs/ROUND15_PUBLISHED_PACKAGE_VERIFICATION.json. ห้ามเขียนทับชุดนี้หรือZIPreviewเดิม.
+- เจ้าของอนุมัติ push/deploy รอบ15แล้ว. PR#7 main 2ba3a4d598685cd7a3d367937ccce97a688097c5; Pages run48430880484 success. BUILD1153-r15/release1153-r15-ad2443a2d4b859da/runtime64ไฟล์. ข้อความยังไม่เผยแพร่รอบ15ด้านล่างเป็นประวัติที่ถูกแทนแล้ว.
+- Sourceตรงmain177/177; Nodeจากgit archive401/401; liveHTTP/MIME/hash66/66รวมMP3ช้า41ไฟล์และPNG13. RuntimeตรงZIPreviewรอบ15เดิม; ชุดเผยแพร่ต่างเฉพาะเอกสารอนุมัติ9ไฟล์และDEPLOYMENT_ROUND15.mdใหม่. ห้ามเขียนทับZIP/snapshotเก่า.
+- Edgeโปรไฟล์เดิมอัปเกรดR14→R15หลังปิดแท็บเกมแล้วเปิดURLเดิม ไม่ล้างcache/storageหรือforceactivate. รถไฟCAT/DOG/FISHครบ3คำผ่านใบ้/ถัดไป/ออกเที่ยว, ContinueStage1แสดงhero/ฉาก/เมฆ/ดอกไม้, Settingsเกม64/เสียง41. Dashboardก่อนอัปเกรดและหลังรถไฟ/Continue/reloadตรงกัน. โปรไฟล์นี้สถิติเริ่มต้น0 ไม่อ่านrawเซฟจริงและไม่อ้างแทนเซฟที่มีความคืบหน้าทุกเครื่อง.
+- กดAPPLEและA–Zผ่านUIแล้วออกจากSettings; ไม่พบconsoleerror/warning แต่ไม่ได้ฟังครบทุกเสียงหรือยืนยันA–Zจบครบ26ตัวบนเว็บจริง. ออฟไลน์productionตรวจไฟล์+UIพร้อม ไม่ได้ตัดnetworkหรืออ่านCacheStorageโดยตรง.
+- คงorigin/path/keyenglishAdventureV11/schemaVersion1/save-store.jsเดิม; ไม่migration/reset/cacheclear/forceactivate. รถไฟmemory-onlyไม่เขียนsave/ledger/mastery/review/coins/stars/unlocked. ไม่แตะV8.
+- เก็บarchive/arcade-before-round15-20261210=c5b3ccbf5377a1bf605bab011f0a7ecd24be481a และrelease/arcade-round15=0ef666074610720dcaf06c16cbbbe288c1c2372d; ZIPรุ่นเก่าครบ. ซอร์สตรงmainอยู่work/arcade-r15-publishและoutputs/round15-published/arcade. รายงานoutputs/ROUND15_POST_DEPLOY_REPORT.md.
+- ยังไม่ทดสอบSafari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestart reducedmotionOS เว็บproductionขณะตัดnetwork อัปเกรดเซฟจริงทุกเครื่อง rollback หรือเด็กเล่นจริง. ผลfixed-step/synthetic/cachedecode/coldofflineเป็นlocalhostเท่านั้น.
+
 ## อนุมัติเผยแพร่รอบ 15 — 10 ธันวาคม 2026
 
 เจ้าของอนุมัติ push/deploy รอบ15 พร้อมเก็บเวอร์ชันเดิมและรักษาเซฟผู้เล่น. คำอนุมัตินี้แทนข้อความยังไม่เผยแพร่รอบ15ในประวัติด้านล่าง. ใช้ runtime ตรง ZIP รอบ15 SHA-256 d0edfb54b354f39ae0dcca4c80ef498dfe50412429d28219b7ca4afefddee352; BUILD1153-r15/release1153-r15-ad2443a2d4b859da/runtime64ไฟล์. ไม่แก้ runtime เพิ่มเติมในการเตรียมเผยแพร่.
@@ -9,6 +43,8 @@
 ผลlocalhost401/401 รถไฟ/Continue4fixture ปุ่มเดินกระโดด/เมฆ4ด่าน hash64/เสียง41 และcoldofflineผ่าน ต้องแยกจากผลเว็บจริงหลังเผยแพร่. Safari/iPhone/iPadจริง นิ้วจริง toolbar AirplaneMode app/OSrestartและเด็กเล่นจริงยังไม่ได้ทดสอบ. ดูรายงานหลังเผยแพร่แยก.
 
 ## รอบที่ 15 — รถไฟคำศัพท์ในสวน (9 ธันวาคม 2026)
+
+ชุดตรวจพร้อมส่ง: outputs/English-Adventure-Arcade-Round15-Review.zip ขนาด8,319,246bytes SHA-256 d0edfb54b354f39ae0dcca4c80ef498dfe50412429d28219b7ca4afefddee352; ตรวจ192/192entriesตรงsnapshot outputs/round15 (source176ไฟล์). รายงาน outputs/ROUND15_REPORT.md และ ROUND15_PACKAGE_VERIFICATION.json. ห้ามเขียนทับ snapshot/ZIP นี้. Remote mainก่อนส่งยังc5b3ccbf5377a1bf605bab011f0a7ecd24be481a; ไม่มีpush/deploy. Server8782หยุดแล้ว.
 
 เจ้าของอนุมัติพัฒนารอบ15 ทดสอบส่งZIP **ยังไม่push/deploy**. ฐานproduction14 main c5b3ccbf5377a1bf605bab011f0a7ecd24be481a ตรวจremoteก่อนเริ่ม; คำอนุมัติเผยแพร่รอบ14ไม่ครอบคลุมรอบ15. งานอยู่work/arcade-r15 เก็บsnapshot/ZIPเก่าครบ ไม่แตะV8.
 
