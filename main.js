@@ -412,6 +412,180 @@ function collectPlaygroundFlower(owner,flower){
   showRewardToast(flowerCount(p.config.stage)===3?p.config.flower+' สวนด่านนี้บานแล้ว!':p.config.flower+' ได้ดอกไม้ '+flowerCount(p.config.stage)+' / 3');
 }
 
+// Original inline illustrations. No network fonts, extra images or save data.
+function wingButterfly(filled,total){
+  const upper=filled>0, lower=filled===total, spots=filled>=2;
+  const side=flip=>'<g transform="translate(100 0) scale('+flip+' 1)">'+
+    '<path d="M-5 78C-21 12-86 1-89 38C-94 75-64 94-28 91Z" fill="'+(upper?'#ff89a9':'#fff9e9')+'"/>'+
+    '<path d="M-5 84C-25 69-81 84-68 115C-55 153-12 124-5 84Z" fill="'+(lower?'#a896f8':'#ebf3ff')+'"/>'+
+    '<path d="M-20 74C-53 71-76 50-68 38Q-48 26-20 74Z" stroke="none" fill="'+(upper?'#ffda73':'#b9d6ed')+'"/>'+
+    '<path d="M-19 93Q-53 87-51 110Q-40 125-19 93Z" stroke="none" fill="'+(spots?'#68ebd5':'#bad4ea')+'"/>'+
+    '<g fill="white" stroke="none"><circle cx="-68" cy="68" r="6"/><circle cx="-56" cy="76" r="4"/><circle cx="-31" cy="119" r="4"/></g></g>';
+  return '<svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#443761" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+
+    side(1)+side(-1)+'<path d="M95 55Q99 36 81 26M105 55Q101 36 119 26" fill="none"/>'+
+    '<g fill="#ffbf52"><circle cx="80" cy="25" r="5"/><circle cx="120" cy="25" r="5"/><ellipse cx="100" cy="96" rx="13" ry="30"/></g>'+
+    '<path d="M88 99Q100 106 112 99M91 112Q100 117 109 112" fill="none" stroke="#b46550" stroke-width="3"/>'+
+    '<circle cx="100" cy="67" r="24" fill="#fff2ca"/><g fill="#443761" stroke="none"><ellipse cx="91" cy="64" rx="3" ry="4.5"/><ellipse cx="109" cy="64" rx="3" ry="4.5"/></g>'+
+    '<g fill="#ff9b9c" stroke="none"><ellipse cx="85" cy="72" rx="5" ry="3"/><ellipse cx="115" cy="72" rx="5" ry="3"/></g><path d="M95 72q5 8 10 0" fill="none" stroke-width="2.8"/></g></svg>';
+}
+function wingPicture(w){
+  const faces='<g fill="#353258" stroke="none"><ellipse cx="33" cy="51" rx="3.4" ry="4.6"/><ellipse cx="63" cy="51" rx="3.4" ry="4.6"/></g><path d="M43 59Q48 65 53 59" fill="none" stroke-width="2.8"/>';
+  const art={
+    cat:'<path d="M15 47L13 15Q17 9 34 24Q48 20 62 24Q79 9 83 15L81 47C89 93 7 93 15 47Z" fill="#ffb657"/><path d="M22 33L21 24L30 31M74 33L75 24L66 31" stroke="#ff8284" fill="#ff8284"/><path d="M42 24l1 8m9-9v8M5 56l17 2m-15 9l15-4m69-7l-17 2m15 9l-15-4" fill="none"/>'+faces,
+    dog:'<path d="M25 28Q50 7 71 28L78 58Q73 83 48 82Q21 82 18 58Z" fill="#ffda94"/><path d="M31 23Q13 14 5 45T22 63ZM65 23Q83 14 91 45T74 63Z" fill="#ba734b"/>'+faces+'<ellipse cx="48" cy="56" rx="5" ry="3" fill="#403351"/>',
+    fish:'<path d="M64 45Q93 12 88 41Q84 49 88 60Q93 83 64 57" fill="#ffbe56"/><path d="M33 33Q35 11 57 20L62 36M36 68Q43 86 63 72L61 60" fill="#52cfae"/><path d="M8 50Q27 9 69 42Q81 51 69 59Q27 89 8 50Z" fill="#55c5fb"/><path d="M51 32Q70 49 51 68" fill="none" stroke="#fff5bd" stroke-width="7"/><circle cx="28" cy="46" r="3.4" fill="#403351"/><path d="M20 55q5 6 10 0" fill="none"/>',
+    apple:'<path d="M47 37L42 14M48 27Q49 6 73 9Q71 27 48 27" fill="#70c676"/><path d="M48 32C6 7 1 72 32 83Q41 86 48 81C86 101 105 8 48 32Z" fill="#ff6969"/><path d="M24 44q1-6 8-7" stroke="white" fill="none" stroke-width="5"/>'+faces,
+    bee:'<path d="M47 39C-10 27 31-13 47 39C65-13 105 27 47 39Z" fill="#c2edff"/><path d="M73 48L91 52L75 60" fill="#403351"/><ellipse cx="47" cy="54" rx="34" ry="24" fill="#ffd55c"/><path d="M51 32q14 21 0 44M66 37q10 16 0 34" fill="none" stroke-width="7"/><circle cx="29" cy="48" r="3" fill="#403351"/><path d="M24 58q6 7 12 0" fill="none"/>',
+    car:'<path d="M11 46L23 42L34 24Q39 19 62 24L74 43Q88 45 89 58V68H7V54Z" fill="#ff7366"/><path d="M32 42L40 29H57L66 42Z" fill="#bdeafa"/><path d="M48 30V42" fill="none"/><g fill="#474375"><circle cx="25" cy="68" r="11"/><circle cx="70" cy="68" r="11"/></g><g fill="#d4f1ff" stroke="none"><circle cx="25" cy="68" r="5"/><circle cx="70" cy="68" r="5"/></g><circle cx="80" cy="54" r="4" stroke="none" fill="#fff7a0"/>',
+    egg:'<path d="M19 55C19 31 35 10 48 10S77 31 77 55C77 91 19 91 19 55Z" fill="#fff3d3"/><path d="M29 38q3-9 10-11" fill="none" stroke="white" stroke-width="6"/>'+faces,
+    hat:'<ellipse cx="48" cy="67" rx="41" ry="11" fill="#6657bf"/><path d="M24 64L19 24Q46 14 77 24L72 64Q48 72 24 64Z" fill="#9383e5"/><path d="M23 48Q48 54 73 48L72 63Q48 70 24 63Z" fill="#ffac76"/><path d="M37 28l1 11" stroke="#c6bdff" stroke-width="6"/>',
+    lion:'<path d="M25 18Q34 2 48 13Q62 2 71 18Q89 17 86 38Q100 50 86 64Q88 81 67 80Q58 94 48 83Q37 94 28 80Q8 81 10 64Q-4 50 10 38Q7 17 25 18Z" fill="#ed8951"/><path d="M24 39C12 23 31 19 36 29Q48 24 60 29C65 19 84 23 72 39C89 87 7 87 24 39Z" fill="#ffda72"/>'+faces+'<path d="M44 55h8l-4 4Z" fill="#403351"/>',
+    milk:'<path d="M25 25L34 12H62L71 25V84H25Z" fill="#fffef5"/><path d="M34 12V7H62V12M25 25H71M57 25V84" fill="#98dcf9"/><path d="M26 37Q40 31 57 37L70 34V68L57 72Q41 65 26 72Z" stroke="none" fill="#6cccf6"/><path d="M41 41Q26 58 41 61Q56 58 41 41Z" fill="#fff" stroke="none"/>'
+  };
+  return '<svg viewBox="0 0 96 96" aria-hidden="true"><g stroke="#41375a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+art[w.word]+'</g></svg>';
+}
+
+// Round 16. A board and its garden visit last until the child leaves this screen.
+let wingSession=null, wingCursor=0;
+function wingTap(button,fn){
+  button.addEventListener('pointerdown',event=>{
+    if(event.button>0||event.isPrimary===false)return;
+    event.preventDefault();fn();
+  },{passive:false});
+  // Keyboard and assistive technology may deliver only a click.
+  button.addEventListener('click',event=>{if(event.detail===0&&!event.pointerType)fn();});
+  button.addEventListener('contextmenu',preventIOSMenu,{passive:false});
+}
+function canPlayWings(s){
+  return !!s&&s===wingSession&&currentScreen==='wingsScreen'&&!s.paused&&!document.hidden;
+}
+function closeWings(){
+  if(!wingSession)return;
+  wingSession=null;
+  for(const id of ['wingsCards','wingsFlowers','wingsFlyer'])$('#'+id).innerHTML='';
+  $('#wingsMeadow').classList.remove('visiting','resting');
+}
+function startWings(count=2){
+  if(document.hidden||![2,3].includes(count))return;
+  if(currentScreen!=='menuScreen'&&!(canPlayWings(wingSession)&&wingSession.phase==='garden'))return;
+  const covered=wingSession?.covered||false;
+  show('wingsScreen');
+  const words=Array.from({length:count},(_,i)=>WORDS[(wingCursor+i)%WORDS.length]);
+  wingCursor=(wingCursor+count)%WORDS.length;
+  const cards=words.concat(words);
+  for(let i=cards.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+  }
+  wingSession={words,cards,matched:[],phase:'match',covered,first:null,miss:null,hint:null,paused:false,turn:0,landing:null};
+  renderWings();
+  window.scrollTo?.(0,0);
+}
+function pickWing(s,turn,i){
+  if(!canPlayWings(s)||s.turn!==turn||s.phase!=='match'||!Number.isInteger(i)||!s.cards[i])return;
+  const w=s.cards[i];
+  if(s.matched.includes(w)){speak(w.word);return;}
+  if(i===s.first||i===s.miss){speak(w.word);return;}
+  s.miss=null;
+  if(s.first!==null||s.hint!==w)s.hint=null;
+  if(s.first===null)s.first=i;
+  else if(s.cards[s.first]===w){
+    s.matched.push(w);s.first=null;
+    if(s.matched.length===s.words.length)s.phase='ready';
+  }else s.miss=i;
+  renderWings();speak(w.word);
+}
+function hintWing(){
+  const s=wingSession;if(!canPlayWings(s)||s.phase!=='match')return;
+  const i=s.first??s.cards.findIndex(w=>!s.matched.includes(w));
+  s.hint=s.cards[i];s.miss=null;renderWings();speak(s.hint.word);
+}
+function coverWings(){
+  const s=wingSession;if(!canPlayWings(s)||s.phase!=='match')return;
+  s.covered=!s.covered;s.miss=null;s.hint=null;
+  renderWings();
+}
+function releaseWings(){
+  const s=wingSession;if(!canPlayWings(s)||s.phase!=='ready')return;
+  s.phase='garden';stopSpeech();renderWings();
+}
+function flyToWing(s,turn,i){
+  if(!canPlayWings(s)||s.turn!==turn||s.phase!=='garden'||!Number.isInteger(i)||!s.matched[i])return;
+  s.landing=i;
+  $('#wingsFlyer').style.left=(100*(i+.5)/s.words.length)+'%';
+  $$('#wingsFlowers button').forEach((b,n)=>b.classList.toggle('visited',i===n));
+  $('#wingsPrompt').textContent=s.matched[i].word.toUpperCase()+'  •  แตะดอกไม้เพื่อฟังอีกครั้ง';
+  speak(s.matched[i].word);
+}
+function pauseWings(){
+  const s=wingSession;if(!s||s.paused)return;
+  s.paused=true;renderWings();
+}
+function resumeWings(){
+  const s=wingSession;
+  if(!s?.paused||document.hidden||currentScreen!=='wingsScreen')return;
+  s.paused=false;renderWings();
+}
+function renderWings(){
+  const s=wingSession;if(!s)return;
+  const turn=++s.turn,total=s.words.length,n=s.matched.length;
+  const playing=s.phase==='match',visit=s.phase==='garden',board=$('#wingsCards'),flowers=$('#wingsFlowers');
+  const flyer=$('#wingsFlyer'),meadow=$('#wingsMeadow');
+  meadow.classList.toggle('visiting',visit);
+  meadow.classList.toggle('resting',s.paused);
+  flyer.style.left=s.landing===null?'50%':(100*(s.landing+.5)/total)+'%';
+  if(flyer.dataset.wingStep!==total+'-'+n||!flyer.innerHTML){
+    flyer.dataset.wingStep=total+'-'+n;flyer.innerHTML=wingButterfly(n,total);
+  }
+  $('#wingsCount').textContent=n+' / '+total+' คู่';
+  $('#wingsPrompt').textContent=s.paused?'พักไว้แล้ว พร้อมเมื่อไหร่แตะเล่นต่อ':
+    visit?'แตะดอกไม้ พาผีเสื้อบินไปฟังคำ':
+    !playing?'ปีกสีสวยครบแล้ว! ไปเที่ยวกัน':
+    s.hint?'แตะภาพที่มีดาวสีทอง':
+    s.miss!==null?'ลองหาคู่ของภาพกรอบฟ้าอีกทีนะ':
+    s.first!==null?'หาภาพอีกใบที่เหมือนกัน':
+    n?'เก่งมาก! หาคู่ต่อไปกัน':'แตะภาพเหมือนกัน 2 ใบ';
+  $('#wingsMode').hidden=$('#wingsHint').hidden=s.paused||!playing;
+  $('#wingsMode').textContent=s.covered?'☀ เปิดภาพ':'☾ ซ่อนภาพ';
+  $('#wingsRelease').hidden=s.paused||s.phase!=='ready';
+  $('#wingsPause').hidden=!s.paused;
+  $('#wingsAgain').hidden=$('#wingsMore').hidden=s.paused||!visit;
+  $('#wingsAgain').textContent=total===2?'เล่นอีก 2 คู่':'กลับไป 2 คู่';
+  $('#wingsMore').textContent=total===2?'ลอง 3 คู่':'เล่นอีก 3 คู่';
+  board.hidden=s.paused||visit;flowers.hidden=s.paused||!visit;
+  board.classList.toggle('six',total===3);
+  board.innerHTML='';flowers.innerHTML='';
+  if(s.paused)return;
+  if(visit){
+    flowers.innerHTML=s.matched.map((w,i)=>'<button class="wing-flower '+(s.landing===i?'visited':'')+'" aria-label="ฟัง '+w.word.toUpperCase()+'">'+wingPicture(w)+'<b>'+w.word.toUpperCase()+'</b></button>').join('');
+    $$('#wingsFlowers button').forEach((b,i)=>wingTap(b,()=>flyToWing(s,turn,i)));
+    return;
+  }
+  board.innerHTML=s.cards.map((w,i)=>{
+    const done=s.matched.includes(w),selected=s.first===i,miss=s.miss===i,hint=s.hint===w;
+    const visible=!s.covered||done||selected||miss||hint;
+    const label='ใบที่ '+(i+1)+(visible?' '+w.pic:' ยังไม่เปิด')+(done?' จับคู่แล้ว '+w.word.toUpperCase():selected?' เลือกแล้ว':'')+(hint?' ดาวสีทอง':'');
+    const classes=['wing-card',done?'paired':'',selected?'chosen':'',miss?'other':'',hint?'glow':'',!visible?'covered':''].join(' ');
+    const badge=done?'✓':hint?'★':selected?'●':'';
+    return '<button class="'+classes+'" aria-label="'+label+'">'+(visible?wingPicture(w):'<i aria-hidden="true">?</i>')+
+      (badge?'<em aria-hidden="true">'+badge+'</em>':'')+(done?'<b>'+w.word.toUpperCase()+'</b>':'')+'</button>';
+  }).join('');
+  $$('#wingsCards button').forEach((b,i)=>wingTap(b,()=>{
+    if(!canPlayWings(s)||s.turn!==turn)return;
+    if(s.phase==='ready')speak(s.cards[i].word);else pickWing(s,turn,i);
+  }));
+}
+function initWings(){
+  $('#wingsMark').innerHTML=wingButterfly(2,2);
+  wingTap($('#wingsStart'),()=>{if(currentScreen==='menuScreen')startWings();});
+  wingTap($('#wingsHome'),()=>{if(currentScreen==='wingsScreen'&&!document.hidden)show('menuScreen');});
+  wingTap($('#wingsHint'),hintWing);wingTap($('#wingsMode'),coverWings);
+  wingTap($('#wingsPause'),resumeWings);wingTap($('#wingsRelease'),releaseWings);
+  for(const [id,count] of [['wingsAgain',2],['wingsMore',3]])wingTap($('#'+id),()=>{
+    if(wingSession?.phase==='garden')startWings(count);
+  });
+}
+
 // Round 15: a short, optional garden game. All trip state is memory-only.
 let trainSession=null,trainTrip=0;
 function trainWords(trip){
@@ -536,6 +710,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  closeWings();
   closeTrain();
   closeFriendGuide(false);[scene,stage2Scene].forEach(stopFriendHunt);
   closeDiscovery(false);
@@ -1243,6 +1418,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  pauseWings();
   pauseTrain();
   [scene,stage2Scene].forEach(pausePlayground);
   [scene,stage2Scene].forEach(stopFriendHunt);
@@ -1262,5 +1438,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
+initWings();
 window.ArcadeGameReady=true;
 })();

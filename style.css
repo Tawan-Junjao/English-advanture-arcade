@@ -410,3 +410,75 @@ body.game-active:not(.monster-active) .controls{position:static;left:auto;bottom
 @media(max-width:420px){.train-panel{padding:12px}.train-choices{gap:8px}.train-landscape{height:154px}.train-wagon{height:68px}}
 @media(max-height:450px) and (orientation:landscape){.train-landscape{height:130px}.train-scenery{font-size:22px}.train-panel h2{margin:4px 0}.train-choices{margin:8px 0}}
 @media(prefers-reduced-motion:reduce){.word-train.departing{animation:none}}
+
+/* Round 16 • garden pairs */
+.menu-card>#wingsStart{display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 12px;border:3px solid white;color:#3b3564;background:linear-gradient(110deg,#dcf7ff,#f2e4ff 75%,#ffe1ed);box-shadow:0 4px #d1bce8;margin:14px 0;font-size:clamp(17px,4vw,22px)}
+#wingsStart small{display:block;font-size:14px;font-weight:650;color:#5b547b}
+#wingsMark{width:64px;line-height:0;flex-shrink:0}
+#wingsMark svg,.wing-card svg,.wing-flower svg,#wingsFlyer svg{display:block;width:100%;height:100%;pointer-events:none}
+#wingsScreen{padding:env(safe-area-inset-top) env(safe-area-inset-right) max(10px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.wing-panel{max-width:660px;margin:0 auto;background:#fffaf0;border-radius:32px;overflow:hidden;box-shadow:0 8px 32px #2e598a22;border:4px solid #fff;color:#34315b;text-align:center}
+.wing-head{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 12px;background:#fff}
+.wing-head h2{margin:0;font-size:clamp(17px,4.4vw,24px);line-height:1.25}
+.wing-head span{background:#e6f9ef;color:#18664f;border-radius:16px;font-size:clamp(13px,3.5vw,17px);font-weight:850;white-space:nowrap;padding:7px 11px}
+.wing-panel button{color:#373459;font-weight:800;cursor:pointer;touch-action:manipulation;min-height:48px;border:0;line-height:1.3;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.wing-panel button:focus-visible,#wingsStart:focus-visible{outline:3px solid #4c40b9;outline-offset:-4px}
+.wing-panel button:active{transform:scale(.96)}
+#wingsHome{border-radius:16px;background:#f0edff;color:#494177;padding:0 14px;font-size:16px}
+.wing-meadow{isolation:isolate;position:relative;height:clamp(120px,24vh,206px);height:clamp(116px,24dvh,206px);overflow:hidden;background:#a8e3f9}
+.wing-hills{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#wingsFlyer{position:absolute;height:92%;top:3%;width:60%;transform:translateX(-50%);filter:drop-shadow(0 4px 2px #33669420)}
+#wingsFlyer svg{animation:wingBloom .65s ease-out 1}
+@keyframes wingBloom{0%{transform:scale(.72)}50%{transform:translateY(-4px) scale(1.06,.96)}75%{transform:scale(.9,1.03)}100%{transform:none}}
+.wing-meadow.visiting{height:clamp(230px,47vh,348px);height:clamp(226px,47dvh,348px)}
+.visiting #wingsFlyer{height:46%;width:32%;transition:left .68s cubic-bezier(.25,.8,.3,1)}
+#wingsFlowers{display:flex;align-items:center;justify-content:space-around;position:absolute;bottom:6%;width:100%;height:43%}
+.wing-panel .wing-flower{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;height:100%;aspect-ratio:1;width:auto;max-width:28%;background:radial-gradient(circle,#fffef2 43%,#ffd4df 44%);border-radius:45% 55% 42% 55%;border:3px solid #fff;box-shadow:0 4px #d888a0,0 6px 0 3px #ffffff92;padding:4px}
+.wing-flower:nth-child(2){background:radial-gradient(circle,#fffef2 43%,#ece0ff 44%);box-shadow:0 4px #af90d2,0 6px 0 3px #ffffff92}
+.wing-flower.visited{outline:4px solid #956119;background:#ffe28a}
+.wing-flower svg{height:67%;min-height:0}
+.wing-flower b,.wing-card b{font-size:clamp(13px,3.6vw,18px);line-height:1.05;letter-spacing:.04em}
+.wing-play{padding:10px 16px 16px}
+#wingsPrompt{display:grid;place-items:center;min-height:2.6em;margin:0 0 6px;font-weight:850;font-size:clamp(16px,4.1vw,21px);line-height:1.3;color:#443760}
+#wingsCards{margin:auto;width:100%;max-width:376px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#wingsCards.six{grid-template-columns:repeat(3,minmax(0,1fr));max-width:528px}
+.wing-panel .wing-card{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px solid #e7ddcd;background:#fff;border-radius:22px;box-shadow:0 4px 0 #dacebc;min-width:0;height:clamp(92px,17vh,142px);height:clamp(90px,17dvh,142px);padding:4px 6px}
+.wing-card svg{min-height:0;height:100%;max-width:116px}
+.wing-card.chosen{border-color:#287abb;background:#d7f2ff;box-shadow:0 4px #287abb}
+.wing-card.other{border-style:dashed;background:#fff1df}
+.wing-card.paired{border-color:#4ca988;background:#e4ffea;box-shadow:0 4px #3a916c;color:#265d4e}
+.wing-card.paired svg{height:75%}
+.wing-card.glow{border-color:#d99400;background:#fff1ad;box-shadow:0 4px #be8108}
+.wing-card em{position:absolute;top:3px;right:5px;font-size:20px;font-weight:1000;font-style:normal;color:#255e98}
+.wing-card.paired em{color:#217d55}
+.wing-card.glow em{color:#a76a00}
+.wing-card.covered{background:radial-gradient(circle,#fff3 2px,transparent 3px) 0 0/22px 22px,#8376d8;border-color:#665cb6;box-shadow:0 4px #594da0}
+.wing-card i{font:bold 48px/1 system-ui;color:white}
+.wing-actions{display:flex;justify-content:center;gap:10px;margin:18px auto 2px;max-width:528px}
+.wing-actions button{background:#e8e4ff;box-shadow:0 3px #c5b9f1;border-radius:17px;padding:8px 10px;flex:1;font-size:clamp(15px,3.9vw,18px);min-width:0}
+.wing-actions #wingsHint,.wing-actions #wingsMore,.wing-actions #wingsRelease{background:#ffdf78;box-shadow:0 3px #e5b250}
+@media(max-width:380px){.wing-panel{border-width:3px;border-radius:23px}.wing-play{padding:6px 8px 11px}.wing-head{padding:4px}.wing-head span{padding:6px}#wingsHome{padding:0 10px}#wingsCards{gap:10px 7px}.wing-panel .wing-card{padding:4px;border-radius:17px}.wing-card em{font-size:15px;right:2px}.wing-actions{margin-top:14px;gap:7px}}
+/* Keep the save notice and the controls on screen together on small devices. */
+@media(max-height:640px){
+  main:has(>#wingsScreen.active){padding-block:0}
+  #wingsScreen{padding-bottom:max(5px,env(safe-area-inset-bottom))}
+  .wing-meadow:not(.visiting){height:clamp(92px,17dvh,110px)}
+  #wingsPrompt{min-height:1.6em;margin-bottom:4px}
+}
+@media(min-width:530px) and (max-height:490px) and (orientation:landscape){
+  #wingsScreen.active .wing-panel{display:grid;grid-template-columns:36% minmax(0,1fr);max-width:850px;border-radius:22px;border-width:3px}
+  .wing-head{grid-column:1/-1;padding:2px 10px}
+  .wing-meadow:not(.visiting),.wing-meadow.visiting{grid-area:2/1;height:auto;min-height:138px}
+  .wing-play{display:contents}
+  #wingsCards{grid-area:2/2;gap:8px;padding:0 10px}
+  .wing-panel .wing-card{height:68px;height:clamp(66px,calc((100dvh - 195px)/2),105px);border-radius:15px;padding:2px}
+  .wing-card b,.wing-flower b{font-size:12px}
+  .wing-card em{font-size:16px}
+  #wingsPrompt{grid-area:3/1;min-height:46px;font-size:15px;padding:3px 4px;margin:0}
+  .wing-actions{grid-area:3/2;margin:10px auto 7px;width:100%;padding:0 10px}
+  .wing-actions button{font-size:15px;min-height:46px}
+  .wing-meadow.visiting .wing-flower{height:min(100%,76px);padding:2px;border-radius:18px}
+  .wing-meadow.visiting{min-height:clamp(138px,calc(100dvh - 182px),230px)}
+}
+@media(prefers-reduced-motion:reduce){#wingsFlyer,#wingsFlyer svg,.wing-panel button{animation:none!important;transition:none!important;transform-origin:center}.wing-panel button:active{transform:none}}
+.resting #wingsFlyer,.resting #wingsFlyer svg{animation:none;transition:none}
