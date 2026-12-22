@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r16">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r17">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -109,7 +109,7 @@
 
 <section id="gameScreen" class="screen">
   <div class="hud"><button id="homeBtn">⌂</button><b>🪙 <span id="coins">0</span></b><b>⭐ <span id="stars">0</span></b><b>❤️❤️❤️</b><button id="explore1" class="explore-entry">🔎 ทางลับ</button></div>
-  <div class="stage-goal" id="adventureGoal" title="เป้าหมายเสริม ไม่ต้องเก็บครบก็ผ่านด่านได้"></div><div id="game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendAction1">🐾 ตามหาเพื่อน</button><button id="friendHelp1" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div></div>
+  <div class="stage-goal" id="adventureGoal" title="เป้าหมายเสริม ไม่ต้องเก็บครบก็ผ่านด่านได้"></div><div id="game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendAction1">🐾 ตามหาเพื่อน</button><button id="friendHelp1" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div><button class="sky-entry" id="skyStart1" aria-label="ขึ้นบอลลูนล่าดาว"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M11 27L16 41H24L29 27" fill="none" stroke="#61405c" stroke-width="2"/><path d="M19 2C-5 2 -2 26 16 34H24C44 23 42 2 19 2" fill="#ff819f" stroke="#76405e" stroke-width="2"/><path d="M20 3Q5 13 18 33H22Q36 13 20 3" fill="#ffe897"/><path d="M12 37H28L26 46H14Z" fill="#ffc15d" stroke="#784560" stroke-width="2"/></svg>ขึ้นบอลลูน</button></div>
   <div class="controls" aria-label="ปุ่มควบคุมเกม"><button id="left" aria-label="เดินซ้าย">◀</button><button id="jump" aria-label="กระโดด">▲</button><button id="right" aria-label="เดินขวา">▶</button></div>
 </section>
 
@@ -157,7 +157,7 @@
       <h2 id="extraStageTitle">🌉 Sky Bridge</h2>
       <p id="extraStageSubtitle">ผ่านประตูคำศัพท์แล้ว! ไปต่อฉากใหม่</p>
     </div>
-    <div id="stage2Game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendActionExtra">🐾 ตามหาเพื่อน</button><button id="friendHelpExtra" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div></div>
+    <div id="stage2Game"><div class="friend-tools" aria-label="ภารกิจช่วยเพื่อน"><button id="friendActionExtra">🐾 ตามหาเพื่อน</button><button id="friendHelpExtra" aria-label="ใบ้ภาพที่ต้องหา" hidden>💡</button></div><button class="sky-entry" id="skyStartExtra" aria-label="ขึ้นบอลลูนล่าดาว"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M11 27L16 41H24L29 27" fill="none" stroke="#61405c" stroke-width="2"/><path d="M19 2C-5 2 -2 26 16 34H24C44 23 42 2 19 2" fill="#ff819f" stroke="#76405e" stroke-width="2"/><path d="M20 3Q5 13 18 33H22Q36 13 20 3" fill="#ffe897"/><path d="M12 37H28L26 46H14Z" fill="#ffc15d" stroke="#784560" stroke-width="2"/></svg>ขึ้นบอลลูน</button></div>
     <div class="controls stage2-controls">
       <button id="stage2Left">◀</button>
       <button id="stage2Jump">▲</button>
@@ -182,12 +182,68 @@
   <div class="gate-card"><div id="gatePic" class="gate-pic">🍎</div><h2>เปิดประตูคำศัพท์</h2><button id="hearWord">🔊 ฟังคำ</button><button id="hearSpell">🔤 ฟังสะกด</button><div id="slots"></div><div id="letters"></div><p id="message"></p></div>
 </div>
 </main>
+<section class="modal hidden" id="skyFlight" role="dialog" aria-modal="true" aria-labelledby="skyTitle">
+  <div id="skyPanel">
+    <header class="sky-head">
+      <button id="skyBack" aria-label="กลับไปด่านเดิม">‹ กลับด่าน</button>
+      <h2 id="skyTitle">บอลลูนล่าดาว</h2>
+      <strong id="skyCount"></strong>
+    </header>
+    <div id="skyView">
+      <div class="sky-land" aria-hidden="true"></div>
+      <svg class="sky-haze" viewBox="0 0 800 390" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fff" opacity=".18" d="M-14 300 Q260 -210 723 90 Q312 -134 -14 347Z"/>
+        <path fill="#fff" opacity=".11" d="M-14 281 Q246 -247 710 78 Q243 -190 -14 300Z"/>
+        <g fill="#fffef4" opacity=".85"><path d="M0 68Q36 42 58 69Q75 20 129 42Q154 51 152 75Q206 72 208 95H0Z"/>
+        <path d="M800 134Q768 106 734 122Q703 71 655 96Q631 108 634 124Q599 114 574 149H800Z"/>
+        <path d="M0 319Q18 283 56 296Q69 245 122 258Q153 267 156 304Q201 286 226 326H0Z"/>
+        <path d="M800 318Q783 278 750 296Q721 223 650 256Q625 268 621 295Q583 284 560 325H800Z"/></g>
+      </svg>
+      <div class="sky-glints" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✧</i><i>✦</i></div>
+      <div id="skyProgress" aria-hidden="true"></div>
+      <div id="skyTargets"></div>
+      <div id="skyResult" hidden><span id="skyBadge"></span><strong id="skyAnswer"></strong></div>
+      <div id="skyShip" aria-hidden="true">
+        <svg viewBox="0 0 180 226" class="sky-lift">
+          <path d="M42 112L68 196M138 112L112 196M57 126L72 191M123 126L108 191" stroke="#6e4651" stroke-width="4" fill="none"/>
+          <path d="M90 5C26 5 1 49 11 89Q19 119 68 146H112Q161 119 169 89C179 49 154 5 90 5Z" fill="var(--sail)" stroke="#583857" stroke-width="4"/>
+          <path d="M84 7C14 29 39 115 77 146H103C141 115 166 29 96 7Z" fill="#fff0bc"/>
+          <path d="M89 7Q45 44 84 146H96Q135 44 91 7Z" fill="var(--stripe)"/>
+          <path d="M12 89Q22 111 42 90Q61 119 78 93Q90 117 102 93Q119 119 138 90Q158 111 168 89Q151 124 110 144H70Q29 124 12 89" fill="#8e345f" opacity=".17"/>
+          <path d="M14 88Q26 109 42 88Q61 114 77 90Q90 112 103 90Q119 114 138 88Q154 109 166 88" fill="none" stroke="#fffdf0" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#fffef5"><circle cx="42" cy="88" r="5"/><circle cx="77" cy="90" r="5"/><circle cx="103" cy="90" r="5"/><circle cx="138" cy="88" r="5"/></g>
+          <path d="M36 39Q43 27 62 21" stroke="#fff" opacity=".65" stroke-width="9" stroke-linecap="round"/>
+          <path d="M90 38L99 54L118 57L105 70L107 89L90 81L73 89L75 70L62 57L81 54Z" fill="#ffe66c" stroke="#603652" stroke-linejoin="round" stroke-width="3"/>
+          <circle fill="#603652" cx="83" cy="63" r="2.8"/><circle fill="#603652" cx="97" cy="63" r="2.8"/>
+          <path d="M86 69Q90 74 94 69" stroke="#603652" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M66 140H114V149H66Z" fill="#a45654" stroke="#583857" stroke-width="3"/>
+        </svg>
+        <div id="skyPilot"></div>
+        <svg viewBox="0 0 180 226" class="sky-basket">
+          <path d="M56 188H124L117 214Q116 220 110 220H70Q64 220 63 214Z" fill="#e58a46" stroke="#673f4a" stroke-width="4"/>
+          <path d="M64 201H117M68 210H113M76 194L79 218M104 194L101 218" stroke="#ffca6e" stroke-width="3"/>
+          <rect x="51" y="184" width="78" height="11" rx="5" fill="#ffdb85" stroke="#673f4a" stroke-width="4"/>
+          <path d="M90 202C83 193 72 205 90 215C108 205 97 193 90 202" fill="#fa6677" stroke="#673f4a" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div id="skyTip" role="status" aria-live="polite"></div>
+    <div class="sky-actions">
+      <button id="skyWord"><span id="skyIcon" aria-hidden="true"></span>ฟังคำ</button>
+      <button id="skyHear">🔊 ฟังอีกครั้ง</button>
+      <button id="skyHint">💡 ใบ้</button>
+      <button id="skyAgain" hidden>บินอีกคำ</button>
+      <button id="skyResume" hidden>▶ เล่นต่อ</button>
+    </div>
+  </div>
+</section>
+
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r16"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r16"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r16"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r16"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r16"></script>
-<script type="application/json" data-src="main.js?v=1153-r16"></script>
-<script src="boot-loader.js?v=1153-r16"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r17"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r17"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r17"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r17"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r17"></script>
+<script type="application/json" data-src="main.js?v=1153-r17"></script>
+<script src="boot-loader.js?v=1153-r17"></script>
 </body></html>

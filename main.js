@@ -6,7 +6,7 @@ const preventIOSMenu=(event)=>event.preventDefault();
   document.addEventListener(type,preventIOSMenu,{passive:false});
 });
 document.addEventListener("touchmove",(event)=>{
-  if(document.body.classList.contains("game-active")&&!event.target?.closest?.("#discoveryModal,#friendModal"))event.preventDefault();
+  if(document.body.classList.contains("game-active")&&!event.target?.closest?.("#discoveryModal,#friendModal,#skyFlight"))event.preventDefault();
 },{passive:false});
 document.addEventListener("gesturestart",preventIOSMenu,{passive:false});
 document.addEventListener("gesturechange",preventIOSMenu,{passive:false});
@@ -307,6 +307,7 @@ function updateFriend(owner){
   const near=Math.abs(owner.hero.x-f.config.x)<190,key=[f.progress,f.active,near].join(':');
   if(f.uiKey!==key){f.uiKey=key;const suffix=f.config.stage===1?'1':'Extra';
     $('#friendAction'+suffix).textContent=f.progress===2?f.config.pic+' เป็นเพื่อนกันแล้ว':f.active?'🔊 ฟังอีกครั้ง '+f.progress+'/2':f.progress?'🐾 ฟังต่อ 1/2':near?f.config.pic+' ช่วยเพื่อน':'🐾 ตามหาเพื่อน';
+    skyButton(f.config.stage).hidden=f.active;
     $('#friendHelp'+suffix).hidden=!f.active;$('#friendAction'+suffix).classList.toggle('nearby',near&&f.progress===0);
     f.bubble.setText(f.progress===2?'ไปด้วยกัน!':f.active?'ฟังแล้วกระโดดแตะภาพ':f.progress?'อีกใบเดียว!':'ช่วยหาภาพ 2 ใบ');
   }
@@ -394,6 +395,7 @@ function resumePlayground(){const owner=discoveryOwner(),p=owner?.playground;if(
 function updatePlayground(owner){
   const p=owner?.playground;if(!p)return;
   const allowed=canCollect(owner,p.config.stage)&&!owner.modal&&!document.hidden&&!p.paused;
+  updateSkyBuddy(owner,allowed);
   if(p.platform.x>=p.right)p.direction=-1;else if(p.platform.x<=p.left)p.direction=1;
   p.platform.body.setVelocityX(allowed&&p.started?p.direction*p.speed:0);
   for(const d of p.decor){d.object.x=p.platform.x+d.dx;d.object.y=p.platform.y+d.dy;}
@@ -413,6 +415,166 @@ function collectPlaygroundFlower(owner,flower){
 }
 
 // Original inline illustrations. No network fonts, extra images or save data.
+// Round 17. The balloon borrows the active scene. Its word, pilot and companion
+// only belong to that scene and never become player progress or saved rewards.
+const flightTimers=makeTimers();
+let skyFlight=null;
+const skyButton=stage=>$('#skyStart'+(stage===1?'1':'Extra'));
+const skyScreen=stage=>$(stage===1?'#gameScreen':'#stage2Screen');
+const skyStar='<svg aria-hidden="true" viewBox="0 0 120 120"><path class="sky-fill" d="M51 12Q60 -1 69 12L83 35L108 40Q121 44 113 56L95 76L98 101Q98 115 85 110L60 99L35 110Q22 115 22 101L25 76L7 56Q-1 44 12 40L37 35Z" fill="#ffdf65" stroke="#fffdf1" stroke-width="5" stroke-linejoin="round"/><path d="M40 45L48 42L59 23" stroke="#fff8ad" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="33" cy="80" r="4" fill="#ffad68"/><circle cx="87" cy="80" r="4" fill="#ffad68"/></svg>';
+function onFlight(s){
+  return !!s&&s===skyFlight&&s.owner===discoveryOwner()&&s.owner.modal&&canCollect(s.owner,s.stage)&&!s.paused&&!document.hidden;
+}
+function flightControls(owner){
+  releaseControls();clearJumpRequest(owner);
+  owner.keys.left=owner.keys.right=false;owner.hero.setVelocityX(0);
+}
+function startFlight(stage,again=false){
+  const owner=discoveryOwner();
+  if(!owner?.hero?.body||!owner.keys||owner.friend?.active||!canCollect(owner,stage)||document.hidden)return;
+  if(again){
+    if(!onFlight(skyFlight)||skyFlight.phase!=='win'||stage!==skyFlight.stage)return;
+  }else{
+    if(skyFlight||owner.modal||discoverySession||friendDialog)return;
+    flightControls(owner);owner.modal=true;owner.physics.pause();
+    skyScreen(stage).inert=true;
+    clearPlayFeedback();
+  }
+  flightTimers.clear();stopSpeech();
+  const trip=owner.skyTrips||0,word=WORDS[([0,1,2,3][stage-1]+trip)%WORDS.length];
+  const s=skyFlight={owner,stage,trip,word,index:0,turn:0,phase:'choose',paused:false,misses:0,hint:false,side:null};
+  $('#skyPanel').dataset.stage=String(stage);
+  $('#skyPilot').classList.toggle('girl',state.character==='girl');
+  $('#skyIcon').innerHTML=wingPicture(word);
+  $('#skyFlight').classList.remove('hidden');
+  $('#skyBack').focus?.({preventScroll:true});
+  flightQuestion(s);
+}
+function flightQuestion(s){
+  if(!onFlight(s))return;
+  s.phase='choose';s.misses=0;s.hint=false;s.side=null;
+  const target=s.word.word[s.index].toUpperCase();
+  // Use a different letter, even for repeated letters such as PP in APPLE.
+  const pool=[...new Set(WORDS.map(item=>item.word[0].toUpperCase()))].filter(l=>l!==target);
+  const other=pool[Math.floor(Math.random()*pool.length)];
+  s.answer=Math.random()<.5?0:1;
+  s.letters=s.answer?[other,target]:[target,other];
+  drawFlight(s);spell(target);
+}
+function hearFlight(s,whole=false){
+  if(!onFlight(s)||s.phase==='fly')return;
+  if(whole)return speak(s.word.word);
+  spell(s.phase==='win'?s.word.word:s.letters[s.answer]);
+}
+function hintFlight(){
+  const s=skyFlight;if(!onFlight(s)||s.phase!=='choose')return;
+  s.hint=true;drawFlight(s);hearFlight(s);
+}
+function chooseStar(s,turn,index){
+  if(!onFlight(s)||s.turn!==turn||s.phase!=='choose'||(index!==0&&index!==1))return;
+  if(index!==s.answer){
+    s.misses++;s.hint=true;drawFlight(s);hearFlight(s);return;
+  }
+  s.phase='fly';s.side=index;
+  drawFlight(s);
+  // The delay is just for the arc. A child can take as long as needed to answer.
+  flightTimers.after(()=>landFlight(s),980);
+}
+function landFlight(s){
+  if(!onFlight(s)||s.phase!=='fly')return;
+  s.index++;s.side=null;
+  if(s.index<s.word.word.length){flightQuestion(s);return;}
+  s.phase='win';s.hint=false;s.owner.skyTrips=s.trip+1;
+  giveSkyBuddy(s.owner);drawFlight(s);speak(s.word.word);
+}
+function pauseFlight(){
+  const s=skyFlight;if(!s||s.paused)return;
+  flightTimers.clear();s.paused=true;drawFlight(s);
+}
+function resumeFlight(){
+  const s=skyFlight;
+  if(!s?.paused||document.hidden||s.owner!==discoveryOwner()||!canCollect(s.owner,s.stage)||!s.owner.modal)return;
+  s.paused=false;
+  if(s.phase==='fly'){landFlight(s);return;}
+  drawFlight(s);hearFlight(s,s.phase==='win');
+}
+function closeFlight(resume=true){
+  const s=skyFlight;if(!s)return;
+  skyFlight=null;flightTimers.clear();stopSpeech();
+  $('#skyFlight').classList.add('hidden');
+  $('#skyView').classList.remove('lift','win');
+  $('#skyTargets').innerHTML='';$('#skyAnswer').textContent='';
+  skyScreen(s.stage).inert=false;
+  const owner=s.owner;owner.modal=false;
+  if(resume&&!document.hidden&&owner===discoveryOwner()&&canCollect(owner,s.stage)){
+    flightControls(owner);resumePlayground();owner.physics.resume();
+    skyButton(s.stage).focus?.({preventScroll:true});
+  }
+}
+function drawFlight(s){
+  const turn=++s.turn,total=s.word.word.length,rest=s.paused,won=s.phase==='win',fly=s.phase==='fly';
+  const view=$('#skyView'),targets=$('#skyTargets'),playing=!rest&&!won;
+  const filled=s.index+(fly?1:0);
+  $('#skyPanel').dataset.paused=rest?'yes':'no';
+  $('#skyCount').textContent='★ '+filled+'/'+total;
+  $('#skyProgress').innerHTML=Array.from({length:total},(_,i)=>i<filled?'<b>★</b>':'<span>☆</span>').join('');
+  $('#skyProgress').hidden=won||rest;
+  view.style.setProperty?.('--landing',s.side===0?'20%':'80%');
+  view.style.setProperty?.('--tilt',s.side===0?'-9deg':'9deg');
+  view.style.setProperty?.('--altitude',Math.round(23*filled/total)+'%');
+  view.classList.toggle('lift',fly&&!rest);view.classList.toggle('win',won&&!rest);
+  $('#skyTip').textContent=rest?'พักไว้แล้ว แตะเล่นต่อได้เลย':won?'ได้ดาวคู่หูแล้ว! กลับด่านไปดูกัน':fly?'ได้ดาวแล้ว!':s.hint?(s.misses?'ลองดาวสีเขียวอีกทีนะ':'แตะดาวสีเขียวที่มีวงล้อม'):'ฟังเสียง แล้วแตะดาวตัวอักษร';
+  $('#skyResult').hidden=rest||!won;
+  $('#skyBadge').innerHTML=won&&!rest?wingPicture(s.word):'';
+  $('#skyAnswer').textContent=won&&!rest?s.word.word.toUpperCase():'';
+  $('#skyResume').hidden=!rest;
+  $('#skyAgain').hidden=rest||!won;
+  $('#skyHint').hidden=rest||won;
+  $('#skyHear').textContent=won?'🔊 สะกดคำ':'🔊 ฟังอีกครั้ง';
+  for(const id of ['skyWord','skyHear','skyHint']){
+    const button=$('#'+id);button.disabled=fly;button.hidden=rest||(id==='skyHint'&&won);
+  }
+  targets.innerHTML=playing?s.letters.map((l,i)=>{
+    const modifier=fly?(s.side===i?' caught':''):s.hint?(s.answer===i?' hint':' dim'):'';
+    return '<button class="sky-target'+modifier+'" aria-label="ดาว '+l+(modifier===' hint'?' ใบ้':'')+'"'+(fly?' disabled':'')+'>'+skyStar+'<span>'+l+'</span></button>';
+  }).join(''):'';
+  if(playing&&!fly)$$('#skyTargets button').forEach((b,i)=>wingTap(b,()=>chooseStar(s,turn,i)));
+}
+// One lightweight, non-physical companion per scene, including on repeat trips.
+function giveSkyBuddy(owner){
+  if(owner.skyBuddy)return;
+  const x=owner.hero.x,y=owner.hero.y-80;
+  const star=owner.add.star(x,y,5,13,23,0xffd354).setStrokeStyle(3,0xfff9d9);
+  const face=owner.add.text(x,y,'•ᴗ•',{fontFamily:'Arial, sans-serif',fontSize:'13px',fontStyle:'bold',color:'#673c43'}).setOrigin(.5);
+  const trail=[5,3].map(r=>owner.add.circle(x,y,r,0xfff3ad).setStrokeStyle(1,0xfffcf7));
+  owner.skyBuddy={star,face,trail,reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+}
+function updateSkyBuddy(owner,allowed){
+  const b=owner.skyBuddy;if(!b||!allowed)return;
+  const h=owner.hero,side=h.flipX?1:-1;
+  const visible=!owner.friend?.active;
+  if(b.visible!==visible){b.visible=visible;[b.star,b.face,...b.trail].forEach(o=>o.setVisible(visible));}
+  if(!visible)return;
+  const bob=b.reduced?0:Math.sin(performance.now()/330)*3;
+  const x=Math.max(28,h.x+side*45),y=Math.max(26,h.y-76+bob);
+  const follow=b.reduced?1:.18;
+  b.star.x+=(x-b.star.x)*follow;b.star.y+=(y-b.star.y)*follow;
+  b.face.x=b.star.x;b.face.y=b.star.y+1;
+  b.trail.forEach((o,i)=>{o.x=b.star.x+side*(25+i*10);o.y=b.star.y+5+i*5;});
+}
+function initFlight(){
+  for(const [suffix,stage] of [['1',1],['Extra',null]]){
+    wingTap($('#skyStart'+suffix),()=>{if(stage===1?currentScreen==='gameScreen':currentScreen==='stage2Screen')startFlight(stage||state.stage);});
+  }
+  wingTap($('#skyBack'),()=>{if(!document.hidden)closeFlight()});
+  wingTap($('#skyHear'),()=>hearFlight(skyFlight));
+  wingTap($('#skyWord'),()=>hearFlight(skyFlight,true));
+  wingTap($('#skyHint'),hintFlight);
+  wingTap($('#skyAgain'),()=>{if(skyFlight)startFlight(skyFlight.stage,true);});
+  wingTap($('#skyResume'),resumeFlight);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skyFlight&&!document.hidden){e.preventDefault();closeFlight();}});
+}
+
 function wingButterfly(filled,total){
   const upper=filled>0, lower=filled===total, spots=filled>=2;
   const side=flip=>'<g transform="translate(100 0) scale('+flip+' 1)">'+
@@ -710,6 +872,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  closeFlight(false);
   closeWings();
   closeTrain();
   closeFriendGuide(false);[scene,stage2Scene].forEach(stopFriendHunt);
@@ -1418,6 +1581,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  pauseFlight();
   pauseWings();
   pauseTrain();
   [scene,stage2Scene].forEach(pausePlayground);
@@ -1438,6 +1602,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
-initWings();
+initFlight();initWings();
 window.ArcadeGameReady=true;
 })();
