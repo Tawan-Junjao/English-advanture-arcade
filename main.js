@@ -575,6 +575,209 @@ function initFlight(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skyFlight&&!document.hidden){e.preventDefault();closeFlight();}});
 }
 
+// Hand-drawn reef sprites, also used on the menu and the song pads.
+const seaNames=['น้องปลาการ์ตูน','น้องเต่า','น้องวาฬ'];
+const seaColors=['#ff9960','#59dfbb','#b39aff'];
+function seaFriend(i){
+  const art=[
+    '<path fill="#ff7b47" d="M45 58Q5 24 9 56Q14 71 9 83Q5 114 46 80"/><path fill="#ffc459" d="M53 37C61 6 125 9 115 50M50 94Q74 130 99 95"/><path fill="#ff874a" d="M34 66C39 12 141 12 149 64C155 117 45 122 34 66Z"/><path d="M62 37Q40 62 63 97L76 102Q54 65 81 31ZM106 31Q83 56 101 105L111 102Q100 50 123 37Z" fill="#fff6df" stroke-width="2.5"/><path fill="#ffc658" d="M80 78Q47 61 57 84Q71 102 80 78Z"/><path stroke="#ffd588" stroke-width="6" d="M79 41l12-3"/>',
+    '<path fill="#4fd4b5" d="M41 78C1 77 8 107 25 102Q41 97 46 85M88 87Q64 120 94 113Q112 104 109 85M21 66L7 60L16 76"/><path d="M17 74C24 9 102 12 114 76Q59 110 17 74Z" fill="#189f87"/><path d="M40 63L51 40L76 41L85 62L65 76L48 74Z" fill="#99df63" stroke="#105d67" stroke-width="3"/><path d="M40 63L19 63M51 40L45 32M76 41L80 32M85 62L105 60M48 74L39 82M65 76L70 85" stroke-width="3"/><path d="M17 74Q48 85 103 71Q137 89 68 97Q22 96 17 74" fill="#ffec95"/><path d="M90 64C79 16 146 9 152 52Q164 93 105 86Q82 79 90 64Z" fill="#6ce6bd"/><path d="M103 39l9-5m10-2h1" stroke="#c7fff1" stroke-width="6"/>',
+    '<path d="M49 74C18 77 31 55 17 53Q-4 45 9 73Q-3 98 24 90L51 83" fill="#9272dc"/><path fill="#b79aff" d="M25 76C39 62 31 31 85 28Q151 23 152 72Q150 112 87 111Q38 111 25 76Z"/><path d="M40 90Q98 103 149 84Q141 109 88 110Q58 110 40 90" fill="#f9efff" stroke="none"/><path fill="#9980f0" d="M86 80Q62 85 66 99Q83 106 94 85"/><path stroke="#ddceff" stroke-width="7" d="M61 44l9-4m11-1h2"/><path d="M93 27Q80 3 70 14M94 25Q94 6 101 6M96 24Q107 11 116 16" stroke="#bffbff" stroke-width="6"/>'
+  ];
+  return '<svg aria-hidden="true" viewBox="0 0 164 122"><g stroke="#253e67" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">'+art[i]+
+    '<g transform="translate('+(i===0?118:i===1?124:117)+' '+(i===1?58:69)+')"><g fill="#273657" stroke="none"><ellipse cx="-15" cy="-4" rx="4.2" ry="5.9"/><ellipse cx="16" cy="-4" rx="4.2" ry="5.9"/><g fill="#fff"><circle cx="-16" cy="-6" r="1.7"/><circle cx="15" cy="-6" r="1.7"/></g><g fill="#ff7091" opacity=".8"><ellipse cx="-20" cy="5" rx="6" ry="3.8"/><ellipse cx="20" cy="5" rx="6" ry="3.8"/></g></g><path d="M-6 3Q0 12 7 3" stroke-width="3.4"/></g></g></svg>';
+}
+function seaBackdrop(){
+  const reefSide='<path fill="#13588d" d="M0 300V139Q52 115 51 184Q106 132 117 217Q195 194 219 290Z"/>'+
+    '<g stroke="#34cbbb" stroke-width="15" stroke-linecap="round" fill="none"><path d="M75 285Q79 240 52 211T27 144M59 219Q88 173 73 145M121 250Q99 211 135 176"/></g>'+
+    '<g stroke="#ff839b" stroke-width="12" stroke-linecap="round" fill="none"><path d="M119 275Q114 243 87 235T71 190M96 238L95 205M131 272Q181 256 168 217M165 247Q191 244 195 226"/></g>'+
+    '<g fill="#ffcb72"><circle cx="71" cy="190" r="7"/><circle cx="95" cy="205" r="7"/><circle cx="168" cy="217" r="7"/><circle cx="195" cy="226" r="7"/></g>'+
+    '<path fill="#137798" d="M0 308V197Q51 211 62 264Q155 242 186 277Q220 257 286 300Z"/><path d="M33 273Q-1 203 42 245L63 275Q52 221 79 235L87 277" fill="#6ee2be"/>'+
+    '<path d="M110 253l11 15 19 1-13 13 3 17-18-9-17 9 3-17-14-12 20-2z" fill="#ffb456" stroke="#ffe6a0" stroke-width="4"/>';
+  return '<svg class="reef-scenery" viewBox="0 0 800 310" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0L-50 310H90L149 0M370 0L217 310H303L412 0M446 0L332 310H352L465 0M725 0L607 310H792L794 0" fill="#fff" opacity=".14"/>'+
+    '<path d="M0 16Q110 35 205 12T400 16T600 13T800 16V0H0" fill="#fff" opacity=".26"/><path d="M0 245Q130 205 249 254T532 225T800 242V310H0Z" fill="#366cbb" opacity=".38"/>'+
+    '<g fill="#fff" opacity=".36">'+Array.from({length:10},(_,i)=>'<path transform="translate('+(24+i*81)+' '+(46+i*39%60)+') scale('+(i%2?.6:1)+')" d="M0 0Q10-11 24 0Q10 11 0 0L-9 7V-7Z"/>').join('')+'</g>'+
+    reefSide+'<g transform="translate(800 0) scale(-1 1)">'+reefSide+'</g><path d="M0 279Q133 258 250 281T522 279T800 273V310H0" fill="#ffde9f"/><path d="M0 288Q154 271 302 295T551 289T800 285V310H0" fill="#fff3c9"/></svg>'+
+    Array.from({length:13},(_,i)=>'<i style="left:'+(3+i*31%94)+'%;bottom:'+(8+i*39%74)+'%;width:'+(7+i*13%17)+'px;animation-delay:-'+(i*.35)+'s"></i>').join('');
+}
+// Round 18. All sea trips, sounds and melodies stay in memory on this screen.
+let reef=null,reefCursor=0;
+const reefTimers=makeTimers();
+const reefPatterns=[[0,1,2,1,0],[2,1,0,1,2],[0,2,1,2,0,1]];
+const reefLive=s=>!!s&&s===reef&&currentScreen==='reefScreen'&&!s.paused&&!document.hidden;
+function reefShuffle(items){
+  const result=items.slice();
+  for(let i=result.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[result[i],result[k]]=[result[k],result[i]];}
+  return result;
+}
+function reefTrip(letter=false){
+  if(document.hidden||!(currentScreen==='menuScreen'||(reefLive(reef)&&reef.phase==='band')))return;
+  show('reefScreen');
+  const trip=reefCursor++,start=(trip*3)%WORDS.length;
+  const s=reef={trip,words:[0,1,2].map(i=>WORDS[(start+i)%WORDS.length]),index:0,letter,turn:0,paused:false,notes:[],pattern:reefPatterns[trip%3],guided:false,beat:-1,tone:null};
+  $('#reefPanel').dataset.tide=String(trip%3);
+  reefQuestion(s);window.scrollTo?.(0,0);
+}
+function reefQuestion(s){
+  const target=s.words[s.index],choices=[target];
+  for(const w of reefShuffle(WORDS)){
+    if(choices.every(c=>c.word[0]!==w.word[0]))choices.push(w);
+    if(choices.length===(s.index===0?2:3))break;
+  }
+  s.phase='listen';s.options=reefShuffle(choices);s.hint=false;s.miss=false;
+  drawReef(s);reefListen(s);
+}
+function reefListen(s){
+  if(!reefLive(s)||s.phase!=='listen')return;
+  const word=s.words[s.index].word;
+  if(s.letter)spell(word[0]);else speak(word);
+}
+function reefChoose(s,turn,i){
+  if(!reefLive(s)||s.phase!=='listen'||s.turn!==turn||!Number.isInteger(i)||!s.options[i])return;
+  if(s.options[i]!==s.words[s.index]){
+    s.miss=true;s.hint=true;drawReef(s);reefListen(s);return;
+  }
+  s.phase='found';drawReef(s);speak(s.words[s.index].word);
+}
+function reefNext(){
+  const s=reef;if(!reefLive(s)||s.phase!=='found')return;
+  stopSpeech();s.index++;
+  if(s.index===3){s.phase='band';drawReef(s);}
+  else reefQuestion(s);
+}
+function stopReefTone(s){
+  const tone=s?.tone;if(!tone)return;
+  s.tone=null;tone.osc.onended=null;
+  try{tone.osc.stop();}catch{}
+  try{tone.osc.disconnect();tone.gain.disconnect();}catch{}
+}
+// Use the existing audio context only for short, user-triggered musical notes.
+// No microphones, new voice files, network calls or page-lifetime audio loops.
+function reefChime(s,i){
+  stopReefTone(s);
+  try{
+    const ctx=audioController.unlock();
+    if(!ctx?.createOscillator||!ctx.createGain||ctx.state!=='running')return false;
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;
+    s.tone={osc,gain};osc.type='sine';osc.frequency.value=[261.63,329.63,392.00][i];
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.125,t+.018);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.40);
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.onended=()=>{if(s.tone?.osc===osc)stopReefTone(s)};
+    osc.start(t);osc.stop(t+.42);return true;
+  }catch{stopReefTone(s);return false;}
+}
+function reefTapNote(s,turn,i){
+  if(!reefLive(s)||s.phase!=='band'||turn!==s.turn||!Number.isInteger(i)||i<0||i>2)return;
+  const limit=s.guided?s.pattern.length:8;
+  if(s.notes.length===limit){$('#reefPrompt').textContent='เพลงพร้อมแล้ว กดฟังหรือลองย้อนดู';return;}
+  if(s.guided&&i!==s.pattern[s.notes.length]){$('#reefPrompt').textContent='ลองแตะเพื่อนที่มีดาวนะ';return;}
+  s.notes.push(i);s.beat=-1;
+  paintSong(s,i);s.silent=!reefChime(s,i);
+  if(s.silent)$('#reefPrompt').textContent='เล่นด้วยแสงสีแทนเสียง ♪';
+}
+function reefStop(s){
+  reefTimers.clear();stopReefTone(s);s.beat=-1;s.phase='band';
+}
+function reefPlay(){
+  const s=reef;if(!reefLive(s))return;
+  if(s.phase==='playing'){reefStop(s);drawReef(s);return;}
+  if(s.phase!=='band'||!s.notes.length)return;
+  s.phase='playing';drawReef(s);
+  const tick=()=>{
+    if(!reefLive(s)||s.phase!=='playing')return;
+    if(++s.beat===s.notes.length){reefStop(s);drawReef(s);return;}
+    const note=s.notes[s.beat];paintSong(s,note);
+    if(!reefChime(s,note))$('#reefPrompt').textContent='เต้นตามแสงสีไปด้วยกัน ♪';
+    reefTimers.after(tick,520);
+  };tick();
+}
+function paintSong(s,active=-1){
+  const playing=s.phase==='playing',limit=s.guided?s.pattern.length:8,full=s.notes.length>=limit;
+  $('#reefPlay').disabled=!s.notes.length;$('#reefPlay').textContent=playing?'■ หยุด':'▶ ฟังเพลง';
+  $('#reefUndo').disabled=playing||!s.notes.length;
+  $('#reefGuide').disabled=playing;
+  $('#reefGuide').textContent=s.guided?'แต่งเอง':'ตามดาว';
+  $('#reefAgain').disabled=playing;
+  $('#reefSong').innerHTML=Array.from({length:limit},(_,j)=>{
+    const n=s.notes[j],color=n==null?'#e0ecf3':seaColors[n];
+    return '<b style="background:'+color+'" class="'+(s.beat===j?'current':'')+'">'+(n==null?'·':['♪','♫','♬'][n])+'</b>';
+  }).join('');
+  $('#reefSong').setAttribute('aria-label','โน้ต '+s.notes.length+' จาก '+limit);
+  $('#reefPrompt').textContent=playing?'ฟังเพลงของเราไปด้วยกัน ♪':full?'แต่งเพลงสำเร็จ! กดฟังเพลงได้เลย':s.guided?'เล่นตามดาวทีละดวง':'แตะเพื่อนเพื่อแต่งเพลงเอง';
+  $$('#reefBoard button').forEach((b,i)=>{
+    b.disabled=playing;
+    const guide=s.guided&&!playing&&s.pattern[s.notes.length]===i;
+    b.classList.toggle('guide',guide);b.classList.toggle('note-on',i===active);
+    b.setAttribute('aria-label',seaNames[i]+(guide?' มีดาว':''));
+  });
+  $('#reefCast').innerHTML=[0,1,2].map(i=>'<div class="reef-actor in-band '+(i===active?'dance':'')+'">'+seaFriend(i)+'</div>').join('');
+}
+function drawReef(s){
+  const turn=++s.turn,rest=s.paused,listen=s.phase==='listen',found=s.phase==='found',music=!listen&&!found;
+  const count=s.index+(found?1:0),board=$('#reefBoard');
+  $('#reefPanel').dataset.phase=rest?'rest':s.phase;
+  $('#reefScore').textContent=music?'♫ 3/3':'♪ '+count+'/3';
+  $('#reefSong').hidden=rest||!music;
+  const keys=rest?['Resume']:listen?['Hear','Hint','Mode']:found?['Hear','Spell','Next']:['Play','Undo','Guide','Again'];
+  for(const id of ['Hear','Hint','Mode','Spell','Next','Play','Undo','Guide','Again','Resume'])$('#reef'+id).hidden=!keys.includes(id);
+  $('#reefCast').innerHTML=[0,1,2].map(i=>'<div class="reef-actor '+(i<count?'in-band':i===s.index?'waiting':'later')+'">'+seaFriend(i)+'</div>').join('');
+  $('#reefMode').textContent=s.letter?'ฟังคำ':'ฟังอักษร';
+  $('#reefNext').textContent=s.index===2?'เปิดวงดนตรี':'ถัดไป ›';
+  $('#reefHear').textContent='ฟังซ้ำ';
+  if(rest){board.innerHTML='';$('#reefPrompt').textContent='พักไว้แล้ว พร้อมเมื่อไรก็เล่นต่อได้';return;}
+  if(music){
+    board.innerHTML=seaNames.map((name,i)=>'<button class="reef-pad" style="--note:'+seaColors[i]+'" aria-label="'+name+'">'+seaFriend(i)+'<b>'+['โด','มี','ซอล'][i]+'</b></button>').join('');
+    $$('#reefBoard button').forEach((b,i)=>wingTap(b,()=>reefTapNote(s,turn,i)));
+    paintSong(s);return;
+  }
+  const target=s.words[s.index];
+  if(found){
+    $('#reefPrompt').textContent=seaNames[s.index]+' มาร่วมวงแล้ว!';
+    board.innerHTML='<div class="reef-win">'+wingPicture(target)+'<strong>'+target.word.toUpperCase()+'</strong></div>';return;
+  }
+  $('#reefPrompt').textContent=s.hint?(s.miss?'ลองดูฟองที่มีดาวนะ':'แตะฟองที่มีดาว'):(s.letter?'ฟังอักษรแรก แล้วแตะฟอง':'ฟังคำ แล้วแตะฟองภาพ');
+  board.innerHTML=s.options.map((w,i)=>{
+    const hint=s.hint&&w===target;
+    return '<button class="reef-bubble'+(hint?' guide':'')+'" aria-label="ฟองที่ '+(i+1)+(s.letter?' '+w.word[0].toUpperCase():'')+(hint?' มีดาว':'')+'">'+wingPicture(w)+(s.letter?'<b>'+w.word[0].toUpperCase()+'</b>':'')+'</button>';
+  }).join('');
+  $$('#reefBoard button').forEach((b,i)=>wingTap(b,()=>reefChoose(s,turn,i)));
+}
+function pauseReef(){
+  const s=reef;if(!s||s.paused)return;
+  if(s.phase==='playing'||s.phase==='band')reefStop(s);
+  s.paused=true;drawReef(s);
+}
+function closeReef(){
+  if(!reef)return;
+  reefTimers.clear();stopReefTone(reef);reef=null;
+  for(const id of ['reefBoard','reefSong','reefCast'])$('#'+id).innerHTML='';
+}
+function initReef(){
+  $('#reefBadge').innerHTML=seaFriend(2);$('#reefScenery').innerHTML=seaBackdrop();
+  const bind=(id,fn)=>wingTap($('#reef'+id),()=>{if(reefLive(reef))fn(reef);});
+  wingTap($('#reefStart'),()=>{if(currentScreen==='menuScreen')reefTrip();});
+  wingTap($('#reefHome'),()=>{if(currentScreen==='reefScreen'&&!document.hidden){show('menuScreen');$('#reefStart').focus?.({preventScroll:true});}});
+  bind('Hear',s=>{if(s.phase==='found')speak(s.words[s.index].word);else reefListen(s);});
+  bind('Mode',s=>{if(s.phase==='listen'){s.letter=!s.letter;s.hint=false;s.miss=false;drawReef(s);reefListen(s);}});
+  bind('Hint',s=>{if(s.phase==='listen'){s.hint=true;drawReef(s);reefListen(s);}});
+  bind('Spell',s=>{if(s.phase==='found')spell(s.words[s.index].word);});
+  bind('Next',reefNext);bind('Play',reefPlay);
+  bind('Undo',s=>{if(s.phase==='band'&&s.notes.length){stopReefTone(s);s.notes.pop();paintSong(s);}});
+  bind('Guide',s=>{
+    if(s.phase!=='band')return;
+    stopReefTone(s);
+    if(s.guided){s.notes=s.freeNotes||[];s.guided=false;}
+    else{s.freeNotes=s.notes;s.notes=[];s.guided=true;}
+    paintSong(s);
+  });
+  bind('Again',s=>{if(s.phase==='band')reefTrip(s.letter);});
+  wingTap($('#reefResume'),()=>{
+    const s=reef;if(!s?.paused||document.hidden||currentScreen!=='reefScreen')return;
+    s.paused=false;drawReef(s);reefListen(s);
+  });
+}
+
 function wingButterfly(filled,total){
   const upper=filled>0, lower=filled===total, spots=filled>=2;
   const side=flip=>'<g transform="translate(100 0) scale('+flip+' 1)">'+
@@ -872,6 +1075,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  closeReef();
   closeFlight(false);
   closeWings();
   closeTrain();
@@ -1581,6 +1785,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  pauseReef();
   pauseFlight();
   pauseWings();
   pauseTrain();
@@ -1602,6 +1807,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
-initFlight();initWings();
+initReef();initFlight();initWings();
 window.ArcadeGameReady=true;
 })();

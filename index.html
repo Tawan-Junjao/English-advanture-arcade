@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r17">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r18">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -17,18 +17,46 @@
 <main hidden>
 <section id="menuScreen" class="screen active">
   <div class="menu-card">
+    <div class="arc-scene">
     <img src="logo.png" class="logo" alt="English Adventure">
     <img src="mascot.png" class="mascot" alt="Mascot">
-    <p>ผจญภัย • เก็บคำศัพท์ • สร้างโลกของเรา</p>
-    <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
+    <i class="arc-kid" aria-hidden="true"></i><i class="arc-kid girl" aria-hidden="true"></i>
+    <p>สนุกกับภาษาอังกฤษ</p></div>
     <button id="playBtn" class="primary">▶ เลือกตัวละครแล้วไปเล่น</button>
     <button id="continueBtn">↻ เล่นต่อจากเดิม</button>
+    <button id="reefStart"><span id="reefBadge" aria-hidden="true"></span><span>วงดนตรีใต้ทะเล<small>ฟังคำแล้วแต่งเพลง</small></span></button>
     <button id="wingsStart"><span id="wingsMark" aria-hidden="true"></span><span>สวนผีเสื้อจับคู่<small>แตะรูปคู่กัน เติมสีให้ปีก</small></span></button>
+    <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
+  </div>
+</section>
+
+<section id="reefScreen" class="screen" aria-labelledby="reefTitle">
+  <div id="reefPanel" class="reef-panel">
+    <header class="reef-head">
+      <button id="reefHome" aria-label="ออกจากทะเลกลับหน้าหลัก">‹ กลับ</button>
+      <h2 id="reefTitle">วงดนตรีใต้ทะเล</h2>
+      <strong id="reefScore" aria-live="polite"></strong>
+    </header>
+    <div class="reef-ocean">
+      <div id="reefScenery" aria-hidden="true"></div>
+      <div id="reefCast" aria-hidden="true"></div>
+    </div>
+    <div class="reef-deck">
+      <p id="reefPrompt" role="status"></p>
+      <div id="reefBoard"></div>
+      <div id="reefSong" hidden></div>
+      <div id="reefKeys" class="reef-actions">
+        <button id="reefHear">ฟังซ้ำ</button><button id="reefHint">ช่วยใบ้</button><button id="reefMode">ฟังอักษร</button>
+        <button id="reefSpell" hidden>สะกดคำ</button><button id="reefNext" hidden>ไปต่อ</button>
+        <button id="reefPlay" hidden>เล่นเพลง</button><button id="reefUndo" hidden>ย้อน</button><button id="reefGuide" hidden>ตามดาว</button>
+        <button id="reefAgain" hidden>ดำน้ำอีก</button><button id="reefResume" hidden>▶ เล่นต่อ</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -239,11 +267,11 @@
 </section>
 
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r17"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r17"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r17"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r17"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r17"></script>
-<script type="application/json" data-src="main.js?v=1153-r17"></script>
-<script src="boot-loader.js?v=1153-r17"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r18"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r18"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r18"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r18"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r18"></script>
+<script type="application/json" data-src="main.js?v=1153-r18"></script>
+<script src="boot-loader.js?v=1153-r18"></script>
 </body></html>
