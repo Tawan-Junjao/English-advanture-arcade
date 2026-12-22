@@ -101,6 +101,7 @@ const TRAIL=[
 function stageCoinCount(stage){return state.adventure.rewards.filter(id=>new RegExp("^stage"+stage+"\\.coin\\.\\d+$").test(id)).length;}
 function renderTrail(){
   renderGarden();
+  dinoMenu();
   const cards=TRAIL.map((place,i)=>{
     const done=hasReward("stage"+(i+1)+".finish"),current=state.stage===i+1;
     return '<div class="trail-stop '+(done?'earned':current?'current':'coming')+'"'+(current?' aria-current="step"':'')+'><img src="'+place.image+'" alt=""><span class="trail-stamp" aria-hidden="true">'+(done?'⭐':place.icon)+'</span><b>'+place.name+'</b><small>'+(done?'ได้ตราแล้ว':current?'กำลังผจญภัย':'รอไปสำรวจ')+'</small><small class="secret-stamp '+(hasReward(discoveryId(i+1,'stamp'))?'found':'')+'">'+(hasReward(discoveryId(i+1,'stamp'))?discoveryConfig(i+1).icon+' พบทางลับแล้ว':'◇ ทางลับรอค้นหา')+'</small></div>';
@@ -112,7 +113,8 @@ function renderCoinGoal(stage){
   if(stage<1||stage>4)return;
   if(currentScreen==="stage2Screen"&&stage2Scene?.finished)return;
   const count=Math.min(3,stageCoinCount(stage)),target=stage===1?$("#adventureGoal"):$("#extraStageSubtitle");
-  target.innerHTML='<span class="mission-copy">'+(count===3?'เก็บครบแล้ว!':'ลองเก็บ 3 เหรียญ')+'</span><span class="mission-coins" aria-label="เก็บเหรียญ '+count+' จาก 3">'+[0,1,2].map(i=>'<span class="mission-coin '+(i<count?'earned':'')+'" aria-hidden="true">🪙</span>').join('')+'</span><span class="mission-exit">→ '+TRAIL[stage-1].exit+'</span>';
+  const badge=count===3?dinoArt(stage,true):dinoEgg(stage,count);
+  target.innerHTML='<span class="dino-hud">'+badge+'</span>'+'<span class="mission-copy">'+(count===3?'เก็บครบแล้ว!':'3 เหรียญฟักไข่')+'</span><span class="mission-coins" aria-label="เก็บเหรียญ '+count+' จาก 3">'+[0,1,2].map(i=>'<span class="mission-coin '+(i<count?'earned':'')+'" aria-hidden="true">🪙</span>').join('')+'</span><span class="mission-exit">→ '+TRAIL[stage-1].exit+'</span>';
 }
 function clearPlayFeedback(){
   feedbackTimers.clear();$("#pickupFeedback").hidden=true;$("#celebration").classList.remove("active");
@@ -140,13 +142,14 @@ function jumpAssistStep(owner,stage,request=false){
   if(!a.consumed&&a.until>=now&&(grounded||now-a.groundedAt<=100)){
     owner.hero.setVelocityY(-620);a.until=-Infinity;a.groundedAt=-Infinity;a.consumed=true;
     kiteJump(owner);
+    if(owner.hatchling&&!owner.hatchling.reduced&&!owner.playground?.paused)owner.hatchling.burst=1;
   }
 }
 
 function collectCoin(owner,stage,coin){
   if(!canCollect(owner,stage)||!coin.active)return;
   coin.disableBody(true,true);
-  if(claimReward(coin.getData("rewardId"),()=>state.coins++)){save();pickupFeedback(stage);}
+  if(claimReward(coin.getData("rewardId"),()=>state.coins++)){save();pickupFeedback(stage);hatchDino(owner,stage);}
   if(stage>1)updateStage2Hud();
 }
 
@@ -411,6 +414,7 @@ function addPlayground(owner,stage){
     owner.physics.add.overlap(owner.hero,orb,()=>collectPlaygroundFlower(owner,flower));
   });
   addKite(owner);
+  hatchDino(owner,stage);
   updatePlayground(owner);
 }
 function pausePlayground(owner){const p=owner?.playground;if(p){p.paused=true;p.platform.body.setVelocityX(0);}}
@@ -420,6 +424,7 @@ function updatePlayground(owner){
   const allowed=canCollect(owner,p.config.stage)&&!owner.modal&&!document.hidden&&!p.paused;
   updateSkyBuddy(owner,allowed);
   updateKite(owner,allowed);
+  updateHatchling(owner,allowed);
   if(p.platform.x>=p.right)p.direction=-1;else if(p.platform.x<=p.left)p.direction=1;
   p.platform.body.setVelocityX(allowed&&p.started?p.direction*p.speed:0);
   for(const d of p.decor){d.object.x=p.platform.x+d.dx;d.object.y=p.platform.y+d.dy;}
@@ -977,6 +982,192 @@ function wingPicture(w){
   return '<svg viewBox="0 0 96 96" aria-hidden="true"><g stroke="#41375a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+art[w.word]+'</g></svg>';
 }
 
+// Round 21. The same three coins that light the HUD hatch a companion.
+// No new reward IDs, physics, input handlers in the world, or save writes.
+const DINOS=[
+  {name:'มะนาว',skin:'#65dfac',dark:'#24b798',crest:'#ffc854'},
+  {name:'บลู',skin:'#77ceff',dark:'#589ae8',crest:'#ff9d86'},
+  {name:'องุ่น',skin:'#c8a1ff',dark:'#9163d3',crest:'#7ce9da'},
+  {name:'พีช',skin:'#ffa099',dark:'#ea6988',crest:'#ffdc59'}
+];
+const dinoCount=stage=>Math.min(3,stageCoinCount(stage));
+const dinoHatched=stage=>dinoCount(stage)===3;
+function dinoEgg(stage,count){
+  const c=DINOS[stage-1];
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 57C16 29 34 5 50 5S84 29 84 57C84 105 16 105 16 57" fill="#fffbe9" stroke="#34395e" stroke-width="5"/>'+
+    '<g fill="'+c.skin+'"><circle cx="33" cy="53" r="11"/><circle cx="59" cy="76" r="9"/><circle cx="61" cy="25" r="7"/></g>'+
+    (count?'<path d="M18 48L35 37L52 52'+(count===2?'L66 41L83 53M52 52L45 60L56 70':'')+'" fill="none" stroke="#34395e" stroke-width="6" stroke-linejoin="round"/>':'')+'</svg>';
+}
+function dinoArt(stage,happy=false){
+  const {skin,dark,crest}=DINOS[stage-1];
+  // A different silhouette for each island: sprout, fins, crystal and crown.
+  const top=['M94 44Q65 11 85 10Q99 9 101 32Q114 -1 130 12Q132 29 104 44',
+    'M84 45Q52 25 78 14L95 34Q89 1 107 9Q120 12 105 43',
+    'M77 39L72 18L92 26L101 4L115 26L129 20L123 41',
+    'M78 41L68 11L89 23L99 5L110 22L131 12L120 40'][stage-1];
+  return `<svg viewBox="0 0 200 190" aria-hidden="true">
+    <g stroke="#303758" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="${crest}" d="M51 145L21 111Q44 109 59 123L43 93L78 105L61 67L85 80"/>
+      <path fill="${dark}" d="M94 124C60 149 28 131 15 117Q4 105 7 126C11 160 52 175 88 166"/>
+      <ellipse fill="${skin}" cx="93" cy="128" rx="48" ry="45"/>
+      <ellipse fill="#fff5c5" stroke="none" cx="104" cy="139" rx="30" ry="29"/>
+      <path fill="${dark}" d="M126 127Q159 107 154 132Q152 149 128 145"/>
+      <g fill="${skin}"><ellipse cx="71" cy="161" rx="20" ry="15"/><ellipse cx="127" cy="161" rx="20" ry="15"/></g>
+      <path fill="none" stroke="#fff6d7" d="M67 164l-2 6m11-5v6m42-5v5m10-6 1 6"/>
+      <path fill="${crest}" d="${top}"/>
+      <path fill="${skin}" d="M49 53Q30 33 25 49Q19 68 42 79Q30 103 56 103C74 127 160 120 172 91Q183 65 155 58C141 15 70 16 49 53Z"/>
+      <path fill="${dark}" stroke="none" d="M50 66Q29 51 34 63L46 75M72 34Q81 29 89 30L82 44Q77 47 72 34"/>
+      <path fill="#fffae5" stroke="none" d="M96 109C90 86 112 76 162 75Q178 76 167 94Q150 115 96 109"/>
+      <g fill="#ff8b91" stroke="none"><ellipse cx="67" cy="88" rx="11" ry="6"/><ellipse cx="153" cy="84" rx="9" ry="5"/></g>
+      ${happy?'<path d="M71 73Q79 59 87 73M129 68Q136 56 143 68" fill="none" stroke-width="6"/>':
+        '<g fill="#303758" stroke="none"><ellipse cx="80" cy="72" rx="7" ry="10"/><ellipse cx="136" cy="67" rx="6.5" ry="9"/><g fill="white"><circle cx="82" cy="68" r="3"/><circle cx="138" cy="64" r="3"/></g></g>'}
+      <path fill="#ff8580" d="M100 89Q113 95 126 87Q116 111 100 89Z"/>
+      <path fill="${skin}" d="M57 125Q61 146 83 143Q96 136 77 124"/>
+      <path stroke="#fff" opacity=".75" fill="none" stroke-width="6" d="M110 36q10 0 17 6"/>
+    </g></svg>`;
+}
+function dinoMenu(){
+  const n=DINOS.filter((_,i)=>dinoHatched(i+1)).length;
+  const stage=DINOS.findIndex((_,i)=>dinoHatched(i+1))+1||1;
+  $('#dinoBadge').innerHTML=dinoArt(stage);
+  $('#dinoNest').innerHTML=DINOS.map((_,i)=>dinoHatched(i+1)?dinoArt(i+1,true):dinoEgg(i+1,dinoCount(i+1))).join('');
+  $('#dinoStatus').textContent='ฟักแล้ว '+n+'/4 · '+(n===4?'มาเป่าฟองกัน!':'เก็บ 3 เหรียญในแต่ละด่าน');
+}
+// Small graphics drawn once, behind the hero. Never place a second body in the scene.
+function hatchDino(owner,stage){
+  if(owner.hatchling||!dinoHatched(stage))return;
+  const {skin,dark,crest}=DINOS[stage-1],hex=c=>parseInt(c.slice(1),16);
+  const g=owner.add.graphics(),b=owner.add.graphics(),ink=0x35365e;
+  const dot=(x,y,r,c)=>g.fillStyle(c).fillCircle(x,y,r);
+  const round=(x,y,r,c)=>{dot(x,y,r+2.4,ink);dot(x,y,r,c);};
+  g.lineStyle(3,ink).strokeTriangle(-11,10,-35,1,-19,21).fillStyle(hex(dark)).fillTriangle(-11,10,-35,1,-19,21);
+  round(-4,10,17,hex(skin));dot(0,14,10,0xffefae);
+  for(const x of [-11,6])round(x,24,6,hex(dark));
+  for(const x of [-14,0,13])round(x,x===0?-30:-25,6,hex(crest));
+  round(1,-8,22,hex(skin));round(18,-5,12,hex(skin));dot(10,-6,15,hex(skin));
+  for(const x of [-6,14]){dot(x,-11,4,ink);dot(x+1,-12,1.5,0xffffff);}
+  dot(-12,-3,4,0xff8b98);
+  g.lineStyle(2.5,ink).beginPath().moveTo(2,-3).lineTo(6,0).lineTo(10,-3).strokePath();
+  for(const [x,y,r]of [[24,4,6],[36,-10,9],[19,-22,5],[-18,-13,5],[-29,1,8]]){
+    b.fillStyle(0xbcfaff,.68).fillCircle(x,y,r).lineStyle(1.8,0xffffff).strokeCircle(x,y,r).fillStyle(0xffffff).fillCircle(x-2,y-2,1.8);
+  }
+  for(const part of [g,b])owner.children.moveTo(part,owner.children.getIndex(owner.hero));
+  owner.hatchling={g,b,t:0,burst:0,reduced:owner.friend.reducedMotion};
+  g.setVisible(false);b.setVisible(false);
+}
+function updateHatchling(owner,allowed){
+  const a=owner.hatchling;if(!a||!allowed)return;
+  const {g,b,reduced}=a,h=owner.hero;
+  const visible=!owner.friend.active;
+  g.setVisible(visible);
+  if(!visible){a.burst=0;b.setVisible(false);return;}
+  const dt=Math.min(50,owner.game.loop.delta||16.67);
+  a.t+=dt;
+  const dir=h.flipX?-1:1;
+  const x=h.x-dir*(owner.friend.progress===2?146:owner.skyBuddy?110:77);
+  const bob=reduced?0:Math.sin(a.t/250)*5;
+  let y=Math.max(46,h.y-(owner.friend.progress===2?34:owner.skyBuddy?62:44)+bob);
+  const left=owner.cameras.main.scrollX||0;
+  const close=Math.max(left+39,Math.min(left+921,x));
+  g.x=Math.abs(close-h.x)<48?h.x+dir*69:close;
+  // Lift away from uncollected flowers near the cloud. The approach ramp
+  // leaves the existing pickup rings and all collision coordinates alone.
+  for(const f of owner.playground.flowers){
+    if(f.collected)continue;
+    const across=Math.min(1,Math.max(0,(120-Math.abs(g.x-f.orb.x))/58));
+    if(!across)continue;
+    const lift=Math.min(1,Math.max(0,(f.orb.y+114-y)/75));
+    y-=Math.max(0,y-f.orb.y+69)*across*lift;
+  }
+  g.y=y;g.scaleX=dir;
+  a.burst=Math.max(0,a.burst-dt/730);
+  b.setVisible(a.burst>0);b.x=g.x;b.y=y-18-(1-a.burst)*56;b.setAlpha(a.burst);
+}
+
+// The bubble house works for first-time visitors too. Only earned companions
+// travel in a stage. A guest or the letter activity never modifies progress.
+let dino=null,dinoCursor=0;
+function dinoActive(s){
+  return !!s&&s===dino&&currentScreen==='dinoScreen'&&!document.hidden&&!s.paused;
+}
+function openDino(){
+  if(currentScreen!=='menuScreen'||document.hidden)return;
+  show('dinoScreen');
+  const stage=DINOS.findIndex((_,i)=>dinoHatched(i+1))+1||1;
+  dinoRound(stage);
+}
+function dinoRound(stage){
+  const words=[0,1,2].map(i=>WORDS[(dinoCursor+i)%WORDS.length]);
+  dinoCursor=(dinoCursor+3)%WORDS.length;
+  dino={words,stage,index:0,turn:0,paused:false};
+  dinoAsk(dino);
+}
+function dinoAsk(s){
+  s.phase='ask';s.hint=false;
+  const w=s.words[s.index];
+  const first=w.word[0].toUpperCase();
+  const pool=[...new Set(WORDS.map(x=>x.word[0].toUpperCase()))].filter(x=>x!==first);
+  const other=pool[Math.floor(Math.random()*pool.length)];
+  s.answer=Math.random()<.5?0:1;
+  s.letters=s.answer?[other,first]:[first,other];
+  drawDino(s);speak(w.word);
+}
+function dinoPick(s,i){
+  if(i!==s.answer){
+    s.hint=true;drawDino(s);spell(s.letters[s.answer]);return;
+  }
+  s.phase='pop';drawDino(s);speak(s.words[s.index].word);
+}
+function drawDino(s){
+  const turn=++s.turn,ask=s.phase==='ask',end=s.phase==='rainbow',w=s.words[s.index];
+  const won=ask?s.index:end?3:s.index+1;
+  const bind=(button,fn)=>wingTap(button,()=>{if(dinoActive(s)&&s.turn===turn)fn();});
+  const el=name=>$('#dino'+name);
+  el('Panel').dataset.phase=s.paused?'rest':s.phase;
+  el('Panel').dataset.stage=s.stage;
+  el('Pilot').innerHTML=dinoArt(s.stage,!ask);
+  el('Name').textContent=DINOS[s.stage-1].name+' · '+(dinoHatched(s.stage)?'ด่าน '+s.stage:'มาเยี่ยม');
+  el('Change').hidden=s.paused;
+  el('Rainbow').innerHTML=['#ff7f8b','#ffca45','#57d9b0'].map((color,i)=>'<path d="M'+(20+14*i)+' 160a'+(140-14*i)+' '+(140-14*i)+' 0 0 1 '+(280-28*i)+' 0" stroke="'+(i<won?color:'#fff9')+'" fill="none" stroke-width="15"/>').join('');
+  el('Gems').innerHTML=s.words.map((item,i)=>'<span>'+(i<won?wingPicture(item):'✦')+'</span>').join('');
+  el('Prompt').textContent=s.paused?'พักสักนิด':end?'สายรุ้งมาแล้ว! แตะรูปเพื่อฟัง':!ask?'เก่งมาก!':s.hint?'ลองแตะตัวที่มีดาว':'คำนี้ขึ้นต้นด้วยตัวไหน';
+  const board=el('Board'),tools=el('Tools');
+  board.innerHTML='';tools.innerHTML='';
+  if(s.paused){
+    board.innerHTML='<button class="dino-next">▶ เล่นต่อ</button>';
+    wingTap($$('#dinoBoard button')[0],()=>{
+      if(dino!==s||currentScreen!=='dinoScreen'||document.hidden||!s.paused||s.turn!==turn)return;
+      s.paused=false;drawDino(s);speak(w.word);
+    });return;
+  }
+  if(end){
+    board.innerHTML=s.words.map((item,i)=>'<button class="dino-bubble" aria-label="ฟัง '+item.word+'">'+wingPicture(item)+'<b>'+item.word.toUpperCase()+'</b></button>').join('');
+    $$('#dinoBoard button').forEach((btn,i)=>bind(btn,()=>speak(s.words[i].word)));
+    tools.innerHTML='<button class="dino-next">เป่าฟองอีก 3 คำ</button>';
+    bind($$('#dinoTools button')[0],()=>dinoRound(s.stage));return;
+  }
+  const picture='<button class="dino-bubble" aria-label="ฟังคำอีกครั้ง">'+wingPicture(w)+'</button>';
+  board.innerHTML=picture+(ask?s.letters.map((letter,i)=>'<button class="dino-key'+(s.hint&&i===s.answer?' lit':'')+'">'+letter+'</button>').join(''):'<strong>'+w.word.toUpperCase()+'</strong>');
+  const [pic,...keys]=$$('#dinoBoard button');
+  bind(pic,()=>speak(w.word));keys.forEach((key,i)=>bind(key,()=>dinoPick(s,i)));
+  tools.innerHTML=ask?'<button>ฟังคำ</button><button>ฟังตัวแรก</button>':'<button>ฟังสะกด</button><button class="dino-next">'+(won===3?'ดูสายรุ้ง':'เป่าฟองต่อ')+' ›</button>';
+  const [one,two]=$$('#dinoTools button');
+  bind(one,()=>ask?speak(w.word):spell(w.word));
+  bind(two,()=>{
+    if(ask){s.hint=true;drawDino(s);spell(s.letters[s.answer]);}
+    else if(won===3){stopSpeech();s.phase='rainbow';drawDino(s);}
+    else{s.index++;dinoAsk(s);}
+  });
+}
+function initDino(){
+  wingTap($('#dinoStart'),openDino);
+  wingTap($('#dinoHome'),()=>{if(currentScreen==='dinoScreen'&&!document.hidden)show('menuScreen');});
+  wingTap($('#dinoChange'),()=>{
+    if(!dinoActive(dino))return;
+    dino.stage=dino.stage%4+1;drawDino(dino);
+  });
+}
+
 // Round 20. The constellation path uses the same 0..96 drawing space as wingPicture.
 // These are landmarks, not hitboxes in the Phaser world. The last edge closes itself.
 const ORBIT_PATHS={
@@ -1415,6 +1606,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  dino=null;
   orbitClose();
   kiteDraft=null;
   closeReef();
@@ -2127,6 +2319,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  if(dino&&!dino.paused){dino.paused=true;drawDino(dino);}
   orbitPause();
   pauseReef();
   pauseFlight();
@@ -2150,6 +2343,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
-initOrbit();initKite();initReef();initFlight();initWings();
+initDino();initOrbit();initKite();initReef();initFlight();initWings();
 window.ArcadeGameReady=true;
 })();
