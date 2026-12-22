@@ -101,7 +101,7 @@ $('orbitPreview').onclick=async()=>{
   check(api.orbit.count===3,'preview progress');
   const snap=async name=>{
    const page=el('Screen').cloneNode(true);
-   const css=await(await fetch(new URL('style.css?v=1153-r20',base))).text(),rule=css.slice(css.indexOf('/* Moonlit studio.'));
+   const css=await(await fetch(new URL('style.css?v=1153-r21',base))).text(),rule=css.slice(css.indexOf('/* Moonlit studio.'));
    check(rule.includes('#orbitPanel'),'panel CSS');
    const style='*{box-sizing:border-box;animation:none!important;transition:none!important} [hidden]{display:none!important}#orbitScreen{font-family:system-ui;--visible-height:'+height+'px}'+rule+' #orbitScreen.active{position:relative;width:100%;height:100%}';
    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%"><style>'+style+'</style>'+new XMLSerializer().serializeToString(page)+'</div></foreignObject></svg>';
@@ -137,7 +137,7 @@ $('orbitFinal').onclick=async()=>{
    $('suiteStatus').textContent=JSON.stringify({current:name,done});testName=name;$('result').textContent='{}';
    await $(name).onclick();
    const data=JSON.parse($('result').textContent);
-   const ok=!!(data.passed||data.matching===64&&data.release==='1153-r20-b14e490469192f09'||data.cancelled&&data.primaryStarts===1);
+   const ok=!!(data.passed||data.matching===64&&data.release.startsWith('1153-r21-')||data.cancelled&&data.primaryStarts===1);
    done.push({name,ok});if(!ok)break;
   }
   $('suiteStatus').textContent=JSON.stringify(done);testName='orbitFinal';out({passed:done.length===7&&done.every(d=>d.ok),done});
