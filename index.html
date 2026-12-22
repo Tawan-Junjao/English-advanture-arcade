@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r19">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r20">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -27,12 +27,48 @@
     <button id="reefStart"><span id="reefBadge" aria-hidden="true"></span><span>วงดนตรีใต้ทะเล<small>ฟังคำแล้วแต่งเพลง</small></span></button>
     <button id="wingsStart"><span id="wingsMark" aria-hidden="true"></span><span>สวนผีเสื้อจับคู่<small>แตะรูปคู่กัน เติมสีให้ปีก</small></span></button>
     <button id="kiteStart"><span id="kiteBadge" aria-hidden="true"></span><span><b>ว่าวสายรุ้ง</b><small id="kiteInvite">แต่งว่าว แล้วพาไปกระโดด</small></span><span aria-hidden="true">›</span></button>
+    <button id="orbitStart"><span id="orbitBadge" aria-hidden="true"></span><span><b>กระต่ายต่อดาว</b><small>ฟังคำ ลากดาว วาดรูป</small></span></button>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
+  </div>
+</section>
+
+<section id="orbitScreen" class="screen" aria-labelledby="orbitTitle">
+  <div id="orbitPanel">
+    <header>
+      <button id="orbitHome" aria-label="กลับหน้าหลัก">‹ กลับ</button>
+      <h2 id="orbitTitle">กระต่ายต่อดาว</h2>
+      <div id="orbitMedals" role="img"></div>
+    </header>
+    <div class="orbit-world">
+      <div class="orbit-host">
+        <div id="orbitPilot" aria-hidden="true"></div>
+        <p id="orbitPrompt" role="status" aria-live="polite"></p>
+      </div>
+      <div id="orbitSky">
+        <div id="orbitChoices"></div>
+        <div id="orbitMap" hidden>
+          <div id="orbitGhost" aria-hidden="true"></div>
+          <div id="orbitLines" aria-hidden="true"></div>
+          <button id="orbitStar" aria-label="ต่อดาวที่สว่าง"></button>
+        </div>
+        <div id="orbitPrize" hidden>
+          <div id="orbitArt"></div>
+          <b lang="en" id="orbitWord"></b>
+        </div>
+      </div>
+      <div class="orbit-actions">
+        <button id="orbitHear">ฟังอีกครั้ง</button>
+        <button id="orbitHelp">ใบ้ให้หน่อย</button>
+        <button id="orbitSpell">สะกดคำ</button>
+        <button id="orbitNext"></button>
+      </div>
+    </div>
+    <div id="orbitPause" hidden><button id="orbitResume">▶ เล่นต่อ</button></div>
   </div>
 </section>
 
@@ -301,11 +337,11 @@
 </section>
 
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r19"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r19"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r19"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r19"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r19"></script>
-<script type="application/json" data-src="main.js?v=1153-r19"></script>
-<script src="boot-loader.js?v=1153-r19"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r20"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r20"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r20"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r20"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r20"></script>
+<script type="application/json" data-src="main.js?v=1153-r20"></script>
+<script src="boot-loader.js?v=1153-r20"></script>
 </body></html>

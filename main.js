@@ -977,6 +977,179 @@ function wingPicture(w){
   return '<svg viewBox="0 0 96 96" aria-hidden="true"><g stroke="#41375a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+art[w.word]+'</g></svg>';
 }
 
+// Round 20. The constellation path uses the same 0..96 drawing space as wingPicture.
+// These are landmarks, not hitboxes in the Phaser world. The last edge closes itself.
+const ORBIT_PATHS={
+  cat:[[14,16],[48,26],[82,16],[78,60],[48,79],[18,60]],
+  apple:[[47,31],[76,29],[85,58],[65,83],[32,83],[12,55],[20,29]],
+  fish:[[10,51],[36,32],[65,43],[87,34],[87,66],[64,57],[36,69]],
+  hat:[[21,23],[75,23],[71,55],[87,68],[48,78],[9,68],[25,55]],
+  bee:[[10,54],[25,32],[55,32],[87,52],[57,74],[24,74]],
+  dog:[[10,48],[26,24],[68,24],[86,48],[65,76],[31,76]],
+  egg:[[48,11],[70,28],[76,58],[60,79],[35,79],[19,58],[26,28]],
+  car:[[10,68],[16,44],[36,23],[62,23],[82,44],[86,68]],
+  lion:[[16,22],[46,11],[80,23],[87,52],[66,80],[28,80],[9,50]],
+  milk:[[26,32],[35,10],[61,10],[70,32],[70,82],[26,82]]
+};
+const orbitBunny='<svg viewBox="0 0 200 180" aria-hidden="true" stroke="#3c3265" stroke-width="4" stroke-linejoin="round">'+
+  '<path d="M62 136Q68 161 48 168Q77 173 87 139M112 140Q117 172 147 168Q129 161 137 135" fill="#ffae5b"/>'+
+  '<circle cx="100" cy="82" r="66" fill="#8be6fb"/><circle cx="100" cy="81" r="59" fill="#6eaaf2" stroke="#d5ffff"/>'+
+  '<path d="M40 92L22 67" stroke="#ffdc74"/><circle cx="20" cy="62" r="9" fill="#ffe579"/>'+
+  '<path d="M62 70C25 1 75 -6 89 58Q100 56 111 58C127 -8 175 6 138 70C183 141 16 141 62 70Z" fill="#fff8eb"/>'+
+  '<path d="M72 61Q51 16 65 28Q78 37 81 59M119 59Q136 13 139 31Q141 41 128 62" fill="#ff98ae" stroke="none"/>'+
+  '<g fill="#3c3265" stroke="none"><ellipse cx="78" cy="86" rx="5.5" ry="7"/><ellipse cx="122" cy="86" rx="5.5" ry="7"/>'+
+  '<g fill="white"><circle cx="80" cy="83" r="2"/><circle cx="124" cy="83" r="2"/></g>'+
+  '<g fill="#ffabb5"><ellipse cx="67" cy="98" rx="9" ry="5"/><ellipse cx="133" cy="98" rx="9" ry="5"/></g></g>'+
+  '<path d="M92 94Q100 101 108 94Q101 116 92 94" fill="#f47985" stroke-width="3"/>'+
+  '<path d="M36 100Q99 138 164 100Q159 156 100 159Q43 154 36 100" fill="#ff785b"/>'+
+  '<path d="M37 99Q16 102 22 117Q97 154 178 117Q184 102 163 99Q100 128 37 99Z" fill="#ffba51"/>'+
+  '<path d="M32 110Q100 139 168 109" stroke="#fff2a6" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+  '<g fill="#fff9e8"><ellipse cx="65" cy="115" rx="13" ry="10"/><ellipse cx="135" cy="115" rx="13" ry="10"/></g>'+
+  '<path d="M100 111L107 121L119 124L110 133L111 145L100 140L89 145L90 133L81 124L93 121Z" fill="#ffe257" stroke-width="3"/></svg>';
+const orbitSpark='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6Q24 -1 28 6L33 14L43 16Q49 18 44 24L37 31L38 42Q38 47 32 44L24 40L15 44Q9 47 10 40L11 31L4 24Q-1 17 6 16L16 14Z" fill="currentColor" stroke="white" stroke-width="2.4"/><path d="M13 21L20 19L24 11" stroke="#fffbe1" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const orbitSpeaker='<svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M2 10h6l8-7v24l-8-7H2Z"/><path d="M20 10q5 5 0 10M24 6q9 9 0 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
+let orbit=null,orbitCursor=0;
+const orb=id=>$('#orbit'+id);
+const liveOrbit=s=>!!s&&orbit===s&&currentScreen==='orbitScreen'&&!s.paused&&!document.hidden;
+function orbitStart(){
+  if(document.hidden||!(currentScreen==='menuScreen'||(liveOrbit(orbit)&&orbit.phase==='gallery')))return;
+  show('orbitScreen');
+  const deck=Object.keys(ORBIT_PATHS).map(k=>WORDS.find(w=>w.word===k)).filter(Boolean);
+  const words=[0,1,2].map(i=>deck[(orbitCursor+i)%deck.length]);
+  orbitCursor=(orbitCursor+3)%deck.length;
+  orbit={words,index:0,turn:0,paused:false,drag:null};
+  orbitAsk(orbit);
+}
+function orbitAsk(s){
+  const w=s.words[s.index];
+  s.turn++;s.phase='choose';s.count=0;s.hint=false;s.missed=null;
+  s.options=reefShuffle([w,...reefShuffle(WORDS.filter(x=>x!==w)).slice(0,s.index?2:1)]);
+  renderOrbit(s);speak(w.word);
+}
+function orbitRelease(s){
+  if(!s||s.drag===null)return;
+  const id=s.drag;s.drag=null;
+  try{orb('Map').releasePointerCapture?.(id);}catch{}
+}
+function orbitClose(){
+  if(!orbit)return;
+  orbitRelease(orbit);orbit=null;
+  for(const id of ['Art','Ghost','Lines','Choices','Word','Prompt','Medals'])orb(id).innerHTML='';
+}
+function orbitPause(){
+  if(!orbit||orbit.paused||currentScreen!=='orbitScreen')return;
+  orbitRelease(orbit);orbit.paused=true;orbit.turn++;
+  renderOrbit(orbit);
+}
+function orbitSelect(s,turn,w){
+  if(!liveOrbit(s)||s.turn!==turn||!s.options.includes(w))return;
+  if(s.phase==='gallery'){
+    s.highlight=w;renderOrbit(s);speak(w.word);return;
+  }
+  if(s.phase!=='choose')return;
+  if(w===s.words[s.index])s.phase='draw';
+  else{s.missed=w;s.hint=true;}
+  renderOrbit(s);
+}
+function orbitPoint(s){
+  if(!liveOrbit(s)||s.phase!=='draw')return;
+  const w=s.words[s.index];
+  if(++s.count===ORBIT_PATHS[w.word].length){
+    orbitRelease(s);s.phase='prize';renderOrbit(s);speak(w.word);
+  }else orbitTrace(s);
+}
+function orbitTrace(s){
+  const path=ORBIT_PATHS[s.words[s.index].word],i=s.count,[x,y]=path[i];
+  const dots=path.map(([a,b],k)=>k===i?'':'<circle cx="'+a+'" cy="'+b+'" r="'+(k<i?2.8:2)+'" fill="'+(k<i?'#ffdf5b':'#dbeaff')+'" stroke="#fff" stroke-width=".7"/>').join('');
+  orb('Lines').innerHTML='<svg viewBox="0 0 96 96"><polygon points="'+path.join(' ')+'" fill="none" stroke="#e3edff" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round" stroke-dasharray="1.7 2.1"/>'+
+    (i>1?'<polyline points="'+path.slice(0,i).join(' ')+'" fill="none" stroke="#ffe873" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>':'')+dots+'</svg>';
+  const star=orb('Star');
+  star.style.left=x/96*100+'%';star.style.top=y/96*100+'%';
+  star.setAttribute('aria-label','ต่อดาวดวงที่ '+(i+1)+' จาก '+path.length);
+}
+function orbitMove(s,event){
+  if(!liveOrbit(s)||s.phase!=='draw'||s.drag===null||event.pointerId!==s.drag)return;
+  const rect=orb('Map').getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const [x,y]=ORBIT_PATHS[s.words[s.index].word][s.count];
+  const dx=event.clientX-rect.left-x*rect.width/96,dy=event.clientY-rect.top-y*rect.height/96;
+  if(Math.hypot(dx,dy)<=Math.max(25,rect.width*.104))orbitPoint(s);
+}
+function renderOrbit(s){
+  const w=s.words[s.index],choosing=s.phase==='choose',drawing=s.phase==='draw',won=s.phase==='prize',gallery=s.phase==='gallery';
+  const panel=orb('Panel'),earned=gallery?3:s.index+Number(won);
+  panel.dataset.phase=s.phase;
+  panel.classList.toggle('orbit-rest',s.paused);
+  orb('Pause').hidden=!s.paused;
+  orb('Medals').innerHTML=[0,1,2].map(i=>'<i class="'+(i<earned?'lit':'')+'">'+orbitSpark+'</i>').join('');
+  orb('Medals').setAttribute('aria-label','ได้ภาพแล้ว '+earned+' จาก 3');
+  orb('Choices').hidden=!(choosing||gallery);
+  orb('Map').hidden=!drawing;orb('Prize').hidden=!won;
+  orb('Hear').hidden=gallery;orb('Help').hidden=won||gallery;
+  orb('Help').textContent=choosing?'ใบ้ให้หน่อย':'ช่วยต่อ 1 ดวง';
+  orb('Spell').hidden=!won;orb('Next').hidden=choosing||drawing;
+  orb('Next').textContent=gallery?'เล่นอีกชุด ›':s.index===2?'ดูท้องฟ้า ›':'รูปต่อไป ›';
+  orb('Prompt').textContent=choosing?(s.missed?'ลองรูปที่มีดาวนะ':s.hint?'ดูดาวตรงรูปสิ':'ฟังแล้วแตะรูปที่ใช่'):drawing?'แตะหรือลากตามดาวสีทอง':won?['เก่งจัง ต่อได้แล้ว!','ว้าว! อีกภาพเดียว','ครบสามภาพแล้ว!'][s.index]:'แตะรูปให้ดาวเปล่งแสง';
+  orb('Choices').innerHTML='';
+  if(choosing||gallery){
+    const turn=++s.turn;
+    orb('Choices').classList.toggle('trio',s.options.length===3);
+    orb('Choices').innerHTML=s.options.map((item,i)=>{
+      const mark=choosing?s.hint&&item===w:item===s.highlight;
+      return '<button aria-label="'+(gallery?'ฟัง '+item.word:'รูปที่ '+(i+1)+' '+item.pic)+'" class="orbit-bubble'+(mark?' marked':'')+(item===s.missed?' dim':'')+'">'+
+        wingPicture(item)+(mark?'<i>'+orbitSpark+'</i>':'')+(gallery?'<b lang="en">'+item.word.toUpperCase()+'</b>':'')+'</button>';
+    }).join('');
+    $$('#orbitChoices button').forEach((button,i)=>wingTap(button,()=>orbitSelect(s,turn,s.options[i])));
+  }else if(drawing){
+    orb('Ghost').innerHTML=wingPicture(w);orbitTrace(s);
+  }else{
+    orb('Word').textContent=w.word.toUpperCase();orb('Art').innerHTML=wingPicture(w);
+  }
+}
+function initOrbit(){
+  orb('Pilot').innerHTML=orb('Badge').innerHTML=orbitBunny;
+  orb('Hear').innerHTML=orbitSpeaker+' ฟังอีกครั้ง';
+  orb('Star').innerHTML=orbitSpark;
+  wingTap(orb('Start'),orbitStart);
+  const act=(id,fn)=>wingTap(orb(id),()=>{if(liveOrbit(orbit))fn(orbit);});
+  act('Home',()=>show('menuScreen'));
+  act('Hear',s=>{if(s.phase!=='gallery')speak(s.words[s.index].word);});
+  act('Spell',s=>{if(s.phase==='prize')spell(s.words[s.index].word);});
+  act('Help',s=>{
+    if(s.phase==='choose'){s.hint=true;renderOrbit(s);}
+    else if(s.phase==='draw'&&s.drag===null)orbitPoint(s);
+  });
+  act('Next',s=>{
+    if(s.phase==='gallery')return orbitStart();
+    if(s.phase!=='prize')return;
+    if(s.index===2){s.phase='gallery';s.options=s.words;s.missed=null;renderOrbit(s);}
+    else{s.index++;orbitAsk(s);}
+  });
+  wingTap(orb('Resume'),()=>{
+    if(!orbit?.paused||document.hidden||currentScreen!=='orbitScreen')return;
+    orbit.paused=false;renderOrbit(orbit);
+  });
+  // Capture on a stable surface so a child can lift and continue, or trace in one stroke.
+  const map=orb('Map'),star=orb('Star');
+  map.addEventListener('pointerdown',event=>{
+    const s=orbit;
+    if(!liveOrbit(s)||s.phase!=='draw'||event.isPrimary===false||event.button>0||s.drag!==null)return;
+    event.preventDefault();
+    s.drag=event.pointerId;
+    try{map.setPointerCapture?.(s.drag);}catch{}
+    if(star===event.target||star.contains?.(event.target))orbitPoint(s);else orbitMove(s,event);
+  },{passive:false});
+  map.addEventListener('pointermove',event=>orbitMove(orbit,event));
+  const lift=event=>{
+    // Ignore the child's implicit capture being transferred to the drawing surface.
+    if(event.type==='lostpointercapture'&&event.target!==map)return;
+    if(orbit?.drag===event.pointerId)orbitRelease(orbit);
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(type,lift);
+  for(const type of ['pointerup','pointercancel'])document.addEventListener(type,lift);
+  star.addEventListener('click',event=>{if(event.detail===0&&!event.pointerType)orbitPoint(orbit);});
+}
+
 // Round 16. A board and its garden visit last until the child leaves this screen.
 let wingSession=null, wingCursor=0;
 function wingTap(button,fn){
@@ -1242,6 +1415,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  orbitClose();
   kiteDraft=null;
   closeReef();
   closeFlight(false);
@@ -1953,6 +2127,7 @@ $("#testVoice").onclick=()=>speak("apple");$("#testLetters").onclick=()=>spell("
 $("#prepareAudio").onclick=()=>audioController.prepareOffline();
 if(typeof speechSynthesis!=="undefined"){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);else speechSynthesis.onvoiceschanged=loadVoices;}
 function leaveBackground(){
+  orbitPause();
   pauseReef();
   pauseFlight();
   pauseWings();
@@ -1975,6 +2150,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
-initKite();initReef();initFlight();initWings();
+initOrbit();initKite();initReef();initFlight();initWings();
 window.ArcadeGameReady=true;
 })();
