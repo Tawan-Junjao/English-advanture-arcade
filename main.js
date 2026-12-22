@@ -139,6 +139,7 @@ function jumpAssistStep(owner,stage,request=false){
   if(request)a.until=now+140;
   if(!a.consumed&&a.until>=now&&(grounded||now-a.groundedAt<=100)){
     owner.hero.setVelocityY(-620);a.until=-Infinity;a.groundedAt=-Infinity;a.consumed=true;
+    kiteJump(owner);
   }
 }
 
@@ -284,6 +285,25 @@ function persistFriend(stage,part){
   const id=friendId(stage,part);if(hasReward(id))return true;const previous=state.adventure.rewards;
   state.adventure.rewards=[...previous,id];if(save())return true;state.adventure.rewards=previous;return false;
 }
+// The camera updates its follow target after Scene.update and before culling.
+// Clamp only the caption, in world units. The pet and all pickup bodies stay put.
+function positionFriendLabel(f,camera){
+  const tag=f.bubble, anchor=f.pet.x;
+  const left=camera.scrollX||0, right=left+(camera.width||960);
+  const inside=anchor>=left&&anchor<=right;
+  tag.setVisible(inside);
+  if(!inside)return;
+  const inset=Math.ceil((tag.displayWidth||tag.width||0)/2)+12;
+  tag.x=Math.max(left+inset,Math.min(right-inset,anchor));
+  tag.y=f.progress===2?Math.max(28,f.pet.y-49):f.active?279:360;
+}
+function trackFriendLabel(owner){
+  const f=owner.friend,camera=owner.cameras.main;
+  const refresh=()=>positionFriendLabel(f,camera);
+  camera.on('followupdate',refresh);
+  owner.events.once('shutdown',()=>camera.off('followupdate',refresh));
+  refresh();
+}
 function addFriend(owner,stage){
   const config=FRIENDS[stage-1],label=(x,y,t,size)=>owner.add.text(x,y,t,{fontFamily:'Arial, sans-serif',fontSize:size+'px',fontStyle:'bold',color:'#4d4067',stroke:'#ffffff',strokeThickness:3,align:'center'}).setOrigin(.5);
   const f=owner.friend={config,active:false,progress:friendProgress(stage),tokens:[],retryAt:0,uiKey:'',reducedMotion:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
@@ -296,6 +316,7 @@ function addFriend(owner,stage){
     orb.body.enable=false;orb.setVisible(false);token.pic.setVisible(false);
     owner.physics.add.overlap(owner.hero,orb,()=>collectFriendPicture(owner,token));
   }
+  trackFriendLabel(owner);
   updateFriend(owner);
 }
 function stopFriendHunt(owner){
@@ -314,8 +335,9 @@ function updateFriend(owner){
   if(f.progress===2&&!owner.modal&&!document.hidden){
     const x=Math.max(50,owner.hero.x+(owner.hero.flipX?64:-64)),y=owner.hero.y-8;
     const next=f.reducedMotion?x:f.pet.x+(x-f.pet.x)*.14,bob=f.reducedMotion?0:Math.sin(performance.now()/260)*3;
-    f.pet.x=next;f.pet.y=y+bob;f.ring.x=next;f.ring.y=y+3+bob;f.bubble.x=next;f.bubble.y=y-49+bob;
+    f.pet.x=next;f.pet.y=y+bob;f.ring.x=next;f.ring.y=y+3+bob;
   }
+  positionFriendLabel(f,owner.cameras.main);
 }
 function startFriendHunt(owner){
   const f=owner?.friend;if(!f||f.progress===2||owner.modal||document.hidden||!canCollect(owner,f.config.stage))return;
@@ -388,6 +410,7 @@ function addPlayground(owner,stage){
     p.flowers.push(flower);orb.body.enable=!flower.collected;orb.setVisible(!flower.collected);flower.pic.setVisible(!flower.collected);
     owner.physics.add.overlap(owner.hero,orb,()=>collectPlaygroundFlower(owner,flower));
   });
+  addKite(owner);
   updatePlayground(owner);
 }
 function pausePlayground(owner){const p=owner?.playground;if(p){p.paused=true;p.platform.body.setVelocityX(0);}}
@@ -396,6 +419,7 @@ function updatePlayground(owner){
   const p=owner?.playground;if(!p)return;
   const allowed=canCollect(owner,p.config.stage)&&!owner.modal&&!document.hidden&&!p.paused;
   updateSkyBuddy(owner,allowed);
+  updateKite(owner,allowed);
   if(p.platform.x>=p.right)p.direction=-1;else if(p.platform.x<=p.left)p.direction=1;
   p.platform.body.setVelocityX(allowed&&p.started?p.direction*p.speed:0);
   for(const d of p.decor){d.object.x=p.platform.x+d.dx;d.object.y=p.platform.y+d.dy;}
@@ -778,6 +802,149 @@ function initReef(){
   });
 }
 
+// Rainbow kite. Design and bow progress are intentionally outside the save data.
+const KITE_PAINTS=[
+  {name:'แสงเช้า',ink:['#ff6876','#ffc83d','#54dfcf','#8469ef']},
+  {name:'ทะเล',ink:['#23c9c3','#b2ed68','#337fee','#7de5ff']},
+  {name:'ดอกไม้',ink:['#a467e9','#ff97b7','#fa5885','#ffce64']},
+  {name:'แสงดาว',ink:['#5966dc','#79d9ff','#ffb938','#ae84ff']}
+];
+let kiteChoice=null,kiteDraft=null;
+function kiteArt(choice){
+  const c=KITE_PAINTS[choice.paint].ink;
+  const bows=[0,1,2].map((i)=>'<g transform="translate('+[121,156,192][i]+' '+[211,234,245][i]+') rotate('+[20,-15,24][i]+')"><path d="M0 0L-14-9Q-18 0-14 9L0 0L14 9Q18 0 14-9Z" fill="'+c[i]+'"/><circle r="3.8" fill="#fff7ba"/></g>').join('');
+  return '<svg viewBox="0 0 220 260" aria-hidden="true"><g stroke="#493975" stroke-width="3" stroke-linejoin="round">'+
+    '<path d="M110 174Q108 229 156 234T212 252" fill="none"/>'+bows+
+    '<path fill="'+c[0]+'" d="M110 8L9 86 110 86Z"/><path fill="'+c[1]+'" d="M110 8L211 86 110 86Z"/>'+
+    '<path fill="'+c[2]+'" d="M110 191L9 86H110Z"/><path fill="'+c[3]+'" d="M110 191L211 86H110Z"/>'+
+    '<path d="M110 17L21 86 110 180 199 86Z" fill="none" stroke="white" stroke-width="3" stroke-dasharray="5 5"/>'+
+    '<g fill="white" stroke="none"><path d="M48 64l4 8 9 4-9 4-4 9-4-9-9-4 9-4ZM168 88l4 9 9 4-9 4-4 8-4-8-9-4 9-4Z"/><circle cx="136" cy="44" r="5"/><circle cx="85" cy="132" r="5"/></g>'+
+    '<circle cx="110" cy="86" r="44" fill="#fffbee"/><circle cx="110" cy="86" r="37" stroke="#f9cc6e" fill="none" stroke-dasharray="3 5"/></g>'+
+    '<g transform="translate(74 50) scale(.75)">'+wingPicture(WORDS[choice.pic]).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></svg>';
+}
+function kiteMenu(){
+  $('#kiteBadge').innerHTML=kiteArt(kiteChoice||{pic:0,paint:0});
+  $('#kiteInvite').textContent=kiteChoice?'เปลี่ยนลาย หรือเก็บว่าว':'แต่งว่าว แล้วพาไปกระโดด';
+}
+function kiteReady(s){
+  return !!s&&kiteDraft===s&&currentScreen==='kiteScreen'&&!document.hidden;
+}
+function renderKite(s){
+  $('#kiteModel').innerHTML=kiteArt(s);
+  $('#kiteWord').textContent=WORDS[s.pic].word.toUpperCase();
+  for(const [id,value] of [['Pics',s.pic],['Paints',s.paint]]){
+    $$('#kite'+id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===value)));
+  }
+}
+function openKite(){
+  if(currentScreen!=='menuScreen'||document.hidden)return;
+  show('kiteScreen');
+  const s=kiteDraft={...(kiteChoice||{pic:0,paint:0})};
+  $('#kitePilot').classList.toggle('girl',state.character==='girl');
+  $('#kitePutAway').hidden=!kiteChoice;
+  $('#kiteFly').textContent=state.stage===5?'ไปหน้าจบด่าน ›':'พาว่าวไปเล่น ›';
+  $('#kitePrompt').textContent=state.stage===5?'เล่นรอบใหม่เพื่อพาว่าวไปด้วย':'กระโดด 3 ครั้ง ให้โบสว่างครบ 3 อัน';
+  $('#kitePics').innerHTML=WORDS.map((w,i)=>'<button aria-label="รูปที่ '+(i+1)+' '+w.pic+'">'+wingPicture(w)+'</button>').join('');
+  $('#kitePaints').innerHTML=KITE_PAINTS.map(c=>'<button aria-label="'+c.name+'"><i style="background:conic-gradient('+[c.ink[1],c.ink[3],c.ink[2],c.ink[0]].map((v,i)=>v+' '+i*25+'% '+(i+1)*25+'%').join(',')+')"></i></button>').join('');
+  $$('#kitePics button').forEach((b,i)=>wingTap(b,()=>{
+    if(!kiteReady(s))return;
+    s.pic=i;renderKite(s);speak(WORDS[i].word);
+  }));
+  $$('#kitePaints button').forEach((b,i)=>wingTap(b,()=>{
+    if(!kiteReady(s))return;
+    s.paint=i;renderKite(s);
+  }));
+  renderKite(s);
+}
+function initKite(){
+  kiteMenu();wingTap($('#kiteStart'),openKite);
+  const bind=(id,fn)=>wingTap($('#kite'+id),()=>{if(kiteReady(kiteDraft))fn(kiteDraft);});
+  bind('Back',()=>show('menuScreen'));
+  bind('PutAway',()=>{kiteChoice=null;kiteMenu();show('menuScreen');});
+  bind('Listen',s=>speak(WORDS[s.pic].word));
+  bind('Spell',s=>spell(WORDS[s.pic].word));
+  bind('Fly',s=>{kiteChoice={pic:s.pic,paint:s.paint};kiteMenu();continueAdventure();});
+}
+
+// Only successful impulses light a bow. No timers, bodies, permanent flags or rewards.
+function kiteJump(owner){
+  const k=owner.kite;
+  if(!k||owner.playground?.paused)return;
+  k.bows=Math.min(3,k.bows+1);
+  k.burst=k.reduced?0:1;
+}
+function addKite(owner){
+  if(!kiteChoice)return;
+  const {pic,paint}=kiteChoice;
+  const ink=KITE_PAINTS[paint].ink.map(hex=>Number('0x'+hex.slice(1)));
+  const cord=owner.add.graphics(),sail=owner.add.graphics();
+  const points=[[0,-47],[-49,-4],[0,50],[49,-4]];
+  for(const [a,b,i] of [[0,1,0],[0,3,1],[1,2,2],[2,3,3]]){
+    sail.fillStyle(ink[i]).fillTriangle(0,-4,...points[a],...points[b]);
+  }
+  for(const [width,color] of [[6,0xffffff],[2.5,0x483665]]){
+    sail.lineStyle(width,color).beginPath().moveTo(...points[0]);
+    for(let i=1;i<=4;i++)sail.lineTo(...points[i%4]);
+    sail.strokePath();
+  }
+  sail.fillStyle(0xfff9ec).fillCircle(0,-4,24).lineStyle(2,0x493b74).strokeCircle(0,-4,24);
+  const sticker=owner.add.text(0,0,WORDS[pic].pic,{fontSize:'33px',fontFamily:'Arial, sans-serif'}).setOrigin(.5);
+  // Draw behind the hero, coins, friends and interactive targets.
+  for(const piece of [cord,sail,sticker])owner.children.moveTo(piece,owner.children.getIndex(owner.hero));
+  owner.kite={cord,sail,sticker,ink,bows:0,burst:0,t:0,reduced:owner.friend.reducedMotion,visible:true};
+  updateKite(owner,true);
+}
+function updateKite(owner,allowed){
+  const k=owner.kite;if(!k||!allowed)return;
+  const visible=!owner.friend.active;
+  const {cord:g,sail,sticker,ink}=k;
+  if(visible!==k.visible){
+    k.visible=visible;
+    for(const o of [g,sail,sticker])o.setVisible(visible);
+  }
+  if(!visible){k.burst=0;return;}
+  const h=owner.hero,cam=owner.cameras.main;
+  const dt=Math.min(50,owner.game.loop.delta||16.67);
+  k.t+=dt;k.burst=Math.max(0,k.burst-dt/800);
+  const sway=k.reduced?0:Math.sin(k.t/480),dir=h.flipX?1:-1;
+  const left=cam.scrollX||0;
+  const aim=Math.min(left+cam.width-66,Math.max(left+66,h.x+dir*111+sway*11));
+  const x=k.x===undefined||k.reduced?aim:k.x+(aim-k.x)*Math.min(1,dt/125);
+  k.x=x;
+  const y=Math.max(94,h.y-208+6*sway);
+  sail.x=sticker.x=x;sail.y=y;sticker.y=y-5;
+  sail.rotation=sway*.105;
+  g.clear();
+  const dx=h.x+dir*26-x,dy=h.y+8-y;
+  const trail=u=>[x+dx*u+Math.sin(u*Math.PI)*(dir*16+sway*7),y+51+(dy-51)*u];
+  // A curved cord stops at the character's shoulder, away from the face.
+  const strand=(offset,width,color,alpha)=>{
+    g.lineStyle(width,color,alpha).beginPath().moveTo(x+offset,y+42);
+    for(let i=1;i<=10;i++){
+      const [px,py]=trail(i/10);g.lineTo(px+offset*(1-i/11),py);
+    }
+    g.strokePath();
+  };
+  if(k.bows===3)ink.forEach((v,i)=>strand((i-1.5)*6,6,v,.84));
+  else{strand(0,4,0xffffff,.86);strand(0,1.7,0x68488e,.9);}
+  for(let i=0;i<3;i++){
+    const [a,b]=trail(.12+.22*i),lit=i<k.bows;
+    for(const side of [-1,1]){
+      g.fillStyle(lit?ink[i]:0xffffff).fillTriangle(a,b,a+side*14,b-9,a+side*14,b+9);
+      g.lineStyle(2,0x49346f).strokeTriangle(a,b,a+side*14,b-9,a+side*14,b+9);
+    }
+    g.fillStyle(lit?0xffdc34:0xb8caec).fillCircle(a,b,4);
+  }
+  if(k.burst>0){
+    const count=k.bows===3?12:5,r=49+(1-k.burst)*55;
+    for(let i=0;i<count;i++){
+      const angle=i*2*Math.PI/count,a=x+Math.cos(angle)*r,b=y+Math.sin(angle)*r;
+      g.fillStyle(ink[i%4],k.burst).fillCircle(a,b,k.bows===3?7:4);
+      g.fillStyle(0xffffff,k.burst).fillCircle(a-1,b-1,2);
+    }
+  }
+}
+
 function wingButterfly(filled,total){
   const upper=filled>0, lower=filled===total, spots=filled>=2;
   const side=flip=>'<g transform="translate(100 0) scale('+flip+' 1)">'+
@@ -1075,6 +1242,7 @@ function stopMonsterEscape(){
   monsterTimers.clear();monsterState.active=false;monsterState.locked=true;monsterState.timer=null;monsterState.paused=false;monsterState.phase="idle";
 }
 function show(id){
+  kiteDraft=null;
   closeReef();
   closeFlight(false);
   closeWings();
@@ -1807,6 +1975,6 @@ document.querySelectorAll("button,canvas,#game,.controls").forEach(el=>{
   el.addEventListener("contextmenu",preventIOSMenu,{passive:false});
 });
 $("#filterAll").onclick=()=>{bookFilter="all";$("#filterAll").classList.add("active");$("#filterUnlocked").classList.remove("active");renderBook()};$("#filterUnlocked").onclick=()=>{bookFilter="unlocked";$("#filterUnlocked").classList.add("active");$("#filterAll").classList.remove("active");renderBook()};$("#reviewBookBtn").onclick=startBookReview;$("#closeWordDetail").onclick=()=>{$("#wordDetailModal").classList.add("hidden");stopSpeech()};$("#detailHearWord").onclick=()=>selectedBookWord&&speak(selectedBookWord.word);$("#detailHearSpell").onclick=()=>selectedBookWord&&spell(selectedBookWord.word);$("#closeReview").onclick=()=>closeBookReview();$("#reviewAgain").onclick=()=>{if(currentScreen==="bookScreen"&&!reviewActive&&!$("#reviewAgain").hidden&&!$("#reviewModal").classList.contains("hidden"))startBookReview()};$("#reviewRest").onclick=()=>closeBookReview();$("#reviewHear").onclick=()=>reviewWord&&speak(reviewWord.word);drawPreview($("#boyPreview"),0);drawPreview($("#girlPreview"),1);updateHud();loadVoices();showSaveStatus(loadedSave);renderTrail();
-initReef();initFlight();initWings();
+initKite();initReef();initFlight();initWings();
 window.ArcadeGameReady=true;
 })();

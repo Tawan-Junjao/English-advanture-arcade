@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r18">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r19">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -26,12 +26,46 @@
     <button id="continueBtn">↻ เล่นต่อจากเดิม</button>
     <button id="reefStart"><span id="reefBadge" aria-hidden="true"></span><span>วงดนตรีใต้ทะเล<small>ฟังคำแล้วแต่งเพลง</small></span></button>
     <button id="wingsStart"><span id="wingsMark" aria-hidden="true"></span><span>สวนผีเสื้อจับคู่<small>แตะรูปคู่กัน เติมสีให้ปีก</small></span></button>
+    <button id="kiteStart"><span id="kiteBadge" aria-hidden="true"></span><span><b>ว่าวสายรุ้ง</b><small id="kiteInvite">แต่งว่าว แล้วพาไปกระโดด</small></span><span aria-hidden="true">›</span></button>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
+  </div>
+</section>
+
+<section id="kiteScreen" class="screen" aria-labelledby="kiteTitle">
+  <div id="kitePanel">
+    <header class="kite-bar">
+      <button id="kiteBack" aria-label="กลับหน้าหลัก">‹ กลับ</button>
+      <h2 id="kiteTitle">ว่าวสายรุ้ง</h2>
+      <button id="kitePutAway" aria-label="เก็บว่าวแล้วกลับหน้าหลัก">เก็บว่าว</button>
+    </header>
+    <div class="kite-studio">
+      <div class="kite-meadow">
+        <div class="kite-sky" aria-hidden="true">
+          <svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMid meet">
+            <g fill="#fff" opacity=".85"><path d="M14 71a13 13 0 0 1 11-20 20 20 0 0 1 39-3 14 14 0 1 1 4 27H17Z"/><path d="M270 112q-23-20 3-26 8-34 36-11 23-4 24 19t-63 18Z"/></g>
+            <g fill="#fff7b0" stroke="white" stroke-width="3"><circle cx="283" cy="40" r="24"/><path d="M52 118l5 11 12 4-12 5-5 13-5-13-13-5 13-4ZM302 156l4 10 10 3-10 4-4 10-4-10-10-4 10-3Z"/></g>
+            <path d="M66 265Q157 224 170 118" stroke="#fff" stroke-width="5" fill="none"/><path d="M66 265Q157 224 170 118" stroke="#73629b" stroke-width="2" fill="none"/>
+          </svg>
+          <div id="kiteModel"></div><i id="kitePilot"></i>
+        </div>
+        <div class="kite-sound"><button id="kiteListen" aria-label="ฟังคำอีกครั้ง">🔊 <b id="kiteWord" lang="en"></b></button><button id="kiteSpell">สะกดคำ</button></div>
+      </div>
+      <div class="kite-table">
+        <h3>แตะรูปที่ชอบ ฟังคำศัพท์</h3>
+        <div id="kitePics" class="kite-row" role="group" aria-label="เลือกรูปบนว่าว"></div>
+        <h3>เลือกสีปีกว่าว</h3>
+        <div id="kitePaints" class="kite-row" role="group" aria-label="เลือกสีปีกว่าว"></div>
+        <div class="kite-launch">
+          <p id="kitePrompt">กระโดด 3 ครั้ง ให้โบสว่างครบ 3 อัน</p>
+          <button id="kiteFly">พาว่าวไปเล่น ›</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -267,11 +301,11 @@
 </section>
 
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r18"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r18"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r18"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r18"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r18"></script>
-<script type="application/json" data-src="main.js?v=1153-r18"></script>
-<script src="boot-loader.js?v=1153-r18"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r19"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r19"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r19"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r19"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r19"></script>
+<script type="application/json" data-src="main.js?v=1153-r19"></script>
+<script src="boot-loader.js?v=1153-r19"></script>
 </body></html>
