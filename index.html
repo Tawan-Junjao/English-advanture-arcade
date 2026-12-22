@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Adventure V11</title>
-<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r20">
+<link id="gameStyle" rel="stylesheet" href="style.css?v=1153-r21">
 <style>[hidden]{display:none!important}#loadScreen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#eaf7ff;color:#173b55;font:20px system-ui;padding:max(20px,env(safe-area-inset-top)) 20px;overflow:auto}#loadScreen>div{max-width:420px;text-align:center}#retryLoad{font:inherit;min-height:54px;padding:12px 24px;border-radius:16px;border:2px solid #2472a0;background:white;color:#173b55}</style>
 </head>
 <body>
@@ -28,12 +28,37 @@
     <button id="wingsStart"><span id="wingsMark" aria-hidden="true"></span><span>สวนผีเสื้อจับคู่<small>แตะรูปคู่กัน เติมสีให้ปีก</small></span></button>
     <button id="kiteStart"><span id="kiteBadge" aria-hidden="true"></span><span><b>ว่าวสายรุ้ง</b><small id="kiteInvite">แต่งว่าว แล้วพาไปกระโดด</small></span><span aria-hidden="true">›</span></button>
     <button id="orbitStart"><span id="orbitBadge" aria-hidden="true"></span><span><b>กระต่ายต่อดาว</b><small>ฟังคำ ลากดาว วาดรูป</small></span></button>
+    <button id="dinoStart"><span id="dinoBadge" aria-hidden="true"></span><span><b>ไดโนเป่าฟอง</b><small id="dinoStatus"></small></span><span id="dinoNest" aria-hidden="true"></span></button>
     <section class="trail-panel" aria-label="ตราประจำด่าน"><h2>เส้นทางผจญภัยของฉัน</h2><p id="trailCaption"></p><div id="adventureTrail" class="adventure-trail"></div></section>
     <section class="friend-garden-panel" aria-label="สวนเพื่อน"><h2>🌼 สวนเพื่อนของฉัน</h2><p id="gardenCount"></p><p id="gardenBloom" class="garden-bloom-count"></p><div id="friendGarden" class="friend-garden"></div><p id="gardenMessage"></p><button id="trainStart" class="train-start">🚂 รถไฟคำศัพท์ • เล่น 3 คำ</button></section>
     <button id="monsterBtn">👾 MONSTER ESCAPE</button><button id="bookBtn">📖 ADVENTURE BOOK</button>
     <button id="parentsBtn">📊 PARENTS</button>
     <button id="settingsBtn">⚙️ SETTINGS</button>
     <small>Build 11.5.3 — Bigger Keys & More Stages</small>
+  </div>
+</section>
+
+<section id="dinoScreen" class="screen" aria-labelledby="dinoTitle">
+  <div id="dinoPanel">
+    <header><button id="dinoHome">‹ กลับ</button><h2 id="dinoTitle">ไดโนเป่าฟอง</h2><button id="dinoChange">เปลี่ยนตัว</button></header>
+    <div class="dino-world">
+      <svg id="dinoRainbow" viewBox="0 0 320 174" aria-hidden="true"></svg>
+      <svg class="dino-hills" viewBox="0 0 430 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20Q60 0 180 96Q295 25 430 37V180H0Z" fill="#74d8bb"/>
+        <path d="M0 90Q145 56 273 78Q365 86 430 55V180H0Z" fill="#9cde80"/>
+        <path d="M0 102Q124 69 248 118Q351 115 430 80V180H0Z" fill="#47b899"/>
+        <g fill="#ffed86"><circle cx="36" cy="78" r="7"/><circle cx="63" cy="86" r="4"/><circle cx="385" cy="84" r="7"/></g>
+        <path d="M40 125l-7-15m13 14 6-13m312 16-5-14m12 13 13-17" fill="none" stroke="#87e7b0" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div id="dinoPilot" aria-hidden="true"></div>
+      <span id="dinoName"></span>
+    </div>
+    <div class="dino-play">
+      <div id="dinoGems" aria-hidden="true"></div>
+      <p id="dinoPrompt" role="status"></p>
+      <div id="dinoBoard"></div>
+      <div id="dinoTools"></div>
+    </div>
   </div>
 </section>
 
@@ -337,11 +362,11 @@
 </section>
 
 <script type="application/json" data-src="vendor/phaser-3.90.0.min.js"></script>
-<script type="application/json" data-src="save-store.js?v=1153-r20"></script>
-<script type="application/json" data-src="audio-manifest.js?v=1153-r20"></script>
-<script type="application/json" data-src="audio-controller.js?v=1153-r20"></script>
-<script type="application/json" data-src="scene-loader.js?v=1153-r20"></script>
-<script type="application/json" data-src="offline-client.js?v=1153-r20"></script>
-<script type="application/json" data-src="main.js?v=1153-r20"></script>
-<script src="boot-loader.js?v=1153-r20"></script>
+<script type="application/json" data-src="save-store.js?v=1153-r21"></script>
+<script type="application/json" data-src="audio-manifest.js?v=1153-r21"></script>
+<script type="application/json" data-src="audio-controller.js?v=1153-r21"></script>
+<script type="application/json" data-src="scene-loader.js?v=1153-r21"></script>
+<script type="application/json" data-src="offline-client.js?v=1153-r21"></script>
+<script type="application/json" data-src="main.js?v=1153-r21"></script>
+<script src="boot-loader.js?v=1153-r21"></script>
 </body></html>

@@ -1049,3 +1049,123 @@ body.game-active:not(.monster-active) .controls{position:static;left:auto;bottom
 @media(prefers-reduced-motion:reduce){
  #orbitPanel *,#orbitPanel *:before{animation:none!important;transition:none!important}
 }
+
+/* Bubble valley. In-scene companions have no hitbox. */
+.dino-hud{display:inline-block;vertical-align:middle;width:27px;height:26px;margin-right:3px}
+.dino-hud svg,#dinoBadge svg,#dinoPilot svg,#dinoGems svg,#dinoBoard svg{display:block;width:100%;height:100%}
+#menuScreen .menu-card>#dinoStart{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;
+ border:3px solid white;color:#204353;box-shadow:0 4px #79d3bf;
+ background:radial-gradient(ellipse at 100% 130%,#72dbaf 34%,transparent 35%),linear-gradient(117deg,#88ead9,#fff9c0);
+ padding:4px 8px;border-radius:24px
+}
+#dinoStart small{display:block;font-size:14px;font-weight:750}
+#dinoStart b{font-size:22px}
+#dinoBadge{width:72px;height:68px}
+#dinoNest{display:flex;align-items:center;gap:3px;padding:6px;border-radius:22px;background:#fff9}
+#dinoNest svg{width:clamp(26px,5vw,46px)}
+@media(max-width:560px){
+ #menuScreen .menu-card>#dinoStart{gap:4px;padding:3px 2px}
+ #dinoNest{display:grid;grid-template-columns:repeat(2,1fr);gap:0;padding:4px;border-radius:17px}
+ #dinoBadge{width:49px;height:49px}
+ #dinoStart b{font-size:17px}
+ #dinoStart small{font-size:11px;line-height:1.5}
+ .dino-hud{width:21px;height:20px;margin-right:1px}
+}
+@media(max-height:480px){.dino-hud{width:22px;height:20px}}
+#dinoScreen.active{
+ position:fixed;inset:0;z-index:31;display:flex;height:var(--visible-height,100vh);overflow:auto;
+ padding:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at 48% 25%,#e1fffd,#78dfdc 70%,#46c3bc);
+ overscroll-behavior:contain;text-align:center;color:#25365a;font-weight:850;line-height:1.3
+}
+#dinoPanel{
+ --sky:#7adff4;--deep:#166e76;--gap:clamp(6px,1.45vh,15px);
+ position:relative;display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto minmax(0,1fr);gap:var(--gap);
+ background:linear-gradient(145deg,var(--sky),#fafac5 100%);margin:auto;border:4px solid #fff;
+ width:min(100%,1000px);height:min(100%,700px);min-height:280px;padding:var(--gap);overflow:hidden;
+ border-radius:32px;box-shadow:0 6px #40b7ad,0 16px 30px #18647728
+}
+#dinoPanel[data-stage="2"]{--sky:#8ac8ff;--deep:#3163a5}
+#dinoPanel[data-stage="3"]{--sky:#caafff;--deep:#7140a8}
+#dinoPanel[data-stage="4"]{--sky:#ffb3ac;--deep:#a1365a}
+#dinoPanel header{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+#dinoTitle{font-size:clamp(18px,3.3vw,30px);margin:0;color:#243359;text-shadow:0 1px #fff}
+#dinoPanel button{
+ cursor:pointer;color:#243359;background:white;border:2px solid white;border-radius:20px;
+ min-width:48px;min-height:46px;font:inherit;font-size:clamp(15px,2.3vw,21px);padding:6px 14px;
+ box-shadow:0 4px #33426935;touch-action:manipulation;line-height:1.22
+}
+#dinoPanel button:active{box-shadow:none;transform:translateY(2px)}
+#dinoPanel button:focus-visible,#dinoStart:focus-visible{outline:3px solid #382c8f;outline-offset:2px}
+#dinoHome{justify-self:start}
+#dinoChange{justify-self:end}
+.dino-world{
+ min-height:0;position:relative;border-radius:22px;overflow:hidden;
+ background:radial-gradient(ellipse 30% 8% at 9% 37%,#fffb 70%,transparent 72%),radial-gradient(ellipse 25% 8% at 92% 18%,#fffb 70%,transparent 72%),linear-gradient(var(--sky),#ebfcff)
+}
+#dinoRainbow,.dino-hills,#dinoPilot,#dinoName{position:absolute;left:50%;transform:translateX(-50%)}
+#dinoRainbow{top:4%;width:94%;height:51%}
+.dino-hills{bottom:0;width:100%;height:43%}
+#dinoPilot{bottom:13%;width:90%;height:68%;filter:drop-shadow(0 5px 0 #17426726)}
+#dinoName{bottom:3%;white-space:nowrap;border:2px solid white;border-radius:24px;padding:4px 14px;background:#fffdea;font-size:clamp(14px,2.1vw,18px)}
+.dino-play{
+ min-width:0;min-height:0;display:grid;align-items:center;gap:var(--gap);padding:var(--gap) var(--gap) calc(var(--gap) + 3px);
+ grid-template-rows:auto auto 1fr auto;border:3px solid white;border-radius:24px;
+ background:radial-gradient(circle at 46% 30%,#fffef9,#fff2cf);box-shadow:0 4px #2638521c
+}
+#dinoPrompt{margin:0;font-size:clamp(17px,2.65vw,26px);color:#32365c}
+#dinoGems,#dinoTools{display:flex;align-items:center;justify-content:center;gap:10px}
+#dinoGems span{width:clamp(30px,6.8vh,54px);aspect-ratio:1;display:grid;place-items:center;color:#94897b;border-radius:50%;background:#f6e8cb;border:2px solid #fff;box-shadow:0 2px #e7d4ad}
+#dinoGems svg{background:#d6fff4;border-radius:50%}
+#dinoBoard{display:flex;gap:clamp(6px,1.2vw,14px);align-items:center;justify-content:center;min-height:0;height:100%}
+#dinoBoard .dino-bubble{
+ position:relative;border:3px solid white;border-radius:50%;width:39%;max-width:185px;aspect-ratio:1;padding:4px;
+ background:radial-gradient(circle at 29% 18%,#fff 5%,transparent 6%),radial-gradient(circle at 55% 44%,#fcffff 14%,#a6f6fc 60%,#daaaff 76%);
+ box-shadow:0 0 0 2px #81dce3,0 6px 0 #74beba66
+}
+#dinoBoard .dino-key{font-size:clamp(37px,6.4vw,72px);line-height:1;width:23%;aspect-ratio:.9;max-width:108px;padding:0;border-radius:25%;font-family:system-ui,sans-serif;font-weight:950;
+ background:linear-gradient(#fffefa,#fff);box-shadow:0 5px #97accf,0 0 0 2px #bacbe5}
+#dinoBoard .lit{position:relative;background:#ffea74;box-shadow:0 5px #e6a941,0 0 0 3px #ffc24a}
+#dinoBoard .lit:after{content:"★";position:absolute;color:#fff;border:2px solid white;font-size:14px;background:#d87524;right:0;top:0;border-radius:50%;width:18px;line-height:18px}
+#dinoBoard strong{font-family:system-ui,sans-serif;font-size:clamp(30px,5vw,52px);color:var(--deep)}
+#dinoTools button{background:#fff;border-color:#adcecf;box-shadow:0 4px #97c9cb;min-width:34%}
+#dinoPanel .dino-next{background:var(--deep);color:white;border-color:white;box-shadow:0 4px #28426440}
+#dinoPanel[data-phase=rainbow] #dinoBoard .dino-bubble{width:29%;border-radius:34%;display:flex;flex-direction:column;align-items:center;padding:3px 1px 6px;height:auto;aspect-ratio:auto}
+#dinoBoard .dino-bubble b{font-size:clamp(14px,2.1vw,22px)}
+#dinoPanel[data-phase=rainbow] #dinoBoard svg{width:76%;height:auto;aspect-ratio:1}
+#dinoPanel[data-phase=rest] #dinoTools{display:none}
+#dinoPanel[data-phase=rest] .dino-play{grid-template-rows:auto auto 1fr}
+@media(max-aspect-ratio:1/1) and (min-height:470px){
+ #dinoPanel{grid-template-columns:1fr;grid-template-rows:auto minmax(126px,1fr) minmax(240px,52%);max-width:680px;max-height:940px;height:100%;min-height:440px}
+ #dinoPilot{height:76%;bottom:11%}
+ #dinoRainbow{height:68%;top:1%}
+ #dinoName{bottom:1%;padding:2px 10px}
+ #dinoBoard .dino-bubble{width:min(37%,20vh)}
+ #dinoBoard .dino-key{width:min(24%,17vh)}
+}
+@media(max-height:520px){
+ #dinoPanel{--gap:5px;border-radius:20px;padding:5px}
+ #dinoPanel button{min-height:44px;border-radius:16px;padding:4px 9px;font-size:15px}
+ #dinoName{font-size:14px;padding:2px 9px}
+ #dinoGems span{width:26px}
+ #dinoPrompt{font-size:16px}
+ #dinoBoard .dino-bubble{width:min(35%,29vh)}
+ #dinoBoard .dino-key{width:min(24%,24vh);font-size:35px}
+ #dinoPanel[data-phase=rainbow] #dinoBoard .dino-bubble{max-width:26vh}
+ #dinoBoard .dino-bubble b{font-size:13px}
+ #dinoBoard strong{font-size:30px}
+}
+@media(max-width:380px){
+ #dinoPanel button{font-size:14px;padding:4px 8px}
+ #dinoTitle{font-size:16px}
+ #dinoTools{gap:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dinoPanel[data-phase=ask] .dino-bubble svg{animation:dinoPuff .4s ease-out}
+ #dinoPanel[data-phase=pop] #dinoPilot svg,#dinoPanel[data-phase=rainbow] #dinoPilot svg{animation:dinoHop .62s ease-out}
+ #dinoPanel[data-phase=rainbow] #dinoRainbow{animation:dinoGleam .72s ease-out}
+ @keyframes dinoPuff{from{transform:translateX(-22%) scale(.4)}65%{transform:scale(1.06)}}
+ @keyframes dinoHop{42%{transform:translateY(-9%) rotate(-7deg)}72%{transform:rotate(4deg)}}
+ @keyframes dinoGleam{from{opacity:.45;transform:translate(-50%,15%)}}
+}
