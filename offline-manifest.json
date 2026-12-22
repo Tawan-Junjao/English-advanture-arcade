@@ -1,60 +1,60 @@
 {
-  "build": "1153-r16",
-  "release": "1153-r16-2cd909a0a28ce190",
+  "build": "1153-r17",
+  "release": "1153-r17-4fe66036e75bf9d8",
   "files": [
     {
       "url": "index.html",
       "type": "text/html",
-      "bytes": 21359,
-      "sha256": "78614261952401f11ff48763de1237f93e9dd1103a6d1c0a03890259fec4a19e"
+      "bytes": 26558,
+      "sha256": "dd7e7de1073fd7752b92d7706f2ed425822146864f1883c813d0661fc80467ce"
     },
     {
-      "url": "style.css?v=1153-r16",
+      "url": "style.css?v=1153-r17",
       "type": "text/css",
-      "bytes": 40104,
-      "sha256": "c8fbbbfa6310928768650588d56811415e33760cf42bc0480fa200fcb16574d7"
+      "bytes": 48737,
+      "sha256": "7f9e7ca116b79e239897ad9a45cf4df9c4fe0a3b6652a76b8ad85870e9a9fa12"
     },
     {
-      "url": "boot-loader.js?v=1153-r16",
+      "url": "boot-loader.js?v=1153-r17",
       "type": "javascript",
       "bytes": 3677,
       "sha256": "47e6ace4fcf384e27cd8ed7a50e1e6d8bad774049429326e6cd327b77836dc0f"
     },
     {
-      "url": "save-store.js?v=1153-r16",
+      "url": "save-store.js?v=1153-r17",
       "type": "javascript",
       "bytes": 6477,
       "sha256": "57d8cfec46595c097a0fd6e17b9ded964572d3eb9d3c779cef7dc7c014d3308e"
     },
     {
-      "url": "audio-manifest.js?v=1153-r16",
+      "url": "audio-manifest.js?v=1153-r17",
       "type": "javascript",
       "bytes": 7564,
       "sha256": "4fb9f984e03135db943cfa69f870a44ef45618ec7150c775c65eefc4ec2f581f"
     },
     {
-      "url": "audio-controller.js?v=1153-r16",
+      "url": "audio-controller.js?v=1153-r17",
       "type": "javascript",
       "bytes": 12720,
       "sha256": "850b0dd6fb0c774d30d620b97249b118b414442d84a0796293f35c778a27b82b"
     },
     {
-      "url": "scene-loader.js?v=1153-r16",
+      "url": "scene-loader.js?v=1153-r17",
       "type": "javascript",
       "bytes": 1546,
       "sha256": "69e0fbd4ee72560abeb3ed505aae56523d870ae1bca33a7bfd47b65d1dbce619"
     },
     {
-      "url": "offline-client.js?v=1153-r16",
+      "url": "offline-client.js?v=1153-r17",
       "type": "javascript",
       "bytes": 4299,
-      "sha256": "8fd1317c1b45fac19df417551cb808e173780316cec3a1cb8ceb0d87f344516f"
+      "sha256": "5afb42ee5df408f1f4d88c15c7bb1a3aca568150067f406985f3df989f1ce182"
     },
     {
-      "url": "main.js?v=1153-r16",
+      "url": "main.js?v=1153-r17",
       "type": "javascript",
-      "bytes": 103902,
-      "sha256": "8473c1f5a93baa4b70d31f7e4155c9d59e98084b29a26bdb39870cf68d93b971"
+      "bytes": 112798,
+      "sha256": "3292420b79253a2cf339d784a92657524a255d91643175ae5bd65e0ac6c7a663"
     },
     {
       "url": "vendor/phaser-3.90.0.min.js",
